@@ -35,6 +35,7 @@
 </head>
 <body>
 <div id="landingPage" style="display:none;position:fixed;inset:0;background:#0a1420;z-index:100001;align-items:center;justify-content:center;padding:20px;font-family:sans-serif;text-align:center;overflow-y:auto">
+<div id="langsel-landing" data-notr="1" style="position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:5"><button type="button" data-lsel="fr" onclick="try{window.I18N3&&I18N3.set('fr')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">FR</button><button type="button" data-lsel="en" onclick="try{window.I18N3&&I18N3.set('en')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">EN</button><button type="button" data-lsel="es" onclick="try{window.I18N3&&I18N3.set('es')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">ES</button></div>
   <div style="max-width:420px">
     <div style="font-size:26px;font-weight:700;letter-spacing:1px;color:#e8f0f5">THERMOSYS <span style="font-size:12px;color:#7fa8c9;font-weight:400">v3</span></div>
     <div style="font-size:11px;letter-spacing:1.5px;color:#7fa8c9;margin-top:4px;margin-bottom:20px">HVAC WORKSTATION</div>
@@ -54,6 +55,7 @@
   </div>
 </div>
 <div id="authGate" style="position:fixed;inset:0;background:#0a1420;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif">
+<div id="langsel-auth" data-notr="1" style="position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:5"><button type="button" data-lsel="fr" onclick="try{window.I18N3&&I18N3.set('fr')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">FR</button><button type="button" data-lsel="en" onclick="try{window.I18N3&&I18N3.set('en')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">EN</button><button type="button" data-lsel="es" onclick="try{window.I18N3&&I18N3.set('es')}catch(e){}" style="padding:5px 10px;border:1px solid #2a4a68;border-radius:5px;background:#0e1c28;color:#9ab5cc;font-size:11px;font-weight:600;cursor:pointer">ES</button></div>
   <div style="width:100%;max-width:360px;background:#12202e;border:1px solid #1e3a52;border-radius:10px;padding:28px 24px;color:#e8f0f5">
     <div style="text-align:center;margin-bottom:20px">
       <div style="font-size:20px;font-weight:700;letter-spacing:1px">THERMOSYS <span style="font-size:11px;color:#7fa8c9">v3</span></div>
@@ -22313,15 +22315,21 @@ function apply(){
 setInterval(apply,500); apply();
 })();
 </script>
+<script id="langsel-auth-style">
+(function(){
+function paint(){try{var c=(window.I18N3&&I18N3.get)?I18N3.get():(window.lang==='en'?'en':'fr');var b=document.querySelectorAll('[data-lsel]');for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-lsel')===c;var st=b[i].style;var bg=on?'#1a3a5a':'#0e1c28',co=on?'#fff':'#9ab5cc';if(st.background!==bg)st.background=bg;if(st.color!==co)st.color=co;}}catch(e){}}
+setInterval(paint,500);paint();
+})();
+</script>
 <script id="lang-es-data-30">
 /* es111 : pagina de bienvenida y subtitulos segun el idioma (idempotent) */
 (function(){
 if(window.__es111) return; window.__es111=1;
 var M={
  'HVAC WORKSTATION':{fr:'STATION DE TRAVAIL HVAC',es:'ESTACIÓN DE TRABAJO HVAC'},
- 'Professional HVAC engineering calculations, in one bilingual tool. Load, ductwork, piping, and code compliance.':{fr:'Calculs professionnels de génie climatique dans un seul outil bilingue : charges thermiques, réseaux aérauliques, tuyauteries et conformité réglementaire.',es:'Cálculos profesionales de ingeniería HVAC en una sola herramienta trilingüe. Cargas térmicas, conductos, tuberías y cumplimiento normativo.'},
+ 'Professional HVAC engineering calculations, in one bilingual tool. Load, ductwork, piping, and code compliance.':{en:'Professional HVAC engineering calculations, in one trilingual tool. Load, ductwork, piping, and code compliance.',fr:'Calculs professionnels de génie climatique dans un seul outil trilingue : charges thermiques, réseaux aérauliques, tuyauteries et conformité réglementaire.',es:'Cálculos profesionales de ingeniería HVAC en una sola herramienta trilingüe. Cargas térmicas, conductos, tuberías y cumplimiento normativo.'},
  '20+ calculation modules':{fr:'Plus de 20 modules de calcul',es:'Más de 20 módulos de cálculo'},
- 'Bilingual French/English':{fr:'Bilingue français/anglais',es:'Trilingüe francés/inglés/español'},
+ 'Bilingual French/English':{en:'Trilingual French/English/Spanish',fr:'Trilingue français/anglais/espagnol',es:'Trilingüe francés/inglés/español'},
  'PDF reports and quotes':{fr:'Rapports et devis PDF',es:'Informes y presupuestos en PDF'},
  'Get started':{fr:'Commencer',es:'Comenzar'}
 };
@@ -22332,7 +22340,7 @@ function walk(root,l){
     var o=e.getAttribute('data-o111'); var k=o||e.textContent.trim();
     var r=M[k]; if(!r) continue;
     if(!o) e.setAttribute('data-o111',k);
-    var t=(l==='en')?k:(r[l]||k);
+    var t=(l==='en')?(r.en||k):(r[l]||k);
     if(e.textContent!==t) e.textContent=t;
   }
 }
