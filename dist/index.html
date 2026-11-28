@@ -69,6 +69,7 @@
       <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;padding:9px 10px;margin-bottom:12px;border-radius:6px;border:1px solid #2a4a68;background:#0e1c28;color:#fff;font-size:13px;box-sizing:border-box">
       <button onclick="authSignIn()" id="authSignInBtn" style="width:100%;padding:10px;border:none;border-radius:6px;background:#1a3a5a;color:#fff;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:8px">Log in</button>
       <div id="authError" style="color:#ff6b6b;font-size:11.5px;margin-bottom:8px;display:none"></div>
+      <div style="text-align:center;font-size:12px;margin-top:2px"><a href="#" id="authForgotLink" onclick="authShowForgot();return false;" style="color:#4fc3f7">Forgot password?</a></div>
       <div style="text-align:center;font-size:12px;color:#7fa8c9;margin-top:10px">
         <span id="authNoAccountTxt">Don't have an account?</span> <a href="#" onclick="authShowSignup();return false;" style="color:#4fc3f7">Create an account</a>
       </div>
@@ -85,6 +86,16 @@
       <div style="text-align:center;font-size:12px;color:#7fa8c9;margin-top:10px">
         <a href="#" onclick="authShowLogin();return false;" style="color:#4fc3f7" id="authBackToLogin">← Back to login</a>
       </div>
+    </div>
+
+    <!-- FORGOT (lien de reinitialisation) -->
+    <div id="authForgot" style="display:none">
+      <div style="font-size:13px;font-weight:600;margin-bottom:12px" id="authForgotTitle">Forgot password</div>
+      <div style="font-size:11.5px;color:#9ab5cc;margin-bottom:12px" id="authForgotTxt">Enter your account email address: we will send you a link to choose a new password.</div>
+      <input id="authEmailForgot" type="email" placeholder="Email" autocomplete="username" style="width:100%;padding:9px 10px;margin-bottom:8px;border-radius:6px;border:1px solid #2a4a68;background:#0e1c28;color:#fff;font-size:13px;box-sizing:border-box">
+      <button onclick="authSendReset()" id="authForgotBtn" style="width:100%;padding:10px;border:none;border-radius:6px;background:#1a3a5a;color:#fff;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:8px">Send the link</button>
+      <div id="authForgotMsg" style="font-size:11.5px;margin-bottom:8px;display:none"></div>
+      <div style="text-align:center;font-size:12px;color:#7fa8c9;margin-top:10px"><a href="#" onclick="authShowLogin();return false;" style="color:#4fc3f7" id="authForgotBack">← Back to login</a></div>
     </div>
 
     <!-- RECOVERY (nouveau mot de passe) -->
@@ -10335,7 +10346,7 @@ function showTerms(){ var m=document.getElementById('termsModal'); if(m){ if(m.p
 function closeTerms(){ var m=document.getElementById('termsModal'); if(m) m.style.display='none'; }
 function setTermsLang(l){ var en=document.getElementById('termsEN'), fr=document.getElementById('termsFR'); if(!en||!fr) return; en.style.display=(l==='fr')?'none':'block'; fr.style.display=(l==='fr')?'block':'none'; var b=document.getElementById('termsBox'); if(b) b.scrollTop=0; var be=document.getElementById('termsBtnEN'), bf=document.getElementById('termsBtnFR'); if(be) be.style.background=(l==='fr')?'#0e1c28':'#1a3a5a'; if(bf) bf.style.background=(l==='fr')?'#1a3a5a':'#0e1c28'; }
 function authShowPanel(id){
-  ['authLoginForm','authSignupForm','authPending','authDisabled','authLoading','authRecovery'].forEach(function(p){
+  ['authLoginForm','authSignupForm','authPending','authDisabled','authLoading','authRecovery','authForgot'].forEach(function(p){
     var el = document.getElementById(p);
     if (el) el.style.display = (p === id) ? 'block' : 'none';
   });
@@ -22361,6 +22372,43 @@ setInterval(apply,500); apply();
 <script id="langsel-auth-style">
 (function(){
 function paint(){try{var c=(window.I18N3&&I18N3.get)?I18N3.get():(window.lang==='en'?'en':'fr');var b=document.querySelectorAll('[data-lsel]');for(var i=0;i<b.length;i++){var on=b[i].getAttribute('data-lsel')===c;var st=b[i].style;var bg=on?'#1a3a5a':'#0e1c28',co=on?'#fff':'#9ab5cc';if(st.background!==bg)st.background=bg;if(st.color!==co)st.color=co;}}catch(e){}}
+setInterval(paint,500);paint();
+})();
+</script>
+<script id="auth-forgot-module">
+/* Thermosys - connexion : mot de passe oublie. Envoie l'e-mail de reinitialisation Supabase ; la reponse est la meme que le compte existe ou non. FR/EN/ES selon la langue de l'ecran de connexion. */
+(function(){
+'use strict';
+var F={
+ fr:{link:'Mot de passe oublié ?',title:'Mot de passe oublié',txt:'Saisissez l’adresse e-mail de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.',btn:'Envoyer le lien',back:'← Retour à la connexion',ph:'E-mail',
+  ok:'Si un compte existe avec cette adresse, un e-mail vient d’être envoyé. Vérifiez aussi vos courriers indésirables.',empty:'Saisissez une adresse e-mail valide.',err:'Envoi impossible pour le moment. Réessayez dans quelques minutes.',wait:'Un e-mail vient d’être envoyé. Patientez 30 secondes avant de recommencer.'},
+ en:{link:'Forgot password?',title:'Forgot password',txt:'Enter your account email address: we will send you a link to choose a new password.',btn:'Send the link',back:'← Back to login',ph:'Email',
+  ok:'If an account exists with this address, an email has just been sent. Also check your spam folder.',empty:'Enter a valid email address.',err:'Unable to send right now. Please try again in a few minutes.',wait:'An email has just been sent. Please wait 30 seconds before trying again.'},
+ es:{link:'¿Olvidó su contraseña?',title:'Contraseña olvidada',txt:'Introduzca el correo electrónico de su cuenta: le enviaremos un enlace para elegir una nueva contraseña.',btn:'Enviar el enlace',back:'← Volver al inicio de sesión',ph:'Correo electrónico',
+  ok:'Si existe una cuenta con esta dirección, se acaba de enviar un correo. Revise también su carpeta de spam.',empty:'Introduzca un correo electrónico válido.',err:'No se puede enviar en este momento. Inténtelo de nuevo en unos minutos.',wait:'Se acaba de enviar un correo. Espere 30 segundos antes de volver a intentarlo.'}};
+var S={msg:null,last:0};
+function lg(){try{var l=window.authLang?window.authLang():'fr';return F[l]?l:'fr';}catch(e){return 'fr';}}
+function el(id){return document.getElementById(id);}
+function setT(id,t){var e=el(id);if(e&&e.textContent!==t)e.textContent=t;}
+function paint(){try{var T=F[lg()];
+ setT('authForgotLink',T.link);setT('authForgotTitle',T.title);setT('authForgotTxt',T.txt);setT('authForgotBack',T.back);
+ var b=el('authForgotBtn');if(b&&!b.disabled)setT('authForgotBtn',T.btn);
+ var i=el('authEmailForgot');if(i&&i.placeholder!==T.ph)i.placeholder=T.ph;
+ var m=el('authForgotMsg');if(m){if(S.msg){var t=T[S.msg];if(m.textContent!==t)m.textContent=t;m.style.display='block';m.style.color=(S.msg==='err'||S.msg==='empty')?'#ff6b6b':'#7bd88f';}else{m.style.display='none';}}
+ }catch(e){}}
+window.authShowForgot=function(){S.msg=null;var l=el('authEmail'),f=el('authEmailForgot');if(f&&l&&l.value&&!f.value)f.value=l.value;if(typeof authShowPanel==='function')authShowPanel('authForgot');paint();};
+window.authSendReset=function(){
+ var f=el('authEmailForgot'),email=((f&&f.value)||'').trim();
+ if(email.length<5||email.indexOf('@')<1||email.indexOf('@')>email.length-3){S.msg='empty';paint();return Promise.resolve();}
+ var now=Date.now();if(now-S.last<30000){S.msg='wait';paint();return Promise.resolve();}
+ S.last=now;
+ var c=null;try{c=(typeof _sb!=='undefined')?_sb:null;}catch(e){c=null;}
+ if(!c||!c.auth||!c.auth.resetPasswordForEmail){S.msg='err';paint();return Promise.resolve();}
+ var opt={};try{if(window.location&&window.location.hostname==='thermosys-v3.vercel.app')opt.redirectTo=window.location.origin;}catch(e){}
+ var b=el('authForgotBtn');if(b)b.disabled=true;
+ return Promise.resolve(c.auth.resetPasswordForEmail(email,opt)).then(function(r){S.msg=(r&&r.error)?'err':'ok';}).catch(function(){S.msg='err';}).then(function(){if(b){b.disabled=false;}paint();});
+};
+window.__authForgot={paint:paint,S:S};
 setInterval(paint,500);paint();
 })();
 </script>
