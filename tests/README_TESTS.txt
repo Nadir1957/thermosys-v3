@@ -210,3 +210,4 @@ ocr_nom_modele_regression.js : le modele OCR n'est plus nomme en dur ("Gemini" s
 projets_compte_regression.js : ACCUEIL, section Mes projets (compte) : liste devis/reseaux/favoris, ouverture, suppression en 2 clics, export JSON, textes FR/EN/ES, noms echappes.
 aide_projets_regression.js : AIDE, bloc 30 Mes projets (compte), FR/EN/ES.
 ecran_langues_regression.js : selecteur FR/EN/ES sur les ecrans de bienvenue et de connexion, mention trilingue.
+projets_noms_regression.js : Mes projets (compte), client et heure affiches, repli si la lecture du client echoue.

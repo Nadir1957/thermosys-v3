@@ -21456,6 +21456,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function L(){return (window.lang==='en')?EN:FR;}
 function okId(x){return /^[A-Za-z0-9-]{8,64}$/.test(String(x));}
 function dstr(v){try{var d=new Date(v);return isNaN(d.getTime())?'':d.toLocaleDateString();}catch(e){return '';}}
+function tstr(v){try{var d=new Date(v);return isNaN(d.getTime())?'':' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}}
 function toast(m,t){try{if(typeof showToast==='function')showToast(m,t||'i');}catch(e){}}
 function sb(){try{return (typeof _sb!=='undefined')?_sb:null;}catch(e){return null;}}
 function btn(label,act,id,mod,cls){return '<button class="btn '+(cls||'bs')+'" style="padding:3px 9px;font-size:11px" onclick="mpAct(\''+act+'\',\''+id+'\',\''+mod+'\')">'+esc(label)+'</button>';}
@@ -21467,7 +21468,7 @@ function section(T,title,mod,rows,none,extra){
  if(!rows.length)return h+'<div style="font-size:11px;color:var(--ts)"><span>'+esc(none)+'</span></div>';
  rows.forEach(function(r){var id=okId(r.id)?r.id:'';if(!id)return;
   var pend=(S.pending===id);
-  h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.15)"><span style="flex:1;min-width:140px;color:var(--tx)">'+esc(r.name||'—')+'</span><span style="color:var(--ts)">'+esc(dstr(r.created_at))+'</span>'
+  h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.15)"><span style="flex:1;min-width:140px;color:var(--tx)">'+esc(r.name||'—')+(r.client&&String(r.client).trim()&&String(r.client).trim()!==String(r.name||'').trim()?' <span style="color:var(--ts)">· '+esc(String(r.client).trim().slice(0,60))+'</span>':'')+'</span><span style="color:var(--ts)">'+esc(dstr(r.created_at)+tstr(r.created_at))+'</span>'
    +btn(T.open,'open',id,mod,'bp')+btn(pend?T.confirm:T.del,'del',id,mod,pend?'bp':'bs')+'</div>';});
  return h;}
 function draw(force){var el=document.getElementById('home-projets-panel');if(!el)return;
@@ -21488,7 +21489,8 @@ function session(){var c=sb();if(!c||!c.auth||!c.auth.getSession)return Promise.
 function load(){var c=sb();return session().then(function(u){
  if(!u){S.uid=null;S.rows=[];S.fav=0;setState('login');return;}
  S.uid=u.id;setState('loading');
- return Promise.resolve(c.from('projects').select('id,module,name,created_at').in('module',['devis','reseau_hyd']).eq('user_id',u.id).order('created_at',{ascending:false})).then(function(r){
+ var qq=function(cols){return Promise.resolve(c.from('projects').select(cols).in('module',['devis','reseau_hyd']).eq('user_id',u.id).order('created_at',{ascending:false}));};
+ return qq('id,module,name,created_at,client:data->>client').then(function(r0){return (r0&&r0.error)?qq('id,module,name,created_at'):r0;}).then(function(r){
   if(!r||r.error){setState('error');return;}
   S.rows=r.data||[];
   return Promise.resolve(c.from('projects').select('data').eq('module','dv_favoris').eq('user_id',u.id).maybeSingle()).then(function(f){
