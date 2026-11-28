@@ -1,0 +1,24 @@
+/* Test : AIDE, bloc 30 "Mes projets (compte)" FR/EN/ES. Usage (depuis files) : node tests/aide_projets_regression.js */
+'use strict';
+const fs=require('fs');
+let ok=0,ko=0;const t=(n,c)=>{if(c){ok++;}else{ko++;console.log('ECHEC : '+n);}};
+const F=['dist/index.html','index.html'].filter(p=>fs.existsSync(p));
+t('au moins un index.html',F.length>=1);
+F.forEach(function(f){const s=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');const n=f;
+ t(n+' : un seul bloc 30',s.split('&#128193; 30. MES PROJETS (COMPTE)').length===2);
+ const i30=s.indexOf('&#128193; 30. MES PROJETS (COMPTE)'),i29=s.indexOf('29. CYCLE FRIGORIFIQUE'),iFaq=s.indexOf('&#10067; FAQ — Questions fréquentes');
+ t(n+' : bloc 30 apres le bloc 29 et avant la FAQ',i29>0&&i30>i29&&iFaq>i30);
+ const a=s.indexOf('<div style="padding:10px;font-size:11px;line-height:1.8">',i30),b=s.indexOf('</div>',a);const body=s.slice(a,b);
+ const fr=body.slice(0,body.indexOf('<i>')),en=body.slice(body.indexOf('<i>')+3,body.lastIndexOf('</i>'));
+ const frN=(fr.match(/<b>/g)||[]).length,enN=(en.match(/<b>/g)||[]).length;
+ t(n+' : 4 rubriques en francais et en anglais',frN===4&&enN===4);
+ const ea=s.indexOf('<script id="lang-es-aide-projets">')+'<script id="lang-es-aide-projets">'.length,eb=s.indexOf('</script>',ea);
+ const W={I18N3:{dict:{}}};new Function('window',s.slice(ea,eb))(W);const E=W.I18N3.dict.es;
+ const frames=en.split('<br>').map(x=>x.replace(/\n/g,'').trim()).filter(Boolean);
+ let miss=[];frames.forEach(x=>{const m=/^&#9679; <b>([^<]+)<\/b> (.+)$/.exec(x);if(!m){miss.push('format:'+x.slice(0,30));return;}if(!(m[1] in E))miss.push(m[1]);if(!(m[2] in E))miss.push(m[2].slice(0,30));});
+ t(n+' : chaque rubrique EN a sa traduction ES ('+miss.join(' ; ')+')',miss.length===0&&frames.length===4);
+ t(n+' : titre ES',E['📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites']==='📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados');
+ t(n+' : le texte AIDE decrit les vrais libelles (Ouvrir, Supprimer, Actualiser, Exporter tout)',fr.indexOf('« Ouvrir »')>0&&fr.indexOf('« Supprimer »')>0&&fr.indexOf('« Actualiser »')>0&&fr.indexOf('« Exporter tout (JSON) »')>0&&s.indexOf('exp'+'ort:\'Exporter tout (JSON)\'')>0);
+ t(n+' : ne pas ecraser les traductions deja existantes',s.indexOf('if(!(k in E)) E[k]=D[k];')>0);
+});
+console.log('aide_projets : '+ok+' OK, '+ko+' echec(s)');process.exit(ko?1:0);
