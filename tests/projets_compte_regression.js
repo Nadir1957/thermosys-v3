@@ -12,7 +12,7 @@ for(const f of F){const s=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');const 
  try{new Function(code);t(n+' : syntaxe du module',true);}catch(e){t(n+' : syntaxe du module : '+e.message,false);continue;}
  const ea=s.indexOf('<script id="lang-es-projets-compte">')+'<script id="lang-es-projets-compte">'.length,eb=s.indexOf('</script>',ea);
  const W0={I18N3:{dict:{}}};new Function('window',s.slice(ea,eb))(W0);const E=W0.I18N3.dict.es;
- t(n+' : dictionnaire ES (21 entrees)',Object.keys(E).length===21&&E['MY PROJECTS (ACCOUNT)']==='MIS PROYECTOS (CUENTA)'&&E['Open']==='Abrir'&&E['Confirm?']==='¿Confirmar?');
+ t(n+' : dictionnaire ES (24 entrees)',Object.keys(E).length===24&&E['MY PROJECTS (ACCOUNT)']==='MIS PROYECTOS (CUENTA)'&&E['Open']==='Abrir'&&E['Confirm?']==='¿Confirmar?');
  function env(opts){
   const calls=[],toasts=[],els={},timers=[];let rows=opts.rows||[];
   const panel={_h:'',firstChild:null,get innerHTML(){return this._h;},set innerHTML(v){this._h=v;this.firstChild=v?{}:null;}};els['home-projets-panel']=panel;
@@ -46,7 +46,7 @@ for(const f of F){const s=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');const 
  t(n+' : compteurs (1 devis, 1 reseau, 3 favoris)',/Devis<\/span> <span class="mp-n">\(1\)/.test(h)&&/Réseaux<\/span> <span class="mp-n">\(1\)/.test(h)&&/Favoris du catalogue<\/span> <span class="mp-n">\(3\)/.test(h));
  t(n+' : boutons Ouvrir/Supprimer/Actualiser/Exporter',h.split('>Ouvrir<').length===3&&h.split('>Supprimer<').length===3&&h.indexOf('>Actualiser<')>0&&h.indexOf('>Exporter tout (JSON)<')>0);
  t(n+' : toutes les requetes filtrees sur user_id',e.calls.length>=2&&e.calls.every(c=>c.f.user_id==='user-aaaa-1111'));
- t(n+' : seuls les modules devis, reseaux, favoris lus',JSON.stringify(e.calls[0].in)==='["devis","reseau_hyd"]'&&e.calls[1].f.module==='dv_favoris');
+ t(n+' : seuls les modules devis, reseaux, favoris lus',JSON.stringify(e.calls[0].in)==='["devis","reseau_hyd","projet"]'&&e.calls[1].f.module==='dv_favoris');
  e.log.length=0;await e.W.mpAct('open',ID1,'devis');
  t(n+' : ouvrir un devis : page DEVIS + chargement',e.log[0]==='goPage:devis'&&e.log.indexOf('loadDevis:'+ID1)>0&&e.els.dvCloudList.value===ID1);
  e.log.length=0;await e.W.mpAct('open',ID2,'reseau_hyd');

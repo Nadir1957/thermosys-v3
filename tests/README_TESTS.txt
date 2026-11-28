@@ -211,3 +211,4 @@ projets_compte_regression.js : ACCUEIL, section Mes projets (compte) : liste dev
 aide_projets_regression.js : AIDE, bloc 30 Mes projets (compte), FR/EN/ES.
 ecran_langues_regression.js : selecteur FR/EN/ES sur les ecrans de bienvenue et de connexion, mention trilingue.
 projets_noms_regression.js : Mes projets (compte), client et heure affiches, repli si la lecture du client echoue.
+projet_compte_regression.js : PROJET > Enregistrer dans mon compte ; Mes projets > Projets complets (liste, ouverture, export), aide et ES.

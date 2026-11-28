@@ -2126,13 +2126,13 @@
 <div style="background:var(--tm);color:#000;padding:8px 12px;font-weight:700;font-size:12px">&#128193; 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites</div>
 <div style="padding:10px;font-size:11px;line-height:1.8">
 &#9679; <b>Utilisation :</b> sur la page ACCUEIL, la section « MES PROJETS (COMPTE) » liste vos devis, vos réseaux et le nombre de favoris du catalogue enregistrés dans votre compte. « Ouvrir » charge le projet dans son module ; « Supprimer » demande une confirmation (second clic dans les 4 secondes) ; « Actualiser » relit la liste ; « Exporter tout (JSON) » télécharge une copie de tous vos projets.<br>
-&#9679; <b>Enregistrement :</b> utilisez le bouton de sauvegarde dans DEVIS et dans RÉSEAUX HVAC (Calcul réseau).<br>
+&#9679; <b>Enregistrement :</b> utilisez le bouton de sauvegarde dans DEVIS et dans RÉSEAUX HVAC (Calcul réseau) ; pour les autres modules (chambre froide, cycle frigorifique, charges, etc.), utilisez « Enregistrer dans mon compte » dans PROJET. CHAMBRE FROIDE, TRAITEMENT D’AIR et CYCLE FRIGORIFIQUE ne sont inclus que s’ils ont été utilisés depuis l’ouverture de la page.<br>
 &#9679; <b>Confidentialité :</b> chaque projet est rattaché à votre compte et n’est lu que par vous. Le fichier exporté peut contenir des données de vos clients (noms, numéros d’identification) : conservez-le avec le même soin que vos devis.<br>
-&#9679; <b>Limites :</b> seuls les devis, les réseaux (Calcul réseau) et les favoris du catalogue sont enregistrés dans le compte ; les autres modules ne le sont pas encore. Les projets ne sont pas partagés entre utilisateurs.<br><br>
+&#9679; <b>Limites :</b> les devis, les réseaux (Calcul réseau), les favoris du catalogue et les projets complets (page PROJET) sont enregistrés dans le compte. ESTIMATION HORAIRE n’est pas encore incluse dans les projets complets. Les projets ne sont pas partagés entre utilisateurs.<br><br>
 <i>&#9679; <b>How to use:</b> on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.<br>
-&#9679; <b>Saving:</b> use the save button in QUOTE and in HVAC NETWORKS (Network calc).<br>
+&#9679; <b>Saving:</b> use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.<br>
 &#9679; <b>Privacy:</b> each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.<br>
-&#9679; <b>Limits:</b> only quotes, networks (Network calc) and catalogue favorites are saved in the account; the other modules are not yet. Projects are not shared between users.</i>
+&#9679; <b>Limits:</b> quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is not yet included in full projects. Projects are not shared between users.</i>
 </div>
 </div>
 
@@ -15511,7 +15511,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
       '<div class="frow"><span class="flb" data-cfr="Site :" data-cen="Site:">Site :</span><input class="fi" id="pj_site" type="text" style="max-width:100%" oninput="pjSave()"></div>' +
       '<div class="frow"><span class="flb" data-cfr="Établi par :" data-cen="Prepared by:">Établi par :</span><input class="fi" id="pj_by" type="text" style="max-width:100%" oninput="pjSave()"></div>' +
       '<div class="ph" style="margin-top:12px" data-cfr="Modules à inclure" data-cen="Modules to include">Modules à inclure</div><div id="pj_mods"></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn" onclick="pjPrint()" data-cfr="PDF combiné" data-cen="Combined PDF">PDF combiné</button><button class="btn" onclick="pjExport()" data-cfr="Enregistrer le projet (.json)" data-cen="Save project (.json)">Enregistrer le projet (.json)</button><button class="btn" onclick="document.getElementById(\'pj_file\').click()" data-cfr="Ouvrir un projet" data-cen="Open a project">Ouvrir un projet</button><input type="file" id="pj_file" accept=".json,application/json" style="display:none" onchange="pjImport(this)"></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn" onclick="pjPrint()" data-cfr="PDF combiné" data-cen="Combined PDF">PDF combiné</button><button class="btn" onclick="pjExport()" data-cfr="Enregistrer le projet (.json)" data-cen="Save project (.json)">Enregistrer le projet (.json)</button><button class="btn" onclick="pjCloudSave()" data-cfr="&#9729; Enregistrer dans mon compte" data-cen="&#9729; Save to my account">&#9729; Enregistrer dans mon compte</button><button class="btn" onclick="document.getElementById(\'pj_file\').click()" data-cfr="Ouvrir un projet" data-cen="Open a project">Ouvrir un projet</button><input type="file" id="pj_file" accept=".json,application/json" style="display:none" onchange="pjImport(this)"></div>' +
       '<div style="font-size:10px;color:var(--ts);margin-top:8px" data-cfr="Un module apparaît « avec données » dès que vous l\'avez utilisé sur cet appareil. Ouvrir un projet remplace les données des modules de cet appareil. CHAMBRE FROIDE et TRAITEMENT D\'AIR sont enregistrés dans le fichier du projet s\'ils ont été utilisés pendant cette session (le fichier météo EPW du traitement d\'air n\'est pas enregistré : rechargez-le après l\'ouverture)." data-cen="A module shows as “with data” once you have used it on this device. Opening a project replaces the module data on this device. COLD ROOM and AIR TREATMENT are saved in the project file if used during this session (the air treatment EPW weather file is not saved: reload it after opening)."> Un module apparaît « avec données » dès que vous l\'avez utilisé sur cet appareil. Ouvrir un projet remplace les données des modules de cet appareil. CHAMBRE FROIDE et TRAITEMENT D\'AIR sont enregistrés dans le fichier du projet s\'ils ont été utilisés pendant cette session (le fichier météo EPW du traitement d\'air n\'est pas enregistré : rechargez-le après l\'ouverture).</div></div>';
   }
   var SEL = {};
@@ -15531,6 +15531,36 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
     MODS.forEach(function (m) { if (m.live) { if (USED[m.id]) { try { d.data[m.key] = JSON.stringify(snap(m.live)); } catch (e) { /* sans effet */ } } return; } try { var v = localStorage.getItem(m.key); if (v) { d.data[m.key] = v; } } catch (e) { /* sans effet */ } });
     var name = ($('pj_proj').value || 'projet').replace(/[^\w\-]+/g, '_').slice(0, 40) + '.thermosys.json';
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  function pjBundle() {
+    var d = { app: 'thermosys', kind: 'project', version: 1, date: new Date().toISOString(), info: {}, data: {} };
+    ['pj_proj', 'pj_cli', 'pj_site', 'pj_by'].forEach(function (i) { var e = $(i); d.info[i] = e ? e.value : ''; });
+    MODS.forEach(function (m) { if (m.live) { if (USED[m.id]) { try { d.data[m.key] = JSON.stringify(snap(m.live)); } catch (e) { /* sans effet */ } } return; } try { var v = localStorage.getItem(m.key); if (v) { d.data[m.key] = v; } } catch (e) { /* sans effet */ } });
+    return d;
+  }
+  window.pjBundle = pjBundle;
+  window.pjCloudSave = function () {
+    var c = null; try { c = (typeof _sb !== 'undefined') ? _sb : null; } catch (e) { c = null; }
+    if (!c || !c.auth || !c.auth.getUser) { toast('Connexion requise.', 'Login required.'); return Promise.resolve(); }
+    return Promise.resolve(c.auth.getUser()).then(function (r) {
+      var u = r && r.data && r.data.user; if (!u || !u.id) { toast('Connexion requise.', 'Login required.'); return; }
+      var d = pjBundle();
+      if (!Object.keys(d.data).length) { toast('Rien à enregistrer : utilisez d\'abord au moins un module.', 'Nothing to save: use at least one module first.'); return; }
+      var pe = $('pj_proj'), name = ((pe && pe.value) || '').trim() || T('Projet ', 'Project ') + new Date().toLocaleDateString();
+      return Promise.resolve(c.from('projects').insert({ user_id: u.id, module: 'projet', name: name.slice(0, 120), data: d })).then(function (x) {
+        if (x && x.error) { toast('Erreur : ' + x.error.message, 'Error: ' + x.error.message); return; }
+        toast('Projet enregistré dans votre compte.', 'Project saved to your account.');
+        try { if (window.__mesProjets && window.__mesProjets.load) { window.__mesProjets.load(); } } catch (e) { /* sans effet */ }
+      });
+    }).catch(function () { toast('Erreur de sauvegarde.', 'Save error.'); });
+  };
+  window.pjApplyBundle = function (d) {
+    if (!d || d.app !== 'thermosys' || d.kind !== 'project' || !d.data || typeof d.data !== 'object') { toast('Projet non reconnu.', 'Project not recognised.'); return; }
+    window.thAsk(T('Remplacer les données des modules de cet appareil par celles du projet ?', 'Replace the module data on this device with the project data?'), function () {
+      MODS.forEach(function (m) { try { var v = d.data[m.key]; var ok = (typeof v === 'string' && v); if (m.live) { if (ok) { localStorage.setItem(PEND + m.id, v); } else { localStorage.removeItem(PEND + m.id); } return; } if (ok) { localStorage.setItem(m.key, v); } else { localStorage.removeItem(m.key); } } catch (e) { /* sans effet */ } });
+      try { localStorage.setItem(KEY, JSON.stringify({ sel: {}, f: d.info || {} })); } catch (e) { /* sans effet */ }
+      window.location.reload();
+    }, function () { /* annule */ });
   };
   window.pjImport = function (inp) {
     var f = inp.files && inp.files[0]; if (!f) { return; }
@@ -21432,7 +21462,7 @@ Object.keys(D).forEach(function(k){ E[k]=D[k]; });})();
 <script id="lang-es-aide-projets">
 (window.I18N3=window.I18N3||{dict:{}});
 (function(){var I=window.I18N3;var E=I.dict.es=I.dict.es||{};
-var D={"📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","📁 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","How to use:":"Modo de empleo:","on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.":"en la página INICIO, la sección «MIS PROYECTOS (CUENTA)» muestra los presupuestos, las redes y el número de favoritos del catálogo guardados en su cuenta. «Abrir» carga el proyecto en su módulo; «Eliminar» pide confirmación (segundo clic en 4 segundos); «Actualizar» vuelve a leer la lista; «Exportar todo (JSON)» descarga una copia de todos sus proyectos.","Saving:":"Guardado:","use the save button in QUOTE and in HVAC NETWORKS (Network calc).":"use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red).","Privacy:":"Privacidad:","each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.":"cada proyecto está vinculado a su cuenta y solo usted lo lee. El archivo exportado puede contener datos de sus clientes (nombres, números de identificación): consérvelo con el mismo cuidado que sus presupuestos.","Limits:":"Límites:","only quotes, networks (Network calc) and catalogue favorites are saved in the account; the other modules are not yet. Projects are not shared between users.":"solo se guardan en la cuenta los presupuestos, las redes (Cálculo de red) y los favoritos del catálogo; los demás módulos todavía no. Los proyectos no se comparten entre usuarios."};
+var D={"📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","📁 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","How to use:":"Modo de empleo:","on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.":"en la página INICIO, la sección «MIS PROYECTOS (CUENTA)» muestra los presupuestos, las redes y el número de favoritos del catálogo guardados en su cuenta. «Abrir» carga el proyecto en su módulo; «Eliminar» pide confirmación (segundo clic en 4 segundos); «Actualizar» vuelve a leer la lista; «Exportar todo (JSON)» descarga una copia de todos sus proyectos.","Saving:":"Guardado:","use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.":"use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red); para los demás módulos (cámara frigorífica, ciclo frigorífico, cargas, etc.), use «Guardar en mi cuenta» en PROYECTO. CÁMARA FRIGORÍFICA, TRATAMIENTO DE AIRE y CICLO FRIGORÍFICO solo se incluyen si se han usado desde que se abrió la página.","Privacy:":"Privacidad:","each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.":"cada proyecto está vinculado a su cuenta y solo usted lo lee. El archivo exportado puede contener datos de sus clientes (nombres, números de identificación): consérvelo con el mismo cuidado que sus presupuestos.","Limits:":"Límites:","quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is not yet included in full projects. Projects are not shared between users.":"se guardan en la cuenta los presupuestos, las redes (Cálculo de red), los favoritos del catálogo y los proyectos completos (página PROYECTO). ESTIMACIÓN HORARIA todavía no está incluida en los proyectos completos. Los proyectos no se comparten entre usuarios."};
 Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
 </script>
 <script id="projets-compte-module">
@@ -21440,16 +21470,16 @@ Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
 (function(){
 'use strict';
 var FR={title:'MES PROJETS (COMPTE)',intro:'Vos devis, réseaux et favoris enregistrés dans votre compte. Vous seul y avez accès.',
- quotes:'Devis',nets:'Réseaux',favs:'Favoris du catalogue',none_q:'Aucun devis enregistré.',none_n:'Aucun réseau enregistré.',none_f:'Aucun favori enregistré.',
+ quotes:'Devis',nets:'Réseaux',projs:'Projets complets',none_p:'Aucun projet complet enregistré.',favs:'Favoris du catalogue',none_q:'Aucun devis enregistré.',none_n:'Aucun réseau enregistré.',none_f:'Aucun favori enregistré.',
  open:'Ouvrir',del:'Supprimer',confirm:'Confirmer ?',refresh:'Actualiser',export:'Exporter tout (JSON)',manage:'Gérer dans DEVIS',
  login:'Connectez-vous pour voir vos projets.',loading:'Chargement…',err:'Erreur de chargement.',
- hint:'Pour enregistrer : utilisez le bouton de sauvegarde dans DEVIS et dans RÉSEAUX HVAC (Calcul réseau).',
+ hint:'Pour enregistrer : bouton de sauvegarde dans DEVIS et dans RÉSEAUX HVAC (Calcul réseau) ; « Enregistrer dans mon compte » dans PROJET pour les autres modules.',
  deleted:'Projet supprimé',exported:'Export téléchargé',noexp:'Rien à exporter'};
 var EN={title:'MY PROJECTS (ACCOUNT)',intro:'Your quotes, networks and favorites saved in your account. Only you can access them.',
- quotes:'Quotes',nets:'Networks',favs:'Catalogue favorites',none_q:'No saved quotes.',none_n:'No saved networks.',none_f:'No saved favorites.',
+ quotes:'Quotes',nets:'Networks',projs:'Full projects',none_p:'No saved full projects.',favs:'Catalogue favorites',none_q:'No saved quotes.',none_n:'No saved networks.',none_f:'No saved favorites.',
  open:'Open',del:'Delete',confirm:'Confirm?',refresh:'Refresh',export:'Export all (JSON)',manage:'Manage in QUOTE',
  login:'Sign in to see your projects.',loading:'Loading…',err:'Loading error.',
- hint:'To save: use the save button in QUOTE and in HVAC NETWORKS (Network calc).',
+ hint:'To save: use the save button in QUOTE and in HVAC NETWORKS (Network calc); “Save to my account” in PROJECT for the other modules.',
  deleted:'Project deleted',exported:'Export downloaded',noexp:'Nothing to export'};
 var S={rows:[],fav:0,uid:null,state:'init',last:null,pending:null,timer:null,loadedAt:0};
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -21479,8 +21509,8 @@ function draw(force){var el=document.getElementById('home-projets-panel');if(!el
  else if(S.state==='loading'||S.state==='init')h+='<p style="font-size:11px;color:var(--ts)">'+esc(T.loading)+'</p>';
  else if(S.state==='error')h+='<p style="font-size:11px;color:var(--ts)">'+esc(T.err)+'</p>'+btn(T.refresh,'refresh','x','x');
  else{
-  var q=S.rows.filter(function(r){return r.module==='devis';}),n=S.rows.filter(function(r){return r.module==='reseau_hyd';});
-  h+=section(T,T.quotes,'devis',q,T.none_q)+section(T,T.nets,'reseau_hyd',n,T.none_n)+section(T,T.favs,'dv_favoris',[],T.none_f,S.fav);
+  var q=S.rows.filter(function(r){return r.module==='devis';}),n=S.rows.filter(function(r){return r.module==='reseau_hyd';}),pj=S.rows.filter(function(r){return r.module==='projet';});
+  h+=section(T,T.quotes,'devis',q,T.none_q)+section(T,T.nets,'reseau_hyd',n,T.none_n)+section(T,T.projs,'projet',pj,T.none_p)+section(T,T.favs,'dv_favoris',[],T.none_f,S.fav);
   h+='<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+btn(T.refresh,'refresh','x','x')+btn(T.export,'export','x','x')+'</div><p style="font-size:10.5px;color:var(--ts);margin:8px 0 0">'+esc(T.hint)+'</p>';}
  el.innerHTML=h;}
 function setState(s){S.state=s;draw(true);}
@@ -21489,7 +21519,7 @@ function session(){var c=sb();if(!c||!c.auth||!c.auth.getSession)return Promise.
 function load(){var c=sb();return session().then(function(u){
  if(!u){S.uid=null;S.rows=[];S.fav=0;setState('login');return;}
  S.uid=u.id;setState('loading');
- var qq=function(cols){return Promise.resolve(c.from('projects').select(cols).in('module',['devis','reseau_hyd']).eq('user_id',u.id).order('created_at',{ascending:false}));};
+ var qq=function(cols){return Promise.resolve(c.from('projects').select(cols).in('module',['devis','reseau_hyd','projet']).eq('user_id',u.id).order('created_at',{ascending:false}));};
  return qq('id,module,name,created_at,client:data->>client').then(function(r0){return (r0&&r0.error)?qq('id,module,name,created_at'):r0;}).then(function(r){
   if(!r||r.error){setState('error');return;}
   S.rows=r.data||[];
@@ -21497,8 +21527,13 @@ function load(){var c=sb();return session().then(function(u){
    var it=f&&f.data&&f.data.data&&f.data.data.items;S.fav=(it&&it.length)||0;S.loadedAt=Date.now();setState('ready');});
  });}).catch(function(){setState('error');});}
 function setOpt(selId,id){var sel=document.getElementById(selId);if(!sel)return false;sel.innerHTML='<option value="'+id+'">'+id+'</option>';sel.value=id;return true;}
+function openProjet(id){var c=sb();if(!c||!S.uid)return;
+ return Promise.resolve(c.from('projects').select('data').eq('id',id).eq('user_id',S.uid).maybeSingle()).then(function(r){
+  var d=r&&r.data&&r.data.data;if(!d||r.error||typeof window.pjApplyBundle!=='function'){toast(T().err,'e');return;}
+  window.pjApplyBundle(d);});}
 function doOpen(id,mod){
  if(mod==='devis'){if(typeof goPage==='function')goPage('devis');if(setOpt('dvCloudList',id)&&typeof loadDevisFromCloud==='function')return loadDevisFromCloud();}
+ else if(mod==='projet'){return openProjet(id);}
  else if(mod==='reseau_hyd'){if(typeof goPage==='function')goPage('hydraulique');
   try{var b=document.querySelectorAll('#pg-hydraulique .tabs .tab')[10];if(typeof showTab==='function')showTab('hyd',10,b);}catch(e){}
   if(setOpt('rsCloudList',id)&&typeof loadReseauFromCloud==='function')return loadReseauFromCloud();}
@@ -21509,7 +21544,7 @@ function doDelete(id){var c=sb();if(!c||!S.uid)return;
 function T(){return L();}
 function download(name,text){try{var b=new Blob([text],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href);document.body.removeChild(a);}catch(e){}},500);return true;}catch(e){return false;}}
 function doExport(){var c=sb();if(!c||!S.uid)return;
- return Promise.resolve(c.from('projects').select('module,name,created_at,updated_at,data').in('module',['devis','reseau_hyd','dv_favoris']).eq('user_id',S.uid).order('created_at',{ascending:false})).then(function(r){
+ return Promise.resolve(c.from('projects').select('module,name,created_at,updated_at,data').in('module',['devis','reseau_hyd','projet','dv_favoris']).eq('user_id',S.uid).order('created_at',{ascending:false})).then(function(r){
   if(!r||r.error){toast(T().err,'e');return;}
   var rows=r.data||[];if(!rows.length){toast(T().noexp,'w');return;}
   var d=new Date(),p=function(n){return (n<10?'0':'')+n;};
@@ -21533,10 +21568,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script id="lang-es-projet-cloud">
+(window.I18N3=window.I18N3||{dict:{}});
+(function(){var E=window.I18N3.dict.es=window.I18N3.dict.es||{};
+var D={"\u2601 Save to my account":"\u2601 Guardar en mi cuenta"};
+Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
+</script>
 <script id="lang-es-projets-compte">
 (window.I18N3=window.I18N3||{dict:{}});
 (function(){var I=window.I18N3;var E=I.dict.es=I.dict.es||{};
-var D={"MY PROJECTS (ACCOUNT)":"MIS PROYECTOS (CUENTA)","Your quotes, networks and favorites saved in your account. Only you can access them.":"Sus presupuestos, redes y favoritos guardados en su cuenta. Solo usted tiene acceso.","Quotes":"Presupuestos","Networks":"Redes","Catalogue favorites":"Favoritos del catálogo","No saved quotes.":"Ningún presupuesto guardado.","No saved networks.":"Ninguna red guardada.","No saved favorites.":"Ningún favorito guardado.","Open":"Abrir","Delete":"Eliminar","Confirm?":"¿Confirmar?","Refresh":"Actualizar","Export all (JSON)":"Exportar todo (JSON)","Manage in QUOTE":"Gestionar en PRESUPUESTO","Sign in to see your projects.":"Inicie sesión para ver sus proyectos.","Loading…":"Cargando…","Loading error.":"Error de carga.","To save: use the save button in QUOTE and in HVAC NETWORKS (Network calc).":"Para guardar: use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red).","Project deleted":"Proyecto eliminado","Export downloaded":"Exportación descargada","Nothing to export":"Nada que exportar"};
+var D={"Full projects":"Proyectos completos","No saved full projects.":"Ningún proyecto completo guardado.","To save: use the save button in QUOTE and in HVAC NETWORKS (Network calc); “Save to my account” in PROJECT for the other modules.":"Para guardar: use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red); «Guardar en mi cuenta» en PROYECTO para los demás módulos.","MY PROJECTS (ACCOUNT)":"MIS PROYECTOS (CUENTA)","Your quotes, networks and favorites saved in your account. Only you can access them.":"Sus presupuestos, redes y favoritos guardados en su cuenta. Solo usted tiene acceso.","Quotes":"Presupuestos","Networks":"Redes","Catalogue favorites":"Favoritos del catálogo","No saved quotes.":"Ningún presupuesto guardado.","No saved networks.":"Ninguna red guardada.","No saved favorites.":"Ningún favorito guardado.","Open":"Abrir","Delete":"Eliminar","Confirm?":"¿Confirmar?","Refresh":"Actualizar","Export all (JSON)":"Exportar todo (JSON)","Manage in QUOTE":"Gestionar en PRESUPUESTO","Sign in to see your projects.":"Inicie sesión para ver sus proyectos.","Loading…":"Cargando…","Loading error.":"Error de carga.","To save: use the save button in QUOTE and in HVAC NETWORKS (Network calc).":"Para guardar: use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red).","Project deleted":"Proyecto eliminado","Export downloaded":"Exportación descargada","Nothing to export":"Nada que exportar"};
 Object.keys(D).forEach(function(k){ E[k]=D[k]; });})();
 </script>
 <script id="home-ref-module">
