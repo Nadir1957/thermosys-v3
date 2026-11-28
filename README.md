@@ -34,9 +34,10 @@ L'application fonctionne comme un fichier HTML unique (`dist/index.html`) déplo
 - **OCR-IA** — lecture de plaques signalétiques
 - **CHAMBRE FROIDE** — charges, système mono ou bi-étage, charge en fluide et sécurité EN 378, énergie et coût, isolation et condensation, note PDF
 - **TRAITEMENT D'AIR** — CTA, rooftop, salles propres ; psychrométrie, récupération, filtres, cascade de pressions, énergie annuelle sur 8760 h (fichier météo EPW), COP variable selon la charge (EN 14825)
-- **ESTIMATION HORAIRE** — charge horaire avec inertie ; comparée à ASHRAE 140, à EnergyPlus 23.2 (12 maisons) et aux mesures de Holzkirchen (AIE EBC Annexes 58 et 71) ; chiffres détaillés dans la page VALIDATION
+- **ESTIMATION HORAIRE** — charge horaire avec inertie ; comparée à ASHRAE 140, à EnergyPlus 23.2 (30 maisons, 10 climats) et aux mesures de Holzkirchen (AIE EBC Annexes 58 et 71) ; chiffres détaillés dans la page VALIDATION
 - **CYCLE FRIGORIFIQUE** — compresseur scroll calibré, catalogue Danfoss
 - **RÉSEAUX / PROJET** — réseaux de tuyauteries, projets enregistrés dans le compte (devis, réseaux), note combinée PDF
+- **MES PROJETS (COMPTE)** — section de l'accueil : liste, ouverture, suppression (confirmation en 2 clics) et export JSON des devis, réseaux et favoris enregistrés dans le compte de l'utilisateur
 - **VALIDATION** — page des vérifications (tests automatiques de non-régression dans `tests/`)
 
 ## 🔐 Authentification
