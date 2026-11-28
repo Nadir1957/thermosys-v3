@@ -1,6 +1,43 @@
 ====================================================================
 THERMOSYS v3 — ETAT DE REFERENCE OFFICIEL
 ====================================================================
+Date de cette note : 28 novembre 2026
+
+REFERENCE OFFICIELLE ACTUELLE :
+ dist\index.html sur le PC = GitHub github.com/Nadir1957/thermosys-v3
+ (dernier commit : 1985ec9) = Vercel (production) thermosys-v3.vercel.app
+ Sauvegarde complete a 5 emplacements : a faire seulement a la fin du projet.
+
+Changements depuis le 24 octobre 2026 (resume) :
+ - Espagnol public depuis le 14 novembre (bouton FR > EN > ES).
+ - Nouveaux modules : ESTIMATION HORAIRE, CYCLE FRIGORIFIQUE, RESEAUX,
+   page VALIDATION, tests de non-regression dans tests\ (README_TESTS.txt).
+ - Verification ESTIMATION HORAIRE : ASHRAE 140, EnergyPlus 23.2 sur 30 maisons
+   (Alger, Ghardaia, Ouargla, Denver, Paris, Madrid, Oslo, Singapour, Shanghai, Toluca),
+   mesures de Holzkirchen.
+ - 27 novembre : journal d'initialisation traduit en anglais ; fiches
+   d'actionneurs (unites, plus de valeurs vides) ; AIDE section 17 ; points de
+   congelation ail -2,7 C et pomme de terre -1,7 C ; PRG des melanges (annexe VI
+   du reglement UE 2024/573) ; facteurs d'emission du reseau (22 pays, Ember,
+   cycle de vie) ; lecture vocale du RAPPORT pour le traitement d'air.
+ - 28 novembre : page d'ACCUEIL, section « Comparaisons de reference et limites du calcul horaire » ;
+   validation internationale de l'estimation horaire (6 climats de plus : Paris, Madrid, Oslo, Singapour,
+   Shanghai, Toluca ; 30 cas, 10 climats ; fichiers meteo dans tests\meteo) ; OCR : modele Gemini reglable
+   depuis Vercel (variables GEMINI_MODEL = gemini-3.5-flash-lite, GEMINI_API_VERSION = v1beta par defaut,
+   GEMINI_MAX_TOKENS, GEMINI_THINKING), reponses plus coupees, blocs repetes supprimes, textes de
+   l'application sans numero de version (« Gemini »). Modele precedent gemini-2.5-flash : retrait annonce
+   le 1er decembre 2026 (source secondaire, page officielle Google non verifiee). Resultats OCR a toujours
+   verifier par le technicien (une ligne peut manquer d'un passage a l'autre).
+ - Documents a jour : Manuel fonctionnel v3.5, annexe ONDA (mise a jour du
+   27 novembre 2026), README.md du depot.
+ - A faire ensuite : section d'accueil des comparaisons de reference, puis
+   "Mes projets (compte)".
+
+Le texte ci-dessous est l'etat du 24 octobre 2026, conserve comme historique.
+
+====================================================================
+THERMOSYS v3 — ETAT DE REFERENCE OFFICIEL
+====================================================================
 Date de cette note : 24 octobre 2026
 
 REFERENCE OFFICIELLE ACTUELLE :
@@ -200,6 +237,9 @@ ETAPE 33 : MESSAGES INTEGRES - 17 alert() et 7 confirm() du navigateur remplaces
  - api/ocr.js : connexion Supabase requise + statut approved/admin, origine thermosys-v3*.vercel.app, 40 demandes
    par 10 min et par utilisateur (compteur en memoire, indicatif), image max 8 Mo. Cle Gemini en forfait GRATUIT :
    pas de facture possible (a revoir si une carte bancaire est liee).
+   (28/11 : modele OCR = gemini-3.5-flash-lite via la variable Vercel GEMINI_MODEL ; politique de confidentialite a faire revoir par l'avocat si l'offre payante est utilisee.)
+ (28/11 : page ACCUEIL > MES PROJETS (COMPTE) : liste, ouverture, suppression a 2 clics, export JSON des devis, reseaux et favoris ; commits c3364c7 et eb34a64 ; AIDE bloc 30 ; tests projets_compte (25) et aide_projets (8). Reste a faire : test d'isolation avec un 2e compte ; enregistrement dans le compte pour CHAMBRE FROIDE, ESTIMATION HORAIRE, CYCLE FRIGORIFIQUE.)
+ (28/11 : test d'isolation entre 2 comptes REUSSI pour Mes projets (chaque compte ne voit que ses devis, dans les deux sens). Ecrans de bienvenue et de connexion : selecteur FR/EN/ES + mention 'trilingue' (commit 1985ec9, test ecran_langues 8 OK). Rappel : la fenetre privee demarre en francais, langue par defaut. Bluetooth/OBD : toujours masques ; iOS ne les permet pas dans Safari (Bluefy ou application native a tester plus tard, adaptateurs BLE seulement).)
  - A NOTER : l'inscription est OUVERTE (tout nouveau compte est 'approved' automatiquement, approved_at vide).
    A revoir au lancement de l'offre payante. Mention a prevoir dans la politique de confidentialite : forfait
    gratuit Gemini = images possiblement utilisees par Google pour ameliorer ses services.
