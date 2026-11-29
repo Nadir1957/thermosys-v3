@@ -252,7 +252,7 @@ export default async function handler(req, res) {
       let L = String(txt).split('\n').filter(x => !/^\s*```[A-Za-z]*\s*$/.test(x));
       // 1) phrase d'introduction de l'IA avant le premier element de la liste
       let s0 = 0; while (s0 < L.length && L[s0].trim() && !/^\s*\*/.test(L[s0])) s0++;
-      if (s0 > 0 && s0 < L.length && /^\s*(Voici|Here is|Here are|Here's|Aqu[ií] (?:est[aá]|tienes|tiene)|A continuaci[oó]n|Bas[aá]ndose|Seg[uú]n la imagen|Based on|Bas[eé] sur|Sur la base|D'apr[eè]s|En se basant)/i.test(L[0])) L = L.slice(s0);
+      if (s0 > 0 && s0 < L.length && /^\s*(Voici|Here is|Here are|Here's|Aqu[ií] (?:est[aá]|tienes|tiene)|A continuaci[oó]n|Bas[aá]ndose|Seg[uú]n la imagen|Based on|Bas[eé] sur|Sur la base|D'apr[eè]s|En se basant)/i.test(L[0]) || (/:\s*$/.test(L.slice(0, s0).join(' ').trim()) && L.slice(0, s0).join(' ').trim().split(/\s+/).length >= 6 && L.slice(0, s0).join(' ').length < 400)) L = L.slice(s0);
       // 2) paires Libelle/Valeur repetees
       const out = [], seen = new Map();
       for (let i = 0; i < L.length; i++) {
