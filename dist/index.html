@@ -2139,11 +2139,11 @@
 &#9679; <b>Utilisation :</b> sur la page ACCUEIL, la section « MES PROJETS (COMPTE) » liste vos devis, vos réseaux et le nombre de favoris du catalogue enregistrés dans votre compte. « Ouvrir » charge le projet dans son module ; « Supprimer » demande une confirmation (second clic dans les 4 secondes) ; « Actualiser » relit la liste ; « Exporter tout (JSON) » télécharge une copie de tous vos projets.<br>
 &#9679; <b>Enregistrement :</b> utilisez le bouton de sauvegarde dans DEVIS et dans RÉSEAUX HVAC (Calcul réseau) ; pour les autres modules (chambre froide, cycle frigorifique, charges, etc.), utilisez « Enregistrer dans mon compte » dans PROJET. CHAMBRE FROIDE, TRAITEMENT D’AIR et CYCLE FRIGORIFIQUE ne sont inclus que s’ils ont été utilisés depuis l’ouverture de la page.<br>
 &#9679; <b>Confidentialité :</b> chaque projet est rattaché à votre compte et n’est lu que par vous. Le fichier exporté peut contenir des données de vos clients (noms, numéros d’identification) : conservez-le avec le même soin que vos devis.<br>
-&#9679; <b>Limites :</b> les devis, les réseaux (Calcul réseau), les favoris du catalogue et les projets complets (page PROJET) sont enregistrés dans le compte. ESTIMATION HORAIRE n’est pas encore incluse dans les projets complets. Les projets ne sont pas partagés entre utilisateurs.<br><br>
+&#9679; <b>Limites :</b> les devis, les réseaux (Calcul réseau), les favoris du catalogue et les projets complets (page PROJET) sont enregistrés dans le compte. ESTIMATION HORAIRE est incluse dans les projets complets, avec ses réglages et son fichier météo (compressé) ; après ouverture d’un projet, les résultats se recalculent à l’ouverture de la page ESTIMATION HORAIRE. Les projets ne sont pas partagés entre utilisateurs.<br><br>
 <i>&#9679; <b>How to use:</b> on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.<br>
 &#9679; <b>Saving:</b> use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.<br>
 &#9679; <b>Privacy:</b> each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.<br>
-&#9679; <b>Limits:</b> quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is not yet included in full projects. Projects are not shared between users.</i>
+&#9679; <b>Limits:</b> quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is included in full projects, with its settings and its weather file (compressed); after opening a project, the results are recalculated when the HOURLY ESTIMATE page is opened. Projects are not shared between users.</i>
 </div>
 </div>
 
@@ -15416,6 +15416,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
     { id: 'heat', key: 'thermosys_heat_v1', fr: 'CHAUFFAGE — déperditions EN 12831', en: 'HEATING — EN 12831 heat loss', fn: 'htPrint', page: 'heat' },
     { id: 'elec', key: 'thermosys_elec_v1', fr: 'ÉLECTRICITÉ — câbles et protections', en: 'ELECTRICAL — cables and protection', fn: 'elPrint', page: 'elec' },
     { id: 'mecha', key: 'thermosys_mecha_v1', fr: 'MÉCATRONIQUE — signaux, moteur, vibrations, volets', en: 'MECHATRONICS — signals, motor, vibration, dampers', fn: 'mcPrint', page: 'mecha' },
+    { id: 'hourly', key: 'thermosys_hourly_v1', fr: 'ESTIMATION HORAIRE — chauffage et refroidissement', en: 'HOURLY ESTIMATE — heating and cooling', fn: 'hzPrint', page: 'hourly' },
     { id: 'cold', live: 'pg-coldroom', key: 'thermosys_cold_v1', calc: 'crCalc', fr: 'CHAMBRE FROIDE — bilan, cycle, charge, énergie', en: 'COLD ROOM — load, cycle, charge, energy', fn: 'crPrint', page: 'coldroom' },
     { id: 'air', live: 'pg-airtreat', key: 'thermosys_air_v1', calc: 'atCalc', fr: 'TRAITEMENT D\'AIR — CTA, salles propres', en: 'AIR TREATMENT — AHU, clean rooms', fn: 'atPrint', page: 'airtreat' },
     { id: 'cyc', live: 'pg-cycle', key: 'thermosys_cycle_v1', calc: 'cyCalc', fr: 'CYCLE FRIGORIFIQUE — log p–h, COP, puissances', en: 'REFRIGERATION CYCLE — log p–h, COP, power', fn: 'cyPrint', page: 'cycle' }
@@ -21473,7 +21474,7 @@ Object.keys(D).forEach(function(k){ E[k]=D[k]; });})();
 <script id="lang-es-aide-projets">
 (window.I18N3=window.I18N3||{dict:{}});
 (function(){var I=window.I18N3;var E=I.dict.es=I.dict.es||{};
-var D={"📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","📁 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","How to use:":"Modo de empleo:","on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.":"en la página INICIO, la sección «MIS PROYECTOS (CUENTA)» muestra los presupuestos, las redes y el número de favoritos del catálogo guardados en su cuenta. «Abrir» carga el proyecto en su módulo; «Eliminar» pide confirmación (segundo clic en 4 segundos); «Actualizar» vuelve a leer la lista; «Exportar todo (JSON)» descarga una copia de todos sus proyectos.","Saving:":"Guardado:","use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.":"use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red); para los demás módulos (cámara frigorífica, ciclo frigorífico, cargas, etc.), use «Guardar en mi cuenta» en PROYECTO. CÁMARA FRIGORÍFICA, TRATAMIENTO DE AIRE y CICLO FRIGORÍFICO solo se incluyen si se han usado desde que se abrió la página.","Privacy:":"Privacidad:","each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.":"cada proyecto está vinculado a su cuenta y solo usted lo lee. El archivo exportado puede contener datos de sus clientes (nombres, números de identificación): consérvelo con el mismo cuidado que sus presupuestos.","Limits:":"Límites:","quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is not yet included in full projects. Projects are not shared between users.":"se guardan en la cuenta los presupuestos, las redes (Cálculo de red), los favoritos del catálogo y los proyectos completos (página PROYECTO). ESTIMACIÓN HORARIA todavía no está incluida en los proyectos completos. Los proyectos no se comparten entre usuarios."};
+var D={"📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","📁 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","How to use:":"Modo de empleo:","on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.":"en la página INICIO, la sección «MIS PROYECTOS (CUENTA)» muestra los presupuestos, las redes y el número de favoritos del catálogo guardados en su cuenta. «Abrir» carga el proyecto en su módulo; «Eliminar» pide confirmación (segundo clic en 4 segundos); «Actualizar» vuelve a leer la lista; «Exportar todo (JSON)» descarga una copia de todos sus proyectos.","Saving:":"Guardado:","use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.":"use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red); para los demás módulos (cámara frigorífica, ciclo frigorífico, cargas, etc.), use «Guardar en mi cuenta» en PROYECTO. CÁMARA FRIGORÍFICA, TRATAMIENTO DE AIRE y CICLO FRIGORÍFICO solo se incluyen si se han usado desde que se abrió la página.","Privacy:":"Privacidad:","each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.":"cada proyecto está vinculado a su cuenta y solo usted lo lee. El archivo exportado puede contener datos de sus clientes (nombres, números de identificación): consérvelo con el mismo cuidado que sus presupuestos.","Limits:":"Límites:","quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is included in full projects, with its settings and its weather file (compressed); after opening a project, the results are recalculated when the HOURLY ESTIMATE page is opened. Projects are not shared between users.":"se guardan en la cuenta los presupuestos, las redes (Cálculo de red), los favoritos del catálogo y los proyectos completos (página PROYECTO). ESTIMACIÓN HORARIA se incluye en los proyectos completos, con sus ajustes y su archivo meteorológico (comprimido); tras abrir un proyecto, los resultados se recalculan al abrir la página ESTIMACIÓN HORARIA. Los proyectos no se comparten entre usuarios."};
 Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
 </script>
 <script id="projets-compte-module">
@@ -21578,6 +21579,12 @@ function start(){draw(true);watch();setInterval(function(){draw(false);},250);se
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+</script>
+<script id="lang-es-hourly-projet">
+(window.I18N3=window.I18N3||{dict:{}});
+(function(){var E=window.I18N3.dict.es=window.I18N3.dict.es||{};
+var D={"HOURLY ESTIMATE — heating and cooling":"ESTIMACIÓN HORARIA — calefacción y refrigeración"};
+Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
 </script>
 <script id="lang-es-projet-cloud">
 (window.I18N3=window.I18N3||{dict:{}});
@@ -23654,9 +23661,9 @@ var PG = {
 };
 var ROW = Math.PI;
 function defaults() { return { W: 10, D: 8, H: 2.7, az0: 0, aw0: 8, aw1: 3, aw2: 3, aw3: 3, wall: 'dbl', wins: 0, wabs: 0.6, roof: 'slab', rins: 0, rabs: 0.6, floor: 'slab', fins: 0, glz: 'dbl', U: 2.8, g: 0.75, inf: 0.5, gb: 200, go: 300, of: 17, ot: 23, ctl: 'op', heatT: 20, sb: 1, sbT: 16, sbF: 23, sbTo: 6, cool: 1, coolT: 26 }; }
-var S = defaults(), WX = null, WXERR = '', R = null, STALE = false, BUSY = false, MSG = '';
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
-function restore() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') { var d = defaults(), k; for (k in d) { if (o[k] !== undefined && typeof o[k] === typeof d[k]) { d[k] = o[k]; } } S = d; } } catch (e) { } }
+var S = defaults(), WX = null, WXERR = '', R = null, STALE = false, BUSY = false, MSG = '', WXB = '', AUTO = false;
+function save() { try { var o = Object.assign({}, S); if (WXB) { o.__wx = WXB; } localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
+function restore() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && typeof o === 'object') { if (typeof o.__wx === 'string') { WXB = o.__wx; } var d = defaults(), k; for (k in d) { if (o[k] !== undefined && typeof o[k] === typeof d[k]) { d[k] = o[k]; } } S = d; } } catch (e) { } }
 function normAz(a) { a = ((a + 180) % 360 + 360) % 360 - 180; return a; }
 function compass(az) { var a = normAz(az), b = Math.abs(a), s; if (b <= 22.5) { s = t('S'); } else if (b <= 67.5) { s = t('S') + (a > 0 ? t('W') : t('E')); } else if (b <= 112.5) { s = a > 0 ? t('W') : t('E'); } else if (b <= 157.5) { s = t('N') + (a > 0 ? t('W') : t('E')); } else { s = t('N'); } return s; }
 function inRange(h, a, b) { var hh = h - 1; return a < b ? (hh >= a && hh < b) : (hh >= a || hh < b); }
@@ -23715,13 +23722,41 @@ function readZip(buf) {
   return bad();
 }
 function wxStats(w) { var s = 0, mn = 99, mx = -99, g = 0, i; for (i = 0; i < w.rows.length; i++) { var r = w.rows[i]; s += r.Te; if (r.Te < mn) { mn = r.Te; } if (r.Te > mx) { mx = r.Te; } g += r.ghi; } return { mean: s / w.rows.length, min: mn, max: mx, ghi: g / 1000 }; }
+/* meteo enregistree avec le projet : 8760 lignes en entiers, compressees (gzip) puis en texte ; relue a l'ouverture */
+var DM = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+function calIdx(i) { var d = Math.floor(i / 24), h = i % 24 + 1, m = 0; while (d >= DM[m]) { d -= DM[m]; m++; } return [m + 1, d + 1, h]; }
+function toB64(u8) { var s = '', i; for (i = 0; i < u8.length; i += 0x8000) { s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); } return btoa(s); }
+function fromB64(b) { var s = atob(b), u = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) { u[i] = s.charCodeAt(i); } return u; }
+function streamBytes(u8, Ctor, fmt) { var cs = new Ctor(fmt), w = cs.writable.getWriter(); w.write(u8); w.close(); return new Response(cs.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
+function qn(x, k) { var v = Math.round(x * k); return isFinite(v) ? v : 0; }
+function packWx(w) {
+  try {
+    var n = w.rows.length, A = [], i, r, c;
+    if (n !== 8760) { return Promise.resolve(''); }
+    for (i = 0; i < n; i++) { r = w.rows[i]; c = calIdx(i); if (r.mo !== c[0] || r.d !== c[1] || r.h !== c[2]) { return Promise.resolve(''); }
+      A.push(qn(r.Te, 100), qn(r.I0n, 1), qn(r.ir, 1), qn(r.p, 1), qn(r.ghi, 1), qn(r.dni, 1), qn(r.dhi, 1), qn(r.ws, 100), qn(r.wd, 1)); }
+    var u8 = new TextEncoder().encode(JSON.stringify({ loc: w.loc, a: A }));
+    if (typeof CompressionStream === 'function') { return streamBytes(u8, CompressionStream, 'gzip').then(function (z) { return 'g:' + toB64(z); }, function () { return ''; }); }
+    return Promise.resolve('r:' + toB64(u8));
+  } catch (e) { return Promise.resolve(''); }
+}
+function unpackWx(b) {
+  var u = fromB64(b.slice(2)), jp = (b.slice(0, 2) === 'g:') ? streamBytes(u, DecompressionStream, 'gzip') : Promise.resolve(u);
+  return jp.then(function (x) {
+    var o = JSON.parse(new TextDecoder().decode(x)), A = o.a, rows = [], i, k, c;
+    for (i = 0; i * 9 < A.length; i++) { k = i * 9; c = calIdx(i); rows.push({ mo: c[0], d: c[1], h: c[2], Te: A[k] / 100, I0n: A[k + 1], ir: A[k + 2], p: A[k + 3], ghi: A[k + 4], dni: A[k + 5], dhi: A[k + 6], ws: A[k + 7] / 100, wd: A[k + 8] }); }
+    if (rows.length !== 8760) { throw new Error('wx'); }
+    var w = { loc: o.loc, rows: rows }; w.st = wxStats(w); return w;
+  });
+}
+function restoreWx() { if (!WXB || WX) { return; } unpackWx(WXB).then(function (w) { if (!WX) { WX = w; AUTO = true; render(); } }, function () { WXB = ''; }); }
 function loadWx(file) {
-  WXERR = ''; WX = null; R = null; STALE = false;
+  WXERR = ''; WX = null; R = null; STALE = false; WXB = ''; AUTO = false;
   if (file.size > 20 * 1024 * 1024) { WXERR = t('wxbig'); render(); return; }
   var rd = new FileReader();
   rd.onload = function () {
     var buf = rd.result, u = new Uint8Array(buf), isZip = u[0] === 0x50 && u[1] === 0x4b, pr = isZip ? readZip(buf) : Promise.resolve(new TextDecoder('utf-8').decode(buf));
-    pr.then(function (txt) { try { WX = parseEPW(txt); WX.st = wxStats(WX); } catch (e) { WXERR = t('wxbadfile'); } render(); }, function () { WXERR = t('wxbadzip'); render(); });
+    pr.then(function (txt) { try { WX = parseEPW(txt); WX.st = wxStats(WX); packWx(WX).then(function (b) { WXB = b || ''; save(); }); } catch (e) { WXERR = t('wxbadfile'); } render(); }, function () { WXERR = t('wxbadzip'); render(); });
   };
   rd.readAsArrayBuffer(file);
 }
@@ -23741,14 +23776,15 @@ function run() {
   var bad = validate(); if (bad) { MSG = t('bad') + lblOf(bad); render(); return; }
   BUSY = true; render();
   setTimeout(function () {
-    try {
+    try { doRun(); } catch (e) { MSG = 'Error: ' + (e && e.message); R = null; }
+    BUSY = false; render();
+  }, 40);
+}
+function doRun() {
       var cfg = buildCfg(S, WX.st.mean), out = simulate(WX, cfg, { dt: 900, passes: 2 }), sm = summarize(WX, out), i, hot = 0, tmn = 99, tmx = -99;
       for (i = 0; i < out.TA.length; i++) { var x = out.TA[i]; if (x > 28) { hot++; } if (x < tmn) { tmn = x; } if (x > tmx) { tmx = x; } }
       R = { sm: sm, hot: hot, tmn: tmn, tmx: tmx, area: S.W * S.D, s: JSON.parse(JSON.stringify(S)), wx: { name: WX.loc.name, country: WX.loc.country }, when: new Date() };
-      STALE = false;
-    } catch (e) { MSG = 'Error: ' + (e && e.message); R = null; }
-    BUSY = false; render();
-  }, 40);
+      STALE = false; save();
 }
 var CHKR = null;
 function runCheck() {
@@ -23873,6 +23909,7 @@ function printNote() {
   w.document.close();
 }
 /* ---- installation ---- */
+window.hzPrint = function () { if (!R && WX && !BUSY) { try { if (!validate()) { doRun(); } } catch (e) { R = null; } } if (!R) { return; } printNote(); };
 function css() {
   var st = document.createElement('style');
   st.textContent = '#pg-hourly .hzmain{display:grid;grid-template-columns:minmax(300px,5fr) 6fr;gap:12px;align-items:start}@media(max-width:900px){#pg-hourly .hzmain{grid-template-columns:1fr}}#pg-hourly details.hzsec{border:1px solid var(--border);border-radius:6px;margin:0 0 8px;padding:0 8px 6px}#pg-hourly details.hzsec>summary{cursor:pointer;font-weight:700;font-size:11px;padding:7px 0;color:var(--ac);list-style:none}#pg-hourly details.hzsec>summary::-webkit-details-marker{display:none}' +
@@ -23885,7 +23922,7 @@ function install() {
   if ($(pgId)) { return true; }
   var ref = $('pg-normes'), mnref = $('mn-heat') || $('mn-psy') || $('mn-chargepro') || $('mn-charge'), anyb = document.querySelector('button.mn');
   if (!ref && !anyb) { return false; }
-  css(); restore();
+  css(); restore(); restoreWx();
   var pg = document.createElement('div'); pg.className = 'page'; pg.id = pgId;
   if (ref && ref.parentNode) { ref.parentNode.insertBefore(pg, ref); } else { document.body.appendChild(pg); }
   var mn = document.createElement('button'); mn.className = 'mn'; mn.id = 'mn-hourly'; mn.setAttribute('onclick', "goPage('hourly')"); mn.innerHTML = '&#9201; <span id="mn_hourly"></span>';
@@ -23895,7 +23932,7 @@ function install() {
   mnLabel(); render(); return true;
 }
 function mnLabel() { var s = $('mn_hourly'); if (s) { s.textContent = t('menu'); } }
-var _og = window.goPage; window.goPage = function (p) { if (_og) { _og.apply(this, arguments); } if (p === 'hourly') { setTimeout(function () { render(); }, 30); } };
+var _og = window.goPage; window.goPage = function (p) { if (_og) { _og.apply(this, arguments); } if (p === 'hourly') { setTimeout(function () { if (AUTO && WX && !R && !BUSY) { AUTO = false; run(); } else { render(); } }, 30); } };
 if (!install()) { var tries = 0, iv = setInterval(function () { if (install() || ++tries > 40) { clearInterval(iv); } }, 500); }
 setInterval(function () { mnLabel(); var root = $(pgId); if (root && root.getAttribute('data-hl') && root.getAttribute('data-hl') !== L()) { render(); } }, 700);
 

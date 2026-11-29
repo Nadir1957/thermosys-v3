@@ -76,7 +76,7 @@ for(const f of F){const s=fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');const 
  t(n+' : version anglaise',m.panel.innerHTML.indexOf('>Full projects<')>0&&m.panel.innerHTML.indexOf('Save to my account')>0);
  const E=(function(){const W0={I18N3:{dict:{}}};new Function('window',mod(s,'lang-es-projets-compte'))(W0);const W1={I18N3:W0.I18N3};new Function('window',mod(s,'lang-es-projet-cloud'))(W1);return W0.I18N3.dict.es;})();
  t(n+' : traductions espagnoles (Full projects, bouton, aide)',E['Full projects']==='Proyectos completos'&&E['☁ Save to my account']==='☁ Guardar en mi cuenta'&&E['No saved full projects.']==='Ningún proyecto completo guardado.');
- t(n+' : AIDE bloc 30 mentionne PROJET (FR) et les limites a jour',s.indexOf('« Enregistrer dans mon compte » dans PROJET')>0&&s.indexOf('ESTIMATION HORAIRE n’est pas encore incluse dans les projets complets')>0&&s.indexOf('les autres modules ne le sont pas encore')<0);
+ t(n+' : AIDE bloc 30 mentionne PROJET (FR) et les limites a jour',s.indexOf('« Enregistrer dans mon compte » dans PROJET')>0&&s.indexOf('ESTIMATION HORAIRE est incluse dans les projets complets')>0&&s.indexOf('les autres modules ne le sont pas encore')<0);
 }
 console.log('projet_compte : '+ok+' OK, '+ko+' echec(s)');process.exit(ko?1:0);
 })();
