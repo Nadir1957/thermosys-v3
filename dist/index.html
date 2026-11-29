@@ -145,7 +145,7 @@
     var e = document.getElementById('phdrSub'); if (!e) { return; }
     var en = (window.lang === 'en'), pg = document.querySelector('.page.active'), t = pg && pg.querySelector('.ptitle'), tt = '', i;
     if (t) { for (i = 0; i < t.childNodes.length; i++) { if (t.childNodes[i].nodeType === 3) { tt += t.childNodes[i].textContent; } } tt = tt.replace(/\s+/g, ' ').trim(); }
-    e.textContent = (en ? 'HVAC engineering workstation' : 'Poste de travail génie climatique') + (tt ? ' — ' + tt : '') + ' — ' + new Date().toLocaleDateString(en ? 'en-GB' : 'fr-FR') + ' — thermosys-v3.vercel.app';
+    e.textContent = (en ? ((window.I18N3&&I18N3.ov&&I18N3.ov()) ? 'Estación de trabajo de ingeniería HVAC' : 'HVAC engineering workstation') : 'Poste de travail génie climatique') + (tt ? ' — ' + tt : '') + ' — ' + new Date().toLocaleDateString(en ? ((window.I18N3&&I18N3.ov&&I18N3.ov()) ? 'es-ES' : 'en-GB') : 'fr-FR') + ' — thermosys-v3.vercel.app';
   }
   window.addEventListener('beforeprint', fill);
 })();
@@ -489,7 +489,7 @@
 <div class="page" id="pg-ocr">
 <div class="ptitle"><span id="t_ocr_title" data-fr="OCR INTELLIGENT — GEMINI" data-en="SMART OCR — GEMINI">OCR INTELLIGENT — GEMINI</span></div>
 <div class="g2">
-<div class="panel"><div class="ph" id="t_ocr_import" data-fr="IMPORTER DOCUMENT" data-en="IMPORT DOCUMENT">IMPORTER DOCUMENT</div>
+<div class="panel"><div class="ph" id="t_ocr_import" data-fr="IMPORTER UN DOCUMENT" data-en="IMPORT DOCUMENT">IMPORTER UN DOCUMENT</div>
 <div class="ozone" id="ocrZone" onclick="document.getElementById('ocrFile').click()" ondrop="dropOCR(event)" ondragover="event.preventDefault();this.classList.add('dov')" ondragleave="this.classList.remove('dov')">
 <div style="font-size:32px">&#128247;</div>
 <div style="font-size:12px;color:var(--tp)" id="t_ocr_drop" data-fr="Glisser / Cliquer pour importer" data-en="Drag / Click to import">Glisser / Cliquer pour importer</div>
@@ -498,12 +498,12 @@
 </div>
 <div style="margin-top:7px;font-size:10.5px;color:var(--tm);text-align:center" id="ocrStatus"></div>
 <div class="frow" style="margin-top:8px">
-<select class="fsel" id="ocrMode"><option value="extract" id="t_ocr_extract" data-fr="Extraction donnees" data-en="Data extraction">Extraction donnees</option><option value="diagnose" id="t_ocr_diagnose" data-fr="Diagnostic anomalies" data-en="Anomaly diagnosis">Diagnostic anomalies</option><option value="conform" id="t_ocr_conform" data-fr="Controle conformite" data-en="Compliance check">Controle conformite</option><option value="translate" id="t_ocr_translate" data-fr="Traduction technique" data-en="Technical translation">Traduction technique</option><option value="barcode" id="t_ocr_bar" data-fr="Code-barres / QR Code" data-en="Barcode / QR Code">Code-barres / QR Code</option></select>
+<select class="fsel" id="ocrMode"><option value="extract" id="t_ocr_extract" data-fr="Extraction des données" data-en="Data extraction">Extraction des données</option><option value="diagnose" id="t_ocr_diagnose" data-fr="Diagnostic des anomalies" data-en="Anomaly diagnosis">Diagnostic des anomalies</option><option value="conform" id="t_ocr_conform" data-fr="Contrôle de conformité" data-en="Compliance check">Contrôle de conformité</option><option value="translate" id="t_ocr_translate" data-fr="Traduction technique" data-en="Technical translation">Traduction technique</option><option value="barcode" id="t_ocr_bar" data-fr="Code-barres / QR Code" data-en="Barcode / QR Code">Code-barres / QR Code</option></select>
 <button class="btn bp" onclick="runOCR()" id="t_ocr_run" data-fr="Analyser" data-en="Analyze">Analyser</button>
 </div>
 <div class="pbar" id="ocrBar"><div class="pbar-i"></div></div>
 </div>
-<div class="panel"><div class="ph" id="t_ocr_result" data-fr="RESULTAT ANALYSE" data-en="ANALYSIS RESULT">RESULTAT ANALYSE</div>
+<div class="panel"><div class="ph" id="t_ocr_result" data-fr="RÉSULTAT DE L'ANALYSE" data-en="ANALYSIS RESULT">RÉSULTAT DE L'ANALYSE</div>
 <div class="ai-panel" id="aiOutput2"><span style="color:var(--tm)" id="t_ocr_wait" data-fr="Charger un document pour commencer l'analyse Gemini..." data-en="Load a document to start the Gemini analysis...">Charger un document pour commencer l'analyse Gemini...</span></div>
 </div></div></div>
 

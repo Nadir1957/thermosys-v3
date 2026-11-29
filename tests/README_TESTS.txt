@@ -216,3 +216,4 @@ mot_de_passe_oublie_regression.js : connexion, lien Mot de passe oublie (e-mail 
 hourly_projet_regression.js : ESTIMATION HORAIRE dans PROJET (liste, impression, aide FR/EN/ES).
 node tests\traduction_audit_regression.js   (traductions complementaires FR/EN/ES : pays, DESENFUMAGE, normes, validation, PDF)
 ocr_langue_regression.js : OCR-IA en FR/EN/ES (prompts Gemini, nettoyage, client).
+ocr_langue_v2_regression.js : OCR-IA v2 (accents FR, entete d'impression ES, nettoyage de la reponse).
