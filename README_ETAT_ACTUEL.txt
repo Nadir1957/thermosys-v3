@@ -5,7 +5,7 @@ Date de cette note : 28 novembre 2026
 
 REFERENCE OFFICIELLE ACTUELLE :
  dist\index.html sur le PC = GitHub github.com/Nadir1957/thermosys-v3
- (dernier commit : 1985ec9) = Vercel (production) thermosys-v3.vercel.app
+ (dernier commit : e10d4c5) = Vercel (production) thermosys-v3.vercel.app
  Sauvegarde complete a 5 emplacements : a faire seulement a la fin du projet.
 
 Changements depuis le 24 octobre 2026 (resume) :
@@ -240,6 +240,7 @@ ETAPE 33 : MESSAGES INTEGRES - 17 alert() et 7 confirm() du navigateur remplaces
    (28/11 : modele OCR = gemini-3.5-flash-lite via la variable Vercel GEMINI_MODEL ; politique de confidentialite a faire revoir par l'avocat si l'offre payante est utilisee.)
  (28/11 : page ACCUEIL > MES PROJETS (COMPTE) : liste, ouverture, suppression a 2 clics, export JSON des devis, reseaux et favoris ; commits c3364c7 et eb34a64 ; AIDE bloc 30 ; tests projets_compte (25) et aide_projets (8). Reste a faire : test d'isolation avec un 2e compte ; enregistrement dans le compte pour CHAMBRE FROIDE, ESTIMATION HORAIRE, CYCLE FRIGORIFIQUE.)
  (28/11 : test d'isolation entre 2 comptes REUSSI pour Mes projets (chaque compte ne voit que ses devis, dans les deux sens). Ecrans de bienvenue et de connexion : selecteur FR/EN/ES + mention 'trilingue' (commit 1985ec9, test ecran_langues 8 OK). Rappel : la fenetre privee demarre en francais, langue par defaut. Bluetooth/OBD : toujours masques ; iOS ne les permet pas dans Safari (Bluefy ou application native a tester plus tard, adaptateurs BLE seulement).)
+ (28/11 soir : Mes projets affiche client et heure (1419aa1) ; projet complet enregistrable dans le compte depuis PROJET > Enregistrer dans mon compte, liste Projets complets dans Mes projets, isolation verifiee (3556d00) ; lien Mot de passe oublie sur la connexion (e10d4c5), e-mail de reinitialisation recu sur l'adresse du proprietaire. A VERIFIER : envoi des e-mails Supabase vers des adresses exterieures (sinon SMTP dedie) avec un compte alias +test1. A FAIRE : ESTIMATION HORAIRE dans PROJET ; supprimer les 4 devis et le projet de test ; module OCR-IA : les resultats ne sont pas traduits selon la langue (a verifier et corriger).)
  - A NOTER : l'inscription est OUVERTE (tout nouveau compte est 'approved' automatiquement, approved_at vide).
    A revoir au lancement de l'offre payante. Mention a prevoir dans la politique de confidentialite : forfait
    gratuit Gemini = images possiblement utilisees par Google pour ameliorer ses services.

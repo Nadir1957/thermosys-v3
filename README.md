@@ -37,7 +37,8 @@ L'application fonctionne comme un fichier HTML unique (`dist/index.html`) déplo
 - **ESTIMATION HORAIRE** — charge horaire avec inertie ; comparée à ASHRAE 140, à EnergyPlus 23.2 (30 maisons, 10 climats) et aux mesures de Holzkirchen (AIE EBC Annexes 58 et 71) ; chiffres détaillés dans la page VALIDATION
 - **CYCLE FRIGORIFIQUE** — compresseur scroll calibré, catalogue Danfoss
 - **RÉSEAUX / PROJET** — réseaux de tuyauteries, projets enregistrés dans le compte (devis, réseaux), note combinée PDF
-- **MES PROJETS (COMPTE)** — section de l'accueil : liste, ouverture, suppression (confirmation en 2 clics) et export JSON des devis, réseaux et favoris enregistrés dans le compte de l'utilisateur
+- **MES PROJETS (COMPTE)** — section de l'accueil : liste, ouverture, suppression (confirmation en 2 clics) et export JSON des devis, réseaux, projets complets (page PROJET > Enregistrer dans mon compte) et favoris enregistrés dans le compte de l'utilisateur ; chaque compte ne voit que ses propres projets
+- **CONNEXION** — sélecteur FR / EN / ES dès l'écran de bienvenue ; lien « Mot de passe oublié ? » (réinitialisation par e-mail)
 - **VALIDATION** — page des vérifications (tests automatiques de non-régression dans `tests/`)
 
 ## 🔐 Authentification
