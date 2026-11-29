@@ -4592,7 +4592,7 @@ function loadOCR(event) {
       var origKB = (res.length * 0.75 / 1024).toFixed(0);
       var compKB = (ocrBase64.length * 0.75 / 1024).toFixed(0);
       var status = document.getElementById('ocrStatus');
-      if (status) status.textContent = '✅ ' + file.name + ' — ' + origKB + ' KB → ' + compKB + ' KB (compressé)';
+      if (status) status.textContent = '✅ ' + file.name + ' — ' + origKB + ' KB → ' + compKB + ' KB ('+__ocr3('compressé','compressed','comprimido')+')';
     };
     img.onerror = function() {
       // Fallback si Canvas échoue
@@ -4614,18 +4614,19 @@ function dropOCR(event) {
   if (file) { document.getElementById('ocrFile').files=event.dataTransfer.files; loadOCR({target:{files:[file]}}); }
 }
 
+function __ocr3(fr,en,es){ var m=(window.I18N3&&I18N3.get)?I18N3.get():(lang==='fr'?'fr':'en'); return m==='es'?es:(m==='en'?en:fr); }
 async function runOCR() {
-  if (!ocrBase64) { showToast('Importer un document d\'abord', 'w'); return; }
+  if (!ocrBase64) { showToast(__ocr3('Importer un document d\'abord','Import a document first','Importe un documento primero'), 'w'); return; }
   var mode = (document.getElementById('ocrMode')||{}).value||'extract';
   var bar  = document.getElementById('ocrBar');
   var out  = document.getElementById('aiOutput2');
   if (bar) bar.style.display = 'block';
-  if (out) out.innerHTML = (lang==='fr'?'<span class="sp"></span> <span style="color:var(--ac)">Analyse Gemini en cours...</span>':'<span class="sp"></span> <span style="color:var(--ac)">Gemini analysis in progress...</span>');
+  if (out) out.innerHTML = '<span class="sp"></span> <span style="color:var(--ac)">'+__ocr3('Analyse Gemini en cours...','Gemini analysis in progress...','Análisis de Gemini en curso...')+'</span>';
   try {
     var resp = await fetch(API_PROXY, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ imageBase64: ocrBase64, mimeType: ocrMime, mode: mode, lang: lang })
+      body: JSON.stringify({ imageBase64: ocrBase64, mimeType: ocrMime, mode: mode, lang: ((window.I18N3&&I18N3.ov&&I18N3.ov())?'es':lang) })
     });
 
     // Sécurité indispensable : intercepter l'erreur brute avant le décodage JSON
@@ -4637,13 +4638,13 @@ async function runOCR() {
     }
 
     var data = await resp.json();
-    var text = data.text || (lang==='fr'?'Aucun résultat — essayez une image de meilleure qualité ou activez la compression.':'No result — try a higher quality image or enable compression.');
+    var text = data.text || __ocr3('Aucun résultat — essayez une image de meilleure qualité ou activez la compression.','No result — try a higher quality image or enable compression.','Sin resultado: pruebe con una imagen de mejor calidad o active la compresión.');
     if (out) out.innerHTML = text.replace(/\n/g, '<br>');
     logHist('OCR: analyse ' + mode + ' terminée');
-    showToast(lang==='fr'?'Analyse IA terminée ✓':'AI analysis complete ✓', 's');
+    showToast(__ocr3('Analyse IA terminée ✓','AI analysis complete ✓','Análisis de IA completado ✓'), 's');
   } catch(e) {
-    if (out) out.innerHTML = '<span style="color:var(--er)">Erreur: ' + e.message + '</span>';
-    showToast(lang==='fr'?'Erreur OCR':'OCR Error', 'e');
+    if (out) out.innerHTML = '<span style="color:var(--er)">'+__ocr3('Erreur','Error','Error')+': ' + e.message + '</span>';
+    showToast(__ocr3('Erreur OCR','OCR error','Error de OCR'), 'e');
     logHist('OCR: erreur — ' + e.message);
   }
   if (bar) bar.style.display = 'none';

@@ -58,21 +58,21 @@ export default async function handler(req, res) {
     // THERMOSYS_AUTH_V1 : seuls les comptes connectes et approuves peuvent utiliser l'OCR
     const authHeader = String(req.headers['authorization'] || '');
     const token = authHeader.replace(/^Bearer\s+/i, '').trim();
-    if (!token) return res.status(401).json({ error: 'Connexion requise / Login required.' });
+    if (!token) return res.status(401).json({ error: 'Connexion requise / Login required / Se requiere iniciar sesión.' });
     let who;
     try { who = await supaGet('/auth/v1/user', token); }
-    catch (e) { return res.status(503).json({ error: 'Verification du compte indisponible. Reessayez.' }); }
+    catch (e) { return res.status(503).json({ error: 'Verification du compte indisponible. Reessayez / Verificación de la cuenta no disponible, inténtelo de nuevo.' }); }
     if (who.status !== 200 || !who.json || !who.json.id)
-      return res.status(401).json({ error: 'Session invalide ou expiree / Invalid or expired session.' });
+      return res.status(401).json({ error: 'Session invalide ou expiree / Invalid or expired session / Sesión no válida o caducada.' });
     const uid = who.json.id;
     let prof;
     try { prof = await supaGet('/rest/v1/profiles?select=status,is_admin&id=eq.' + encodeURIComponent(uid), token); }
-    catch (e) { return res.status(503).json({ error: 'Verification du compte indisponible. Reessayez.' }); }
+    catch (e) { return res.status(503).json({ error: 'Verification du compte indisponible. Reessayez / Verificación de la cuenta no disponible, inténtelo de nuevo.' }); }
     const row = (prof.status === 200 && Array.isArray(prof.json)) ? prof.json[0] : null;
     if (!row || !(row.status === 'approved' || row.is_admin === true))
-      return res.status(403).json({ error: 'Compte non autorise / Account not authorized.' });
+      return res.status(403).json({ error: 'Compte non autorise / Account not authorized / Cuenta no autorizada.' });
     if (rateLimited(uid))
-      return res.status(429).json({ error: 'Trop de demandes. Reessayez dans quelques minutes / Too many requests.' });
+      return res.status(429).json({ error: 'Trop de demandes. Reessayez dans quelques minutes / Too many requests / Demasiadas solicitudes.' });
 
     const aiKey = process.env.GEMINI_API_KEY;
     if (!aiKey)
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     // ── Récupération des données ───────────────────────────────────
     const { imageBase64, mimeType, mode, lang } = req.body;
     if (req.body && typeof (req.body.imageBase64 || req.body.image) === 'string' && (req.body.imageBase64 || req.body.image).length > MAX_IMAGE_CHARS)
-      return res.status(413).json({ error: 'Image trop volumineuse / Image too large.' });
+      return res.status(413).json({ error: 'Image trop volumineuse / Image too large / Imagen demasiado grande.' });
     const rawImage = imageBase64 || req.body.image;
     if (!rawImage)
       return res.status(400).json({ error: 'Aucune donnée image reçue.' });
@@ -143,7 +143,16 @@ export default async function handler(req, res) {
       barcode:   'Read and fully decode this barcode or QR Code. Return all encoded data, the detected format (EAN-13, QR, Data Matrix, Code 128, etc.) and their meaning.',
       qrcode:    'Analyze and decode this QR Code. Return the full content, the data type (URL, text, vCard, etc.) and any relevant encoded information.'
     };
-    const prompts = (lang === 'en') ? prompts_en : prompts_fr;
+    // THERMOSYS_OCR_I18N_ES : prompts en espagnol
+    const prompts_es = {
+      extract:   'Realiza una extracción OCR estricta y exhaustiva de todo el texto visible en esta imagen de placa de características industrial. Enumera cada valor con su etiqueta exacta. Responde íntegramente en español.',
+      diagnose:  'Analiza técnicamente esta placa de características HVAC. Identifica los datos clave (potencia, refrigerante, presión, corriente) y señala cualquier anomalía o incoherencia técnica. Responde íntegramente en español.',
+      conform:   'Comprueba la conformidad reglamentaria de esta placa de características HVAC según las normas EN 378, EN 60335, PED 2014/68/UE y F-Gas. Enumera los puntos conformes y las no conformidades. Responde íntegramente en español.',
+      translate: 'Traduce técnicamente al español todos los términos y abreviaturas visibles en esta placa de características. Indica el término original, su traducción y su unidad SI si procede. Responde íntegramente en español.',
+      barcode:   'Lee y decodifica íntegramente este código de barras o código QR. Devuelve todos los datos codificados, el formato detectado (EAN-13, QR, Data Matrix, Code 128, etc.) y su significado. Responde íntegramente en español.',
+      qrcode:    'Analiza y decodifica este código QR. Devuelve el contenido completo, el tipo de datos (URL, texto, vCard, etc.) y cualquier información relevante codificada. Responde íntegramente en español.'
+    };
+    const prompts = (lang === 'es') ? prompts_es : (lang === 'en') ? prompts_en : prompts_fr;
     const promptText = prompts[mode] || prompts.extract;
 
     // ── Construction de la requête Gemini 2.5 Flash ────────────────
@@ -213,7 +222,7 @@ export default async function handler(req, res) {
         lastError = err;
         // quota journalier du palier gratuit atteint : inutile de reessayer
         if (err.status === 429 && /PerDay|per day|daily/i.test(String(err.body || '')))
-          return res.status(429).json({ error: 'Limite journalière de l\'OCR atteinte, réessayez demain / Daily OCR limit reached, try again tomorrow.', code: 'quota_daily' });
+          return res.status(429).json({ error: 'Limite journalière de l\'OCR atteinte, réessayez demain / Daily OCR limit reached, try again tomorrow / Límite diario de OCR alcanzado, inténtelo mañana.', code: 'quota_daily' });
         const is503 = err.message.indexOf('503') !== -1;
         const is429 = err.message.indexOf('429') !== -1;
         if ((is503 || is429) && attempt < 3) {
@@ -221,7 +230,7 @@ export default async function handler(req, res) {
           await sleep(attempt * 2000); // 2s, 4s
         } else {
           if (err.status === 429)
-            return res.status(429).json({ error: 'Service OCR momentanément saturé, réessayez dans une minute / OCR service busy, try again in a minute.', code: 'quota_minute' });
+            return res.status(429).json({ error: 'Service OCR momentanément saturé, réessayez dans une minute / OCR service busy, try again in a minute / Servicio OCR saturado, inténtelo en un minuto.', code: 'quota_minute' });
           throw err;
         }
       }
@@ -236,14 +245,14 @@ export default async function handler(req, res) {
     if (finish && finish !== 'STOP') console.log('[THERMOSYS OCR] finishReason : ' + finish);
     // Filet de securite : supprime les repetitions (meme libelle deja vu avec la meme valeur, ou avec une valeur vide). Une valeur differente et lisible est conservee.
     const dedupeOcr = (txt) => {
-      const isBlank = v => /^(\(vide\)|\(empty\)|\(illisible\)|\(unreadable\)|\(\s*\)|[-–—.]*|kW|A|V|Hz|W|kg|MPa|bar|mm)$/i.test(v.trim());
-      const reL = /^\s*\*?\s*(?:Libell[ée]|Label)\s*:\s*(.+?)\s*$/i, reV = /^\s*\*?\s*(?:Valeur|Value)\s*:\s*(.*?)\s*$/i;
+      const isBlank = v => /^(\(vide\)|\(empty\)|\(illisible\)|\(unreadable\)|\(vac[ií]o\)|\(ilegible\)|\(\s*\)|[-–—.]*|kW|A|V|Hz|W|kg|MPa|bar|mm)$/i.test(v.trim());
+      const reL = /^\s*\*?\s*(?:Libell[ée]|Label|Etiqueta)\s*:\s*(.+?)\s*$/i, reV = /^\s*\*?\s*(?:Valeur|Value|Valor)\s*:\s*(.*?)\s*$/i;
       const reK = /^\s*\*?\s*([^:*]{3,60}?)\s*:\s*(.*?)\s*$/;
       const isHead = x => /^\s*\*\*[^*]+\*\*\s*$/.test(x);
       let L = String(txt).split('\n');
       // 1) phrase d'introduction de l'IA avant le premier element de la liste
       let s0 = 0; while (s0 < L.length && L[s0].trim() && !/^\s*\*/.test(L[s0])) s0++;
-      if (s0 > 0 && s0 < L.length && /^\s*(Voici|Here is|Here are|Here's)/i.test(L[0])) L = L.slice(s0);
+      if (s0 > 0 && s0 < L.length && /^\s*(Voici|Here is|Here are|Here's|Aqu[ií] (?:est[aá]|tienes|tiene)|A continuaci[oó]n)/i.test(L[0])) L = L.slice(s0);
       // 2) paires Libelle/Valeur repetees
       const out = [], seen = new Map();
       for (let i = 0; i < L.length; i++) {
@@ -279,9 +288,13 @@ export default async function handler(req, res) {
       }
       return res.join('\n').replace(/^\s+|\s+$/g, '');
     };
-    const cleaned = dedupeOcr(textResult);
+    const cleaned = (/^Aucun texte extrait/.test(textResult) && lang === 'es') ? 'No se ha extraído ningún texto. Compruebe la calidad de la imagen.'
+      : (/^Aucun texte extrait/.test(textResult) && lang === 'en') ? 'No text extracted. Check the image quality.'
+      : dedupeOcr(textResult);
     const cut = (finish === 'MAX_TOKENS');
-    const textOut = cut
+    const textOut = (cut && lang === 'es')
+      ? cleaned + '\n\n⚠ Resultado incompleto (límite de longitud alcanzado): vuelva a ejecutar el análisis o fotografíe la placa en dos partes.'
+      : cut
       ? cleaned + '\n\n⚠ Résultat incomplet (limite de longueur atteinte) : relancez l\'analyse ou photographiez la plaque en deux parties. / Incomplete result (length limit reached): run the analysis again or photograph the plate in two parts.'
       : cleaned;
     return res.status(200).json({ text: textOut, model: GEMINI_MODEL, finishReason: finish, truncated: cut });
