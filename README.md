@@ -49,6 +49,7 @@ Système de comptes utilisateurs via Supabase — inscription libre avec approba
 
 - **Français et anglais** : interface et exports PDF complets.
 - **Espagnol** : traduction complète des modules (interface, résultats de calcul, PDF, virgule décimale, villes et pays), publique depuis le 14 novembre 2026. Le bouton de langue fait défiler FR → EN → ES.
+- **Contrôle du 30 novembre 2026** : les trois langues ont été vérifiées sur tous les modules, les PDF et les notes imprimables (page DÉSENFUMAGE, devis, réseau, LOTO, RE2020, SCOP, TEWI) ; les dates suivent la langue (jj/mm/aaaa en FR et ES, aaaa-mm-jj en EN). La reconnaissance de plaques (OCR-IA) répond dans la langue choisie, y compris en espagnol.
 
 ## 🗂️ Organisation du dépôt
 
