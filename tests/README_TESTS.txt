@@ -221,3 +221,4 @@ ocr_langue_v3_regression.js : OCR-IA v3 (phrase d'introduction de l'IA retiree, 
 aide_ocr_langue_regression.js : AIDE (bloc OCR) et voix RAPPORT OCR en FR/EN/ES.
 catalogue_cv02_tecs2_regression.js : fiche catalogue cv02 Climaveneta TECS2-G05 (remplace VDOF-Z 2802 non confirmee), traductions FR/EN/ES.
 catalogue_retrait_ci02_sy01_regression.js : retrait des fiches non verifiables ci02/sy01 ; compteurs 78 equipements / 37 constructeurs.
+accueil_compteurs_regression.js : tuiles Equipements/Constructeurs de l'accueil = 78/37.
