@@ -525,6 +525,8 @@ ETAPE 36 : VANNES - audit. Kv = Q racine(rho / (10 dP)) (Q m3/h, dP kPa, rho kg/
  A FAIRE ENSUITE : amelioration de l'interface (resultats toujours visibles, hierarchie des chiffres, graphiques, PDF),
  puis paiement/TVA/CGV, nom de domaine, marque INAPI ; sauvegardes completes a la fin du projet.
 
+ (30/11 : CATALOGUE : fiche cv02 (VDOF-Z 2802, reference introuvable) remplacee par Climaveneta TECS2-G05 (218-1313 kW, R513A, brochure 02-2019, valeurs par taille renvoyees a la fiche officielle) (1c0b6f5) ; fiches ci02 (CIAT CAIB-10000) et sy01 (Systemair TM 12000) retirees faute de source (c28c9b5) ; compteurs 78 equipements / 37 constructeurs partout, accueil compris (86f2b8e) ; hi02 (Hitachi) reste signalee "non confirmee" ; test : catalogue_cv02_tecs2, catalogue_retrait_ci02_sy01, accueil_compteurs)
+
 A CHAQUE MISE A JOUR IMPORTANTE :
  - Refaire une copie datee ici
  - Mettre a jour ce README
