@@ -223,3 +223,5 @@ catalogue_cv02_tecs2_regression.js : fiche catalogue cv02 Climaveneta TECS2-G05 
 catalogue_retrait_ci02_sy01_regression.js : retrait des fiches non verifiables ci02/sy01 ; compteurs 78 equipements / 37 constructeurs.
 accueil_compteurs_regression.js : tuiles Equipements/Constructeurs de l'accueil = 78/37.
 catalogue_hi02_rcue_regression.js : fiche catalogue hi02 Hitachi RCUE-AG1 (remplace RCUE300AG non confirmee), traductions FR/EN/ES.
+domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot de passe oublie, pieds de page PDF, QR certificat).
+30/11/2026 : tests print_header et ocr_nom_modele mis a jour (domaine thermosys.app + compteurs 78/37).

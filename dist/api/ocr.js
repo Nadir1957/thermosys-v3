@@ -9,7 +9,7 @@ import sharp  from 'sharp';
 // THERMOSYS_AUTH_V1 - verification du compte Supabase avant tout appel a Gemini
 const SUPABASE_HOST = 'qltwswtiyzhzwihzjkwb.supabase.co';
 const SUPABASE_ANON = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsdHdzd3RpeXpoendpaHpqa3diIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4OTk1MzYsImV4cCI6MjEwMDQ3NTUzNn0.NapZil3VokS9h2c4D1acyr_aSKpV4oPvHvuyzTAZjB0';
-const ALLOWED_ORIGIN = /^https:\/\/thermosys-v3(-[a-z0-9-]+)?\.vercel\.app$/;
+const ALLOWED_ORIGIN = /^https:\/\/(thermosys-v3(-[a-z0-9-]+)?\.vercel\.app|(www\.)?thermosys\.app)$/;
 const RATE_MAX = 40;            // demandes max par utilisateur
 const RATE_WINDOW_MS = 600000;  // par fenetre de 10 minutes
 const MAX_IMAGE_CHARS = 8000000;
