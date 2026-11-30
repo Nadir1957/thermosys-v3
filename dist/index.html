@@ -1753,12 +1753,14 @@
 &#9679; <b>Mode d'emploi :</b> Cliquez sur la zone de dépôt → sélectionnez ou photographiez la plaque → cliquez Analyser.<br>
 &#9679; Formats supportés : JPG, PNG, PDF. Taille maximale recommandée : 5 MB.<br>
 &#9679; Résultats : extraction automatique des caractéristiques techniques, codes d'erreur et diagnostic.<br>
-&#9679; Utilisez le bouton Copier pour récupérer le texte extrait.<br><br>
+&#9679; Utilisez le bouton Copier pour récupérer le texte extrait.<br>
+&#9679; <b>Langue de la réponse :</b> l’analyse est rédigée dans la langue de l’application (FR, EN ou ES). Les libellés lus sur la plaque restent tels qu’ils y sont écrits. Comparez toujours le résultat avec la plaque : l’IA peut se tromper.<br><br>
 <i>&#9679; Powered by Google Gemini — instant nameplate recognition.<br>
 &#9679; <b>How to use:</b> Click the drop zone → select or photograph the nameplate → click Analyse.<br>
 &#9679; Supported formats: JPG, PNG, PDF. Recommended maximum size: 5 MB.<br>
 &#9679; Results: automatic extraction of technical specifications, error codes and diagnosis.<br>
-&#9679; Use the Copy button to retrieve the extracted text.</i>
+&#9679; Use the Copy button to retrieve the extracted text.<br>
+&#9679; <b>Response language:</b> the analysis is written in the application language (FR, EN or ES). Labels read on the nameplate stay exactly as written on it. Always compare the result with the nameplate: the AI can make mistakes.</i>
 </div>
 </div>
 
@@ -4737,7 +4739,7 @@ function voiceReport() {
     fr: {
       home:        'Thermosys, version 3. Station de travail HVAC professionnelle. Thermosys est une application de terrain conçue pour les professionnels du génie climatique.',
       catalogue:   'Module catalogue HVAC. Plus de 80 équipements disponibles, incluant Daikin, Mitsubishi, Carrier, Condor, Gree et de nombreux autres constructeurs.',
-      ocr:         'Module diagnostic intelligent. Gemini. Photographiez la plaque signalétique pour extraction et diagnostic automatique.',
+      ocr:         'Module diagnostic intelligent. Gemini. Photographiez la plaque signalétique pour extraction et diagnostic automatique. L\'analyse est rédigée dans la langue choisie ; vérifiez toujours le résultat sur la plaque.',
       vannes:      'Section vannes et actionneurs. '+VALVES.length+' références Danfoss, Belimo, Honeywell, IMI Hydronic, Siemens.',
       normes:      'Section normes. '+NORMS.length+' normes actives: E.N. 378, I.S.O. 5149, A.S.H.R.A.E., F tiret Gas, Réglementation Environnementale 2020, et directives européennes.',
       hydraulique: 'Section Réseaux HVAC. Calculateurs professionnels: débit et diamètre, pertes de charge, pompe et H.M.T., vase d expansion, séparateur hydraulique, collecteur distributeur, guide de préréglage des vannes, dimensionnement de gaines d air, tuyauterie frigorifique, sélection Refnet multi-marques, calcul de réseau ramifié avec circuit le plus défavorisé, calcul acoustique du niveau sonore à distance, et calcul du point de rosée pour l epaisseur d isolation minimale. Et aussi : nomenclature des tubes, coudes, tés et vannes avec export C.S.V. et envoi au devis, équilibrage des branches, réseau maillé selon l algorithme de Todini et Pilati, et export D.X.F. du schéma.',
@@ -4772,7 +4774,7 @@ function voiceReport() {
     en: {
       home:        'Thermosis v3. Professional HVAC Workstation. Thermosis is a field application designed for HVAC professionals.',
       catalogue:   'HVAC equipment catalogue. Over 80 units available, including Daikin, Mitsubishi, Carrier, Condor, Gree and many other manufacturers.',
-      ocr:         'Intelligent OCR diagnostic module. Powered by Gemini. Photograph the nameplate for automatic data extraction and diagnosis.',
+      ocr:         'Intelligent OCR diagnostic module. Powered by Gemini. Photograph the nameplate for automatic data extraction and diagnosis. The analysis is written in the selected language; always check the result against the nameplate.',
       vannes:      'Valves and actuators section. '+VALVES.length+' references from Danfoss, Belimo, Honeywell, IMI Hydronic and Siemens.',
       normes:      'Standards and regulations section. '+NORMS.length+' active standards including E.N. 378, I.S.O. 5149, ASHRAE 15, F-Gas regulation, and European directives.',
       hydraulique: 'HVAC Networks section. Professional calculators: flow and diameter, pressure drop, pump head, expansion vessel sizing, hydraulic separator, distributor manifold, valve presetting guide, air duct sizing, refrigerant piping, multi-brand Refnet selection, branched network calculation with critical circuit identification, acoustic sound level calculation at distance, and dew point calculation for minimum insulation thickness. Also included: bill of materials of pipes, elbows, tees and valves with C.S.V. export and transfer to quotes, branch balancing, meshed network using the Todini and Pilati algorithm, and D.X.F. export of the diagram.',
@@ -4807,7 +4809,7 @@ function voiceReport() {
 texts.es = {
       home:        'Termosis v3. Estación de trabajo H.V.A.C. profesional. Termosis es una aplicación de campo diseñada para los profesionales de la climatización.',
       catalogue:   'Módulo catálogo H.V.A.C. Más de 80 equipos disponibles, entre ellos Daikin, Mitsubishi, Carrier, Condor, Gree y muchos otros fabricantes.',
-      ocr:         'Módulo de diagnóstico inteligente. Gemini. Fotografíe la placa de características para la extracción de datos y el diagnóstico automáticos.',
+      ocr:         'Módulo de diagnóstico inteligente. Gemini. Fotografíe la placa de características para la extracción de datos y el diagnóstico automáticos. El análisis se redacta en el idioma elegido; compruebe siempre el resultado con la placa.',
       vannes:      'Sección de válvulas y actuadores. '+VALVES.length+' referencias de Danfoss, Belimo, Honeywell, IMI Hydronic y Siemens.',
       normes:      'Sección de normas. '+NORMS.length+' normas vigentes, entre ellas E.N. 378, I.S.O. 5149, A.S.H.R.A.E. 15, el reglamento F guion Gas, y las directivas europeas.',
       hydraulique: 'Sección de redes H.V.A.C. Calculadoras profesionales: caudal y diámetro, pérdidas de carga, altura de la bomba, vaso de expansión, separador hidráulico, colector distribuidor, guía de preajuste de válvulas, dimensionamiento de conductos de aire, tuberías frigoríficas, selección Refnet multimarca, cálculo de red ramificada con identificación del circuito crítico, cálculo acústico del nivel sonoro a distancia, y cálculo del punto de rocío para el espesor mínimo de aislamiento. Además: lista de materiales de tubos, codos, tes y válvulas con exportación C.S.V. y envío al presupuesto, equilibrado de ramales, red mallada con el algoritmo de Todini y Pilati y exportación D.X.F. del esquema.',
@@ -21476,6 +21478,12 @@ Object.keys(D).forEach(function(k){ E[k]=D[k]; });})();
 (window.I18N3=window.I18N3||{dict:{}});
 (function(){var I=window.I18N3;var E=I.dict.es=I.dict.es||{};
 var D={"📁 30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","📁 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"📁 30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","30. MES PROJETS (COMPTE) — Devis, réseaux et favoris enregistrés / 30. MY PROJECTS (ACCOUNT) — Saved quotes, networks and favorites":"30. MIS PROYECTOS (CUENTA) — Presupuestos, redes y favoritos guardados","How to use:":"Modo de empleo:","on the HOME page, the “MY PROJECTS (ACCOUNT)” section lists the quotes, networks and number of catalogue favorites saved in your account. “Open” loads the project in its module; “Delete” asks for confirmation (second click within 4 seconds); “Refresh” reads the list again; “Export all (JSON)” downloads a copy of all your projects.":"en la página INICIO, la sección «MIS PROYECTOS (CUENTA)» muestra los presupuestos, las redes y el número de favoritos del catálogo guardados en su cuenta. «Abrir» carga el proyecto en su módulo; «Eliminar» pide confirmación (segundo clic en 4 segundos); «Actualizar» vuelve a leer la lista; «Exportar todo (JSON)» descarga una copia de todos sus proyectos.","Saving:":"Guardado:","use the save button in QUOTE and in HVAC NETWORKS (Network calc); for the other modules (cold room, refrigeration cycle, loads, etc.), use “Save to my account” in PROJECT. COLD ROOM, AIR TREATMENT and REFRIGERATION CYCLE are included only if used since the page was opened.":"use el botón de guardado en PRESUPUESTO y en REDES HVAC (Cálculo de red); para los demás módulos (cámara frigorífica, ciclo frigorífico, cargas, etc.), use «Guardar en mi cuenta» en PROYECTO. CÁMARA FRIGORÍFICA, TRATAMIENTO DE AIRE y CICLO FRIGORÍFICO solo se incluyen si se han usado desde que se abrió la página.","Privacy:":"Privacidad:","each project is attached to your account and read only by you. The exported file may contain your clients’ data (names, identification numbers): keep it as carefully as your quotes.":"cada proyecto está vinculado a su cuenta y solo usted lo lee. El archivo exportado puede contener datos de sus clientes (nombres, números de identificación): consérvelo con el mismo cuidado que sus presupuestos.","Limits:":"Límites:","quotes, networks (Network calc), catalogue favorites and full projects (PROJECT page) are saved in the account. HOURLY ESTIMATE is included in full projects, with its settings and its weather file (compressed); after opening a project, the results are recalculated when the HOURLY ESTIMATE page is opened. Projects are not shared between users.":"se guardan en la cuenta los presupuestos, las redes (Cálculo de red), los favoritos del catálogo y los proyectos completos (página PROYECTO). ESTIMACIÓN HORARIA se incluye en los proyectos completos, con sus ajustes y su archivo meteorológico (comprimido); tras abrir un proyecto, los resultados se recalculan al abrir la página ESTIMACIÓN HORARIA. Los proyectos no se comparten entre usuarios."};
+Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
+</script>
+<script id="lang-es-aide-ocr">
+(window.I18N3=window.I18N3||{dict:{}});
+(function(){var I=window.I18N3;var E=I.dict.es=I.dict.es||{};
+var D={"Response language:":"Idioma de la respuesta:","the analysis is written in the application language (FR, EN or ES). Labels read on the nameplate stay exactly as written on it. Always compare the result with the nameplate: the AI can make mistakes.":"el análisis se redacta en el idioma de la aplicación (FR, EN o ES). Las etiquetas leídas en la placa se mantienen tal como están escritas en ella. Compare siempre el resultado con la placa: la IA puede equivocarse."};
 Object.keys(D).forEach(function(k){ if(!(k in E)) E[k]=D[k]; });})();
 </script>
 <script id="projets-compte-module">

@@ -218,3 +218,4 @@ node tests\traduction_audit_regression.js   (traductions complementaires FR/EN/E
 ocr_langue_regression.js : OCR-IA en FR/EN/ES (prompts Gemini, nettoyage, client).
 ocr_langue_v2_regression.js : OCR-IA v2 (accents FR, entete d'impression ES, nettoyage de la reponse).
 ocr_langue_v3_regression.js : OCR-IA v3 (phrase d'introduction de l'IA retiree, test sur la vraie fonction).
+aide_ocr_langue_regression.js : AIDE (bloc OCR) et voix RAPPORT OCR en FR/EN/ES.
