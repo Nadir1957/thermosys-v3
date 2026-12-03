@@ -225,3 +225,4 @@ accueil_compteurs_regression.js : tuiles Equipements/Constructeurs de l'accueil 
 catalogue_hi02_rcue_regression.js : fiche catalogue hi02 Hitachi RCUE-AG1 (remplace RCUE300AG non confirmee), traductions FR/EN/ES.
 domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot de passe oublie, pieds de page PDF, QR certificat).
 30/11/2026 : tests print_header et ocr_nom_modele mis a jour (domaine thermosys.app + compteurs 78/37).
+03/12/2026 : inscription_confirmation_regression.js (ecran "Consultez votre boite mail" apres inscription avec confirmation e-mail).

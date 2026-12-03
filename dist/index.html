@@ -116,6 +116,14 @@
       <button onclick="authSignOut()" style="width:100%;padding:9px;border:1px solid #2a4a68;border-radius:6px;background:transparent;color:#e8f0f5;font-size:12.5px;cursor:pointer" id="authPendingLogoutBtn">Log out</button>
     </div>
 
+    <!-- MAILSENT -->
+    <div id="authMailSent" style="display:none;text-align:center">
+      <div style="font-size:32px;margin-bottom:10px">&#9993;&#65039;</div>
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px" id="authMailSentTitle">Check your email</div>
+      <div style="font-size:12px;color:#9ab5cc;margin-bottom:16px" id="authMailSentTxt">A confirmation message has just been sent to your address. Click the link in it to activate your account, then log in. Please also check your spam folder.</div>
+      <button onclick="authShowLogin()" style="width:100%;padding:9px;border:1px solid #2a4a68;border-radius:6px;background:transparent;color:#e8f0f5;font-size:12.5px;cursor:pointer" id="authMailSentBackBtn">&larr; Back to login</button>
+    </div>
+
     <!-- DISABLED -->
     <div id="authDisabled" style="display:none;text-align:center">
       <div style="font-size:32px;margin-bottom:10px">🚫</div>
@@ -10363,7 +10371,7 @@ function showTerms(){ var m=document.getElementById('termsModal'); if(m){ if(m.p
 function closeTerms(){ var m=document.getElementById('termsModal'); if(m) m.style.display='none'; }
 function setTermsLang(l){ var en=document.getElementById('termsEN'), fr=document.getElementById('termsFR'); if(!en||!fr) return; en.style.display=(l==='fr')?'none':'block'; fr.style.display=(l==='fr')?'block':'none'; var b=document.getElementById('termsBox'); if(b) b.scrollTop=0; var be=document.getElementById('termsBtnEN'), bf=document.getElementById('termsBtnFR'); if(be) be.style.background=(l==='fr')?'#0e1c28':'#1a3a5a'; if(bf) bf.style.background=(l==='fr')?'#1a3a5a':'#0e1c28'; }
 function authShowPanel(id){
-  ['authLoginForm','authSignupForm','authPending','authDisabled','authLoading','authRecovery','authForgot'].forEach(function(p){
+  ['authLoginForm','authSignupForm','authPending','authMailSent','authDisabled','authLoading','authRecovery','authForgot'].forEach(function(p){
     var el = document.getElementById(p);
     if (el) el.style.display = (p === id) ? 'block' : 'none';
   });
@@ -10413,6 +10421,7 @@ async function authSignUp(){
     authShowError('authErrorSignup', res.error.message.indexOf('already') > -1 ? 'An account already exists with this email.' : 'Error: ' + res.error.message);
     return;
   }
+  if (res.data && res.data.user && !res.data.session) { authShowPanel('authMailSent'); return; }
   await authCheckState();
 }
 
@@ -22397,6 +22406,20 @@ function apply(){
   }catch(e){}
 }
 setInterval(apply,500); apply();
+})();
+</script>
+<script id="auth-mailsent-i18n">
+/* Ecran "Consultez votre boite mail" selon la langue (idempotent) */
+(function(){
+if(window.__authMailSent) return; window.__authMailSent=1;
+var X={
+ fr:{t:'Consultez votre bo\u00eete mail',x:'Un message de confirmation vient d\u2019\u00eatre envoy\u00e9 \u00e0 votre adresse. Cliquez sur le lien qu\u2019il contient pour activer votre compte, puis connectez-vous. Pensez \u00e0 v\u00e9rifier vos courriers ind\u00e9sirables.',b:'\u2190 Retour \u00e0 la connexion'},
+ en:{t:'Check your email',x:'A confirmation message has just been sent to your address. Click the link in it to activate your account, then log in. Please also check your spam folder.',b:'\u2190 Back to login'},
+ es:{t:'Revise su correo electr\u00f3nico',x:'Se acaba de enviar un mensaje de confirmaci\u00f3n a su direcci\u00f3n. Haga clic en el enlace que contiene para activar su cuenta y luego inicie sesi\u00f3n. Revise tambi\u00e9n su carpeta de correo no deseado.',b:'\u2190 Volver al inicio de sesi\u00f3n'}
+};
+function set(id,t){ var e=document.getElementById(id); if(e&&e.textContent!==t) e.textContent=t; }
+function ap(){ try{ var l=(window.authLang?window.authLang():'en'); var d=X[l]||X.en; set('authMailSentTitle',d.t); set('authMailSentTxt',d.x); set('authMailSentBackBtn',d.b); }catch(e){} }
+setInterval(ap,500); ap();
 })();
 </script>
 <script id="langsel-auth-style">
