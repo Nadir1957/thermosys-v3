@@ -19,6 +19,7 @@ function verifs(h) {
   add('note RE2020 FR / EN / ES', s.indexOf('RE2020 est la réglementation française') >= 0 && s.indexOf('RE2020 is the French building regulation') >= 0 && s.indexOf('RE2020 es la normativa francesa') >= 0);
   add('note RE2020 masquee pour la France', s.indexOf("p.value!=='FR'") >= 0);
   add('aucun onglet n\'est supprime ni masque (45 boutons tab conserves)', cnt(h, '<button class="tab') >= 45 && s.indexOf('display:none') >= 0 && s.indexOf('.tab') < 0);
+  add('pas de deduction du pays par la langue du navigateur', s.indexOf('navigator.language') < 0);
   return r;
 }
 let bad = 0;
@@ -31,6 +32,7 @@ const muts = [
   ['note ES retiree', h => h.replace('RE2020 es la normativa francesa', 'X')],
   ['note visible pour la France', h => h.replace("p.value!=='FR'", "p.value!=='XX'")],
   ['modules climat non pilotes', h => h.replace("setSel('cp_country',cc);", '')],
+  ['pays devine par la langue', h => h.replace("function detect(){", "function detect(){ try{ var m=(navigator.language||'').split('-')[1]; if(m) return m.toUpperCase(); }catch(e){}")],
   ['erreur de syntaxe', h => h.replace('function detect(){', 'function detect({')]
 ];
 for (const [n, f] of muts) {

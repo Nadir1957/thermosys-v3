@@ -22430,7 +22430,6 @@ function setSel(id,v){ var s=$(id); if(s&&has(s,v)&&s.value!==v){ s.value=v; fir
 function detect(){
  var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
  if(TZ[tz]) return TZ[tz];
- try{ var m=(navigator.language||'').split('-')[1]; if(m) return m.toUpperCase(); }catch(e){}
  return '';
 }
 function apply(cc){
