@@ -21,6 +21,7 @@ function suite(h) {
     ok(/AIR NEUF/.test(txt(0)) && /FRESH AIR/.test(txt(1)) && /AIRE NUEVO/.test(txt(2)), 'renvoi vers le cadre AIR NEUF FR/EN/ES');
     ok(/latente des occupants \(55 W par personne\)/.test(txt(0)) && /occupants’ latent load \(55 W per person\)/.test(txt(1)) && /latente de los ocupantes \(55 W por persona\)/.test(txt(2)), 'charge latente des occupants (55 W) annoncee comme incluse');
   }
+  ok(/Attention : la charge latente maximale ne survient pas/.test(s) && /Warning: the peak latent load does not occur/.test(s) && /Atención: la carga latente máxima no se produce/.test(s), 'avertissement climat humide FR/EN/ES');
   ok(/getElementById\('pg-charge'\)/.test(s) && !/pg-chargepro/.test(s), 'note sur le module simplifie uniquement');
   ok(!/\.value\s*=/.test(s) && !/dispatchEvent/.test(s), 'aucun champ ni calcul modifie');
   return f;
@@ -40,6 +41,7 @@ const MUT = [
   ['occupants retires du texte (EN)', 'the occupants’ latent load (55 W per person)', 'the sensible load'],
   ['note sur le module pro', "getElementById('pg-charge')", "getElementById('pg-chargepro')"],
   ['ecriture dans un champ', "window.__clnoteText=", "document.getElementById('chgVit').value='0'; window.__clnoteText="],
+  ['avertissement humide retire (FR) v5', 'Attention : la charge latente maximale', 'La charge latente maximale'],
   ['erreur de syntaxe', "var T=[", "var T=[,,"]
 ];
 let surv = 0;
