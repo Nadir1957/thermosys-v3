@@ -240,3 +240,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (04/12) detection_pays_v1 : detection du pays par fuseau horaire etendue a ~190 pays (fuseaux partages entre plusieurs pays exclus) et reseau TEWI pilote pour 72 pays : tests/detection_pays_regression.js.
 (04/12) monaco_mongolie_v1 : le profil pays envoie MC (Monaco) et MN (Mongolie) aux modules climat, dont les codes different de ceux du profil : tests/monaco_mongolie_regression.js.
 (04/12) charge_latente_v1 : le module Charge simplifie annonce qu'il ne calcule pas la charge latente et renvoie vers CHARGE PRO : tests/charge_latente_regression.js.
+(04/12) charge_latente_v2 : texte corrige : le calcul principal est sensible seul, la charge latente de l'air neuf se calcule dans le cadre AIR NEUF (non ajoutee a la recommandation), occupants non calcules : test charge_latente_regression.js mis a jour.

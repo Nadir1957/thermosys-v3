@@ -16,7 +16,9 @@ function suite(h) {
   ok(typeof txt === 'function', 'texte expose');
   if (typeof txt === 'function') {
     [0, 1, 2].forEach(i => { const t = txt(i); ok(t.length > 300, 'texte ' + i + ' complet'); ok(/CHARGE PRO/.test(t), 'renvoi vers CHARGE PRO ' + i); ok(/3,1|3\.1/.test(t) && /0,9|0\.9/.test(t) && /3,5|3\.5/.test(t), 'chiffres de l\'exemple ' + i); ok(/33 °C/.test(t) && /28 °C/.test(t) && /24 °C/.test(t) && /50 %/.test(t) && /300 m³\/h/.test(t), 'conditions de l\'exemple ' + i); });
-    ok(/charge sensible seulement/.test(txt(0)) && /sensible load only/.test(txt(1)) && /solo la carga sensible/.test(txt(2)), 'limite annoncee FR/EN/ES');
+    ok(/sensible seulement/.test(txt(0)) && /sensible only/.test(txt(1)) && /solo sensible/.test(txt(2)), 'limite du calcul principal annoncee FR/EN/ES');
+    ok(/AIR NEUF/.test(txt(0)) && /FRESH AIR/.test(txt(1)) && /AIRE NUEVO/.test(txt(2)), 'renvoi vers le cadre AIR NEUF FR/EN/ES');
+    ok(/occupants/.test(txt(0)) && /occupants/.test(txt(1)) && /ocupantes/.test(txt(2)), 'limite sur les occupants annoncee');
   }
   ok(/getElementById\('pg-charge'\)/.test(s) && !/pg-chargepro/.test(s), 'note sur le module simplifie uniquement');
   ok(!/\.value\s*=/.test(s) && !/dispatchEvent/.test(s), 'aucun champ ni calcul modifie');
@@ -30,7 +32,9 @@ const MUT = [
   ['renvoi CHARGE PRO retire (FR)', 'utilisez CHARGE PRO', 'utilisez le module pro'],
   ['chiffre latent modifie', 'environ 3,1 kW', 'environ 1,1 kW'],
   ['rapport modifie (EN)', '(3.5 times more)', '(1.5 times more)'],
-  ['espagnol retire', 'Módulo simplificado: calcula solo la carga sensible', 'Módulo simplificado'],
+  ['espagnol : limite retiree', 'es solo sensible, sin carga latente', 'es sensible'],
+  ['renvoi AIR NEUF retire (FR)', 'dans le cadre « AIR NEUF » plus bas', 'plus bas'],
+  ['limite occupants retiree (EN)', 'and the latent load of occupants is not calculated', ''],
   ['note sur le module pro', "getElementById('pg-charge')", "getElementById('pg-chargepro')"],
   ['ecriture dans un champ', "window.__clnoteText=", "document.getElementById('chgVit').value='0'; window.__clnoteText="],
   ['erreur de syntaxe', "var T=[", "var T=[,,"]
