@@ -16,9 +16,9 @@ function suite(h) {
   ok(typeof txt === 'function', 'texte expose');
   if (typeof txt === 'function') {
     [0, 1, 2].forEach(i => { const t = txt(i); ok(t.length > 300, 'texte ' + i + ' complet'); ok(/CHARGE PRO/.test(t), 'renvoi vers CHARGE PRO ' + i); ok(/3,1|3\.1/.test(t) && /0,9|0\.9/.test(t) && /3,5|3\.5/.test(t), 'chiffres de l\'exemple ' + i); ok(/33 °C/.test(t) && /28 °C/.test(t) && /24 °C/.test(t) && /50 %/.test(t) && /300 m³\/h/.test(t), 'conditions de l\'exemple ' + i); });
-    ok(/sensible seulement/.test(txt(0)) && /sensible only/.test(txt(1)) && /solo sensible/.test(txt(2)), 'limite du calcul principal annoncee FR/EN/ES');
+    ok(/pas la charge latente de l’air neuf/.test(txt(0)) && /but not the fresh-air latent load/.test(txt(1)) && /pero no la carga latente del aire exterior/.test(txt(2)), 'limite du calcul principal annoncee FR/EN/ES');
     ok(/AIR NEUF/.test(txt(0)) && /FRESH AIR/.test(txt(1)) && /AIRE NUEVO/.test(txt(2)), 'renvoi vers le cadre AIR NEUF FR/EN/ES');
-    ok(/occupants/.test(txt(0)) && /occupants/.test(txt(1)) && /ocupantes/.test(txt(2)), 'limite sur les occupants annoncee');
+    ok(/latente des occupants \(55 W par personne\)/.test(txt(0)) && /occupants’ latent load \(55 W per person\)/.test(txt(1)) && /latente de los ocupantes \(55 W por persona\)/.test(txt(2)), 'charge latente des occupants (55 W) annoncee comme incluse');
   }
   ok(/getElementById\('pg-charge'\)/.test(s) && !/pg-chargepro/.test(s), 'note sur le module simplifie uniquement');
   ok(!/\.value\s*=/.test(s) && !/dispatchEvent/.test(s), 'aucun champ ni calcul modifie');
@@ -32,9 +32,10 @@ const MUT = [
   ['renvoi CHARGE PRO retire (FR)', 'utilisez CHARGE PRO', 'utilisez le module pro'],
   ['chiffre latent modifie', 'environ 3,1 kW', 'environ 1,1 kW'],
   ['rapport modifie (EN)', '(3.5 times more)', '(1.5 times more)'],
-  ['espagnol : limite retiree', 'es solo sensible, sin carga latente', 'es sensible'],
+  ['espagnol : limite air neuf retiree', 'pero no la carga latente del aire exterior', 'y todo'],
+  ['limite air neuf retiree (FR) v3', 'mais pas la charge latente de l’air neuf', 'et tout'],
   ['renvoi AIR NEUF retire (FR)', 'dans le cadre « AIR NEUF » plus bas', 'plus bas'],
-  ['limite occupants retiree (EN)', 'and the latent load of occupants is not calculated', ''],
+  ['occupants retires du texte (EN)', 'the occupants’ latent load (55 W per person)', 'the sensible load'],
   ['note sur le module pro', "getElementById('pg-charge')", "getElementById('pg-chargepro')"],
   ['ecriture dans un champ', "window.__clnoteText=", "document.getElementById('chgVit').value='0'; window.__clnoteText="],
   ['erreur de syntaxe', "var T=[", "var T=[,,"]

@@ -241,3 +241,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (04/12) monaco_mongolie_v1 : le profil pays envoie MC (Monaco) et MN (Mongolie) aux modules climat, dont les codes different de ceux du profil : tests/monaco_mongolie_regression.js.
 (04/12) charge_latente_v1 : le module Charge simplifie annonce qu'il ne calcule pas la charge latente et renvoie vers CHARGE PRO : tests/charge_latente_regression.js.
 (04/12) charge_latente_v2 : texte corrige : le calcul principal est sensible seul, la charge latente de l'air neuf se calcule dans le cadre AIR NEUF (non ajoutee a la recommandation), occupants non calcules : test charge_latente_regression.js mis a jour.
+(04/12) charge_latente_v3 : texte corrige : le total comprend la charge latente des occupants (55 W par personne) mais pas celle de l'air neuf, calculee dans le cadre AIR NEUF (non ajoutee a la recommandation) : test charge_latente_regression.js mis a jour.
