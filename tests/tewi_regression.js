@@ -101,7 +101,7 @@ for (const [n, c] of Object.entries(comp)) { let g = 0; for (const [f, x] of Obj
 
 // ---- facteurs d'emission des reseaux : table AIE 2025 (production, combustion, hors pertes reseau) reproduite par ABB ; gel des valeurs
 const IEA = {"Algeria": 500.1, "France": 41.3, "Saudi Arabia": 596.7, "UAE": 358.2, "Qatar": 460.6, "Turkey": 414.2, "Germany": 331.3, "Italy": 257.4, "Spain": 132.7, "United Kingdom": 175.0, "USA": 330.8, "Canada": 119.0, "China": 589.2, "Japan": 448.2, "Egypt": 400.0, "South Africa": 872.6, "Nigeria": 403.5, "Norway": 5.5, "Sweden": 9.9, "Finland": 41.5, "Denmark": 62.0, "Netherlands": 233.3, "Belgium": 141.4, "Switzerland": 21.3, "Austria": 99.9, "Greece": 294.7, "Poland": 543.8, "Czech Republic": 390.3, "Romania": 225.3, "Hungary": 152.9, "Croatia": 148.3, "Slovakia": 97.2, "Serbia": 669.3, "South Korea": 455.7, "India": 747.3, "Australia": 583.4, "New Zealand": 89.9, "Indonesia": 752.8, "Malaysia": 615.4, "Thailand": 432.4, "Vietnam": 558.4, "Philippines": 770.2, "Singapore": 377.6, "Taiwan": 554.1, "Brazil": 65.8, "Mexico": 420.5, "Argentina": 257.5, "Chile": 221.0, "Colombia": 210.4, "Peru": 221.3};
-const ADEME = {"Morocco":0.577,"Tunisia":0.545,"Libya":0.806,"Kuwait":0.634,"Bahrain":0.902,"Oman":0.506,"Jordan":0.49,"Lebanon":0.391,"Iraq":0.682,"Syria":0.657,"Yemen":0.551,"Kenya":0.092,"Ghana":0.461,"Ethiopia":0.023,"Tanzania":0.326,"Cameroon":0.22,"Senegal":0.507,"Ivory Coast":0.398,"Ukraine":0.251,"Pakistan":0.309,"Bangladesh":0.69,"Iran":0.656};
+const ADEME = {"Morocco":0.596,"Tunisia":0.56,"Libya":0.827,"Kuwait":0.635,"Bahrain":0.902,"Oman":0.544,"Jordan":0.53,"Lebanon":0.39,"Iraq":0.683,"Iran":0.66,"Syria":0.706,"Yemen":0.592,"Kenya":0.095,"Ghana":0.469,"Ethiopia":0.023,"Tanzania":0.345,"Cameroon":0.226,"Senegal":0.54,"Ukraine":0.25,"Pakistan":0.347,"Bangladesh":0.696,"Ivory Coast":0.405};
 const UNV = [];
 const gsrc = /id="tewi-grid-v1"[\s\S]*?var GRID=(\[\[[\s\S]*?\]\]);/.exec(html); chk(!!gsrc, 'table GRID presente');
 let GR = []; if (gsrc) GR = JSON.parse(gsrc[1]);
@@ -136,5 +136,14 @@ chk(/PRG ≥ 2500/.test(wsrc), 'interdiction PRG >= 2500 mentionnee (formulation
 // mention de l'edition des PRG a l'ecran
 chk(/PRG AR4|GWP AR4/.test(html.slice(html.indexOf('id="tewi_ref"') - 300, html.indexOf('id="tewi_ref"') + 2500)), 'edition AR4 indiquee pres de la liste');
 
+
+// FACTEURS_RESEAU_V1 : note de sources (FR/EN/ES) : verification officielle Ember + references nationales
+{ const sc2 = html.slice(html.indexOf('<script id="tewi-grid-v1">')); const mm = /var NT=(\[[\s\S]*?\]);/.exec(sc2);
+  if (!mm) { chk(false, 'note NT introuvable'); }
+  const NT = !mm ? [] : new Function('return ' + mm[1])(); const bad = [];
+  if (NT.length !== 3) bad.push('3 langues attendues');
+  NT.forEach((s, i) => { ['RTE 2025', '0,0196|0.0196', 'ADEME 2024', '0,0519|0.0519', 'UBA 2025', 'eGRID 2023', '0,348|0.348', '4 d\u00e9cembre 2026|4 December 2026|4 de diciembre de 2026'].forEach(k => { if (!new RegExp(k).test(s)) bad.push('langue ' + i + ' : ' + k); }); if (/agr\u00e9gateur|aggregator|agregador/.test(s)) bad.push('langue ' + i + ' : mention agregateur ancienne'); });
+  chk(!bad.length, 'note de sources : ' + bad.join(' ; '));
+}
 console.log(ko ? 'KO : ' + ko + ' echec(s), ' + ok + ' verifications reussies' : 'OK : ' + ok + ' verifications TEWI reussies');
 process.exit(ko ? 1 : 0);

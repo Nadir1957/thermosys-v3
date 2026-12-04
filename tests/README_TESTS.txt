@@ -231,3 +231,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 04/12/2026 : profil_pays_regression.js v2 - le pays n'est plus devine par la langue du navigateur (9 mutations)
 04/12/2026 : menu_poles_regression.js - navigation en 4 poles, 27 modules classes, boutons d'origine conserves (10 mutations)
 04/12/2026 : aide_navigation_regression.js - panneau AIDE navigation/pays/compte FR/EN/ES (9 mutations)
+
+(04/12) facteurs_reseau_v1 : valeurs Ember verifiees dans le fichier officiel (22 pays) + references nationales (RTE, ADEME, UBA, EPA) : tests tewi_grid_regression.js et tewi_regression.js mis a jour.
