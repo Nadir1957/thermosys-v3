@@ -235,3 +235,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (04/12) facteurs_reseau_v1 : valeurs Ember verifiees dans le fichier officiel (22 pays) + references nationales (RTE, ADEME, UBA, EPA) : tests tewi_grid_regression.js et tewi_regression.js mis a jour.
 (04/12) facteurs_reseau_v2 : note de sources unique, ecart Ember/AIE corrige (-25 % a +40 %), tests tewi mis a jour.
 (04/12) perimetre_pays_v1 : bandeaux d'information par pays (Etats-Unis, Canada, Japon, Chine, Inde) sur les modules a regle europeenne : tests/perimetre_pays_regression.js.
+(04/12) pays_liste_contraste_v1 : liste des pays lisible en theme sombre (options sur fond du theme) : tests/pays_liste_contraste_regression.js.
