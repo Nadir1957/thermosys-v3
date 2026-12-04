@@ -76,7 +76,7 @@ vercel --prod
 
 ## 🚀 Déploiement
 
-Hébergé sur Vercel : [thermosys-v3.vercel.app](https://thermosys-v3.vercel.app)
+Adresse : [www.thermosys.app](https://www.thermosys.app) (hébergé sur Vercel ; ancienne adresse technique : thermosys-v3.vercel.app, toujours active)
 
 ```
 cd dist
