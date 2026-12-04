@@ -22592,6 +22592,71 @@ function tick(){
 setInterval(tick,600); tick();
 })();
 </script>
+<script id="country-scope">
+/* Perimetre par pays : bandeau d'information (sans modifier aucun calcul) sur les modules dont la regle est europeenne (idempotent) */
+(function(){
+if(window.__cscope) return; window.__cscope=1;
+var KEY = "thermosys_pays_v1";
+var C={
+ US:{n:['États-Unis','United States','Estados Unidos'],g:'120/240 V, 208 V, 480 V — 60 Hz',
+  elec:'NEC (NFPA 70) — AWG / kcmil',heat:'ACCA Manual J (residential) / Manual N (commercial)',cool:'ACCA Manual J (residential) / Manual N (commercial)',
+  loto:'OSHA 29 CFR 1910.147 (lockout/tagout)',smoke:'NFPA 92, International Building Code (IBC)',gaz:'EPA AIM Act, Clean Air Act section 608'},
+ CA:{n:['Canada','Canada','Canadá'],g:'120/240 V, 347/600 V — 60 Hz',
+  elec:'Canadian Electrical Code (CSA C22.1)',heat:'CSA F280 (residential load calculation)',cool:'CSA F280 (residential load calculation)',
+  loto:'CSA Z460 (control of hazardous energy)',smoke:'National Building Code of Canada (NBC)',gaz:'ECCC halocarbon regulations (federal)'},
+ JP:{n:['Japon','Japan','Japón'],g:'100/200 V — 50 Hz (Est/East/Este), 60 Hz (Ouest/West/Oeste)',
+  elec:'Denki Setsubi Gijutsu Kijun (technical standards for electrical facilities), JIS',heat:'JIS, SHASE',cool:'JIS, SHASE',
+  loto:'Industrial Safety and Health Act',smoke:'Building Standards Act, Fire Service Act',gaz:'High Pressure Gas Safety Act'},
+ CN:{n:['Chine','China','China'],g:'220/380 V — 50 Hz',
+  elec:'GB 50054 (low-voltage distribution design)',heat:'GB 50736 (HVAC design of civil buildings)',cool:'GB 50736 (HVAC design of civil buildings)',
+  loto:'GB safety standards (national)',smoke:'GB 51251 (smoke control)',gaz:'GB/T 9237 (refrigerating systems, safety)'},
+ IN:{n:['Inde','India','India'],g:'230/415 V — 50 Hz',
+  elec:'National Electrical Code of India (BIS SP 30)',heat:'NBC 2016 (BIS), ECSBC 2024 (BEE)',cool:'NBC 2016 (BIS), ECSBC 2024 (BEE)',
+  loto:'Factories Act 1948',smoke:'NBC 2016, Part 4 (fire and life safety)',gaz:'ODS (Regulation and Control) Rules 2000'}
+};
+var P={
+ elec:{k:'elec',s:['Ce module calcule selon l’IEC 60364 (sections en mm², courants admissibles IEC 60364-5-52).','This module calculates according to IEC 60364 (cross-sections in mm², ampacity per IEC 60364-5-52).','Este módulo calcula según la IEC 60364 (secciones en mm², intensidades admisibles IEC 60364-5-52).'],grid:1},
+ heat:{k:'heat',s:['Ce module calcule selon l’EN 12831.','This module calculates according to EN 12831.','Este módulo calcula según la EN 12831.']},
+ chargepro:{k:'cool',s:['Ce module donne un pré-dimensionnement ; il ne remplace pas la méthode exigée localement.','This module gives a preliminary sizing; it does not replace the method required locally.','Este módulo ofrece un predimensionado; no sustituye el método exigido localmente.'],lat:1},
+ charge:{k:'cool',s:['Ce module donne un pré-dimensionnement ; il ne remplace pas la méthode exigée localement.','This module gives a preliminary sizing; it does not replace the method required locally.','Este módulo ofrece un predimensionado; no sustituye el método exigido localmente.'],lat:1},
+ consignation:{k:'loto',s:['Ce module suit l’ISO 14118 et l’EN 60204-1.','This module follows ISO 14118 and EN 60204-1.','Este módulo sigue la ISO 14118 y la EN 60204-1.']},
+ desenfumage:{k:'smoke',s:['Ce module s’appuie d’abord sur des références européennes.','This module is based first on European references.','Este módulo se basa primero en referencias europeas.']},
+ fluides:{k:'gaz',s:['L’onglet F-Gas applique le règlement européen (UE) 2024/573.','The F-Gas tab applies European Regulation (EU) 2024/573.','La pestaña F-Gas aplica el reglamento europeo (UE) 2024/573.']}
+};
+var W={
+ pays:['Pays','Country','País'],
+ ref:['Référence locale (non calculée ici)','Local reference (not calculated here)','Referencia local (no calculada aquí)'],
+ grid:['Réseau usuel','Usual supply','Red habitual'],
+ end:['Le pays choisi ne modifie pas ce calcul : à vérifier avec le code local en vigueur.','The selected country does not change this calculation: check it against the local code in force.','El país elegido no modifica este cálculo: compruébelo con el código local vigente.'],
+ lat:['Climat de mousson : vérifier la charge latente et la déshumidification.','Monsoon climate: check the latent load and dehumidification.','Clima de monzón: compruebe la carga latente y la deshumidificación.']
+};
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return l==='fr'?0:(l==='es'?2:1); }catch(e){ return 1; } }
+function $(i){ return document.getElementById(i); }
+function cc(){ var p=$('profilePays'); if(p&&p.value) return p.value; try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+function text(code,page,i){
+ var c=C[code], m=P[page]; if(!c||!m) return '';
+ var t=W.pays[i]+' : '+c.n[i]+'. '+m.s[i]+' '+W.ref[i]+' : '+c[m.k]+'. ';
+ if(m.grid) t+=W.grid[i]+' : '+c.g+'. ';
+ if(m.lat&&code==='IN') t+=W.lat[i]+' ';
+ return t+W.end[i];
+}
+window.__cscopeText=text;
+function tick(){
+ try{
+  var code=cc(), i=lg();
+  for(var page in P){
+   var pg=$('pg-'+page); if(!pg) continue;
+   var b=$('cscope-'+page), t=text(code,page,i);
+   if(!t){ if(b&&b.parentNode) b.parentNode.removeChild(b); continue; }
+   if(!b){ b=document.createElement('div'); b.id='cscope-'+page; b.className='cscope'; b.style.cssText='font-size:10.5px;color:var(--ts);margin:4px 0 8px;padding:5px 9px;border-left:2px solid #f5a623'; }
+   if(b.parentNode!==pg){ var pt=null; for(var j=0;j<pg.children.length;j++){ if(pg.children[j].className==='ptitle'){ pt=pg.children[j]; break; } } if(pt) pg.insertBefore(b,pt.nextSibling); else pg.insertBefore(b,pg.firstChild); }
+   if(b.textContent!==t) b.textContent=t;
+  }
+ }catch(e){}
+}
+setInterval(tick,700); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
