@@ -22408,6 +22408,77 @@ function apply(){
 setInterval(apply,500); apply();
 })();
 </script>
+<script id="country-profile">
+/* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
+(function(){
+if(window.__cprof) return; window.__cprof=1;
+var KEY='thermosys_pays_v1';
+var GRID={DZ:/Alg/,FR:/France/,MA:/Morocco|Maroc/,TN:/Tunis/,SA:/Saudi/,AE:/UAE/,QA:/Qatar/,TR:/Turk/,DE:/Germany/,IT:/Italy/,ES:/Spain/,GB:/United Kingdom/,US:/^USA/,CA:/^Canada/,CN:/China/,JP:/Japan/};
+var TZ={'Africa/Algiers':'DZ','Africa/Casablanca':'MA','Africa/Tunis':'TN','Africa/Tripoli':'LY','Africa/Cairo':'EG','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Berlin':'DE','Europe/Rome':'IT','Europe/London':'GB','Europe/Lisbon':'PT','Europe/Brussels':'BE','Europe/Amsterdam':'NL','Europe/Zurich':'CH','Europe/Istanbul':'TR','Asia/Istanbul':'TR','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Bahrain':'BH','Asia/Muscat':'OM','Asia/Tokyo':'JP','Asia/Shanghai':'CN','America/Toronto':'CA','America/New_York':'US','America/Chicago':'US','America/Los_Angeles':'US'};
+var L={
+ fr:{tip:'Pays du profil : règle la devise, le tarif du kWh et le réseau électrique (TEWI)',re:'RE2020 est la réglementation française de la construction. Hors de France, ces seuils sont donnés à titre d’information.'},
+ en:{tip:'Profile country: sets the currency, the kWh tariff and the electrical grid (TEWI)',re:'RE2020 is the French building regulation. Outside France these thresholds are for information only.'},
+ es:{tip:'País del perfil: ajusta la divisa, la tarifa del kWh y la red eléctrica (TEWI)',re:'RE2020 es la normativa francesa de la edificación. Fuera de Francia estos umbrales son solo informativos.'}
+};
+function lg(){ try{ return window.authLang?window.authLang():'en'; }catch(e){ return 'en'; } }
+function $(i){ return document.getElementById(i); }
+function saved(){ try{ return localStorage.getItem(KEY)||''; }catch(e){ return ''; } }
+function save(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+function has(s,v){ if(!s) return false; for(var i=0;i<s.options.length;i++){ if(s.options[i].value===v) return true; } return false; }
+function fire(el){ try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){} }
+function setSel(id,v){ var s=$(id); if(s&&has(s,v)&&s.value!==v){ s.value=v; fire(s); } }
+function detect(){
+ var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){}
+ if(TZ[tz]) return TZ[tz];
+ try{ var m=(navigator.language||'').split('-')[1]; if(m) return m.toUpperCase(); }catch(e){}
+ return '';
+}
+function apply(cc){
+ var sc=$('scopCountry'); if(!has(sc,cc)) return false;
+ setSel('scopCountry',cc); setSel('costCountry',cc); setSel('cr_country',cc); setSel('cp_country',cc);
+ try{
+  var info=(typeof countryElec!=='undefined'&&countryElec[cc])?countryElec[cc]:null;
+  if(info){ var cur=info.cur||info.sym; if(cur==='DA') cur='DZD'; var dv=$('dvDevise'); if(dv&&has(dv,cur)){ dv.value=cur; } window._devisManualCurrency=false; if(typeof renderDevis==='function') renderDevis(); }
+ }catch(e){}
+ try{
+  var g=$('tewi_grid'), re=GRID[cc];
+  if(g&&re){ for(var i=0;i<g.options.length;i++){ if(re.test(g.options[i].text)){ g.selectedIndex=i; fire(g); break; } } }
+ }catch(e){}
+ return true;
+}
+function build(){
+ if($('profilePays')) return true;
+ var bar=document.querySelector('.htools'), sc=$('scopCountry'), lb=$('langLbl');
+ if(!bar||!sc||!sc.options.length||!lb||!lb.parentNode) return false;
+ var s=document.createElement('select'); s.id='profilePays'; s.className='htb';
+ s.style.cssText='max-width:96px;font-size:11px;background:transparent;color:inherit;cursor:pointer';
+ for(var i=0;i<sc.options.length;i++){ var o=document.createElement('option'); o.value=sc.options[i].value; o.textContent=sc.options[i].text; s.appendChild(o); }
+ s.value=sc.value;
+ s.onchange=function(){ save(this.value); apply(this.value); };
+ lb.parentNode.insertAdjacentElement('afterend',s);
+ var cc=saved()||detect();
+ if(cc&&has(s,cc)){ s.value=cc; if(cc!==sc.value){ setTimeout(function(){ apply(cc); },1200); } }
+ return true;
+}
+function note(){
+ var b=$('ret-re'); if(!b||!b.parentNode) return;
+ var n=$('reCountryNote'), p=$('profilePays'), show=!!(p&&p.value&&p.value!=='FR');
+ if(!n){ n=document.createElement('div'); n.id='reCountryNote'; n.style.cssText='font-size:10.5px;color:var(--ts);margin:4px 0 6px;padding:4px 8px;border-left:2px solid #f5a623;display:none'; b.parentNode.insertAdjacentElement('afterend',n); }
+ n.style.display=show?'':'none';
+ var t=(L[lg()]||L.en).re; if(n.textContent!==t) n.textContent=t;
+}
+function tick(){
+ try{
+  if(!build()) return;
+  var p=$('profilePays'), sc=$('scopCountry'), d=L[lg()]||L.en;
+  p.title=d.tip;
+  for(var i=0;i<p.options.length;i++){ var so=sc.options[i]; if(so&&so.value===p.options[i].value&&p.options[i].text!==so.text) p.options[i].text=so.text; }
+  note();
+ }catch(e){}
+}
+setInterval(tick,500); tick();
+})();
+</script>
 <script id="auth-mailsent-i18n">
 /* Ecran "Consultez votre boite mail" selon la langue (idempotent) */
 (function(){
