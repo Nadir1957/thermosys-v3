@@ -226,3 +226,4 @@ catalogue_hi02_rcue_regression.js : fiche catalogue hi02 Hitachi RCUE-AG1 (rempl
 domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot de passe oublie, pieds de page PDF, QR certificat).
 30/11/2026 : tests print_header et ocr_nom_modele mis a jour (domaine thermosys.app + compteurs 78/37).
 03/12/2026 : inscription_confirmation_regression.js (ecran "Consultez votre boite mail" apres inscription avec confirmation e-mail).
+04/12/2026 : mdp_min8_regression.js - mot de passe 8 caracteres minimum FR/EN/ES + Resend dans la politique de confidentialite (7 mutations)
