@@ -237,3 +237,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (04/12) perimetre_pays_v1 : bandeaux d'information par pays (Etats-Unis, Canada, Japon, Chine, Inde) sur les modules a regle europeenne : tests/perimetre_pays_regression.js.
 (04/12) pays_liste_contraste_v1 : liste des pays lisible en theme sombre (options sur fond du theme) : tests/pays_liste_contraste_regression.js.
 (04/12) pays_mobile_v1 : liste des pays assez large sur telephone (74 px) : tests/pays_mobile_regression.js.
+(04/12) detection_pays_v1 : detection du pays par fuseau horaire etendue a ~190 pays (fuseaux partages entre plusieurs pays exclus) et reseau TEWI pilote pour 72 pays : tests/detection_pays_regression.js.
+(04/12) monaco_mongolie_v1 : le profil pays envoie MC (Monaco) et MN (Mongolie) aux modules climat, dont les codes different de ceux du profil : tests/monaco_mongolie_regression.js.

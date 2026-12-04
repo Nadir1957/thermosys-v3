@@ -31,7 +31,7 @@ const muts = [
   ['devise non pilotee', h => h.replace("var dv=$('dvDevise');", "var dv=null;")],
   ['note ES retiree', h => h.replace('RE2020 es la normativa francesa', 'X')],
   ['note visible pour la France', h => h.replace("p.value!=='FR'", "p.value!=='XX'")],
-  ['modules climat non pilotes', h => h.replace("setSel('cp_country',cc);", '')],
+  ['modules climat non pilotes', h => h.replace("setSel('cp_country',cl);", '')],
   ['pays devine par la langue', h => h.replace("function detect(){", "function detect(){ try{ var m=(navigator.language||'').split('-')[1]; if(m) return m.toUpperCase(); }catch(e){}")],
   ['erreur de syntaxe', h => h.replace('function detect(){', 'function detect({')]
 ];
