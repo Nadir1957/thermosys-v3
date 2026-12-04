@@ -22659,6 +22659,29 @@ setInterval(tick,700); tick();
 </script>
 <style id="profile-pays-css">#profilePays option{background:var(--bgc);color:var(--tp)}#profilePays{color-scheme:dark}[data-theme=light] #profilePays{color-scheme:light}</style>
 <style id="profile-pays-mobile-css">@media(max-width:700px){#profilePays{min-width:74px!important;max-width:74px!important;padding:4px 3px!important;text-overflow:ellipsis}}</style>
+<script id="charge-latent-note">
+/* Charge simplifiee : rappel que la charge latente (humidite) n'est pas calculee ; renvoi vers CHARGE PRO (idempotent) */
+(function(){
+if(window.__clnote) return; window.__clnote=1;
+var T=[
+ 'Module simplifié : il calcule la charge sensible seulement, sans charge latente (humidité). Par climat chaud et humide, l’air neuf apporte souvent plus de charge latente que de charge sensible. Exemple : 300 m³/h d’air à 33 °C et 28 °C humide, pour un intérieur à 24 °C et 50 % d’humidité, donnent environ 3,1 kW de charge latente contre 0,9 kW de charge sensible (3,5 fois plus). Pour l’Inde, l’Asie du Sud-Est ou les zones côtières du Golfe, utilisez CHARGE PRO, qui calcule la charge latente heure par heure.',
+ 'Simplified module: it calculates the sensible load only, with no latent load (humidity). In a hot, humid climate, fresh air often brings more latent than sensible load. Example: 300 m³/h of air at 33 °C dry bulb and 28 °C wet bulb, for an indoor condition of 24 °C and 50 % humidity, gives about 3.1 kW of latent load against 0.9 kW of sensible load (3.5 times more). For India, South-East Asia or coastal Gulf areas, use CHARGE PRO, which calculates the latent load hour by hour.',
+ 'Módulo simplificado: calcula solo la carga sensible, sin carga latente (humedad). En clima cálido y húmedo, el aire exterior aporta a menudo más carga latente que sensible. Ejemplo: 300 m³/h de aire a 33 °C y 28 °C húmedo, con un interior a 24 °C y 50 % de humedad, dan unos 3,1 kW de carga latente frente a 0,9 kW de carga sensible (3,5 veces más). Para la India, el Sudeste Asiático o las zonas costeras del Golfo, utilice CHARGE PRO, que calcula la carga latente hora a hora.'
+];
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return l==='fr'?0:(l==='es'?2:1); }catch(e){ return 1; } }
+window.__clnoteText=function(i){ return T[i]||T[1]; };
+function tick(){
+ try{
+  var pg=document.getElementById('pg-charge'); if(!pg) return;
+  var b=document.getElementById('clnote'), t=T[lg()];
+  if(!b){ b=document.createElement('div'); b.id='clnote'; b.style.cssText='font-size:10.5px;color:var(--ts);margin:4px 0 8px;padding:5px 9px;border-left:2px solid #f5a623'; }
+  if(b.parentNode!==pg){ var pt=null; for(var j=0;j<pg.children.length;j++){ if(pg.children[j].className==='ptitle'){ pt=pg.children[j]; break; } } if(pt) pg.insertBefore(b,pt.nextSibling); else pg.insertBefore(b,pg.firstChild); }
+  if(b.textContent!==t) b.textContent=t;
+ }catch(e){}
+}
+setInterval(tick,700); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
