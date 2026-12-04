@@ -230,3 +230,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 04/12/2026 : profil_pays_regression.js - profil pays (devise, tarif kWh, reseau TEWI, modules climat, note RE2020) (8 mutations)
 04/12/2026 : profil_pays_regression.js v2 - le pays n'est plus devine par la langue du navigateur (9 mutations)
 04/12/2026 : menu_poles_regression.js - navigation en 4 poles, 27 modules classes, boutons d'origine conserves (10 mutations)
+04/12/2026 : aide_navigation_regression.js - panneau AIDE navigation/pays/compte FR/EN/ES (9 mutations)

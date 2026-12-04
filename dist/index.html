@@ -22543,6 +22543,55 @@ window.addEventListener('resize',closeP);
 setInterval(tick,400); tick();
 })();
 </script>
+<script id="aide-nav-pays">
+/* Aide : navigation en poles, profil pays, compte (FR / EN / ES, texte pilote par la langue de l'application). Idempotent. */
+(function(){
+if(window.__aideNP) return; window.__aideNP=1;
+var T={
+fr:{ttl:'🧭 Navigation, pays et compte',
+ s1:'Navigation en 4 pôles',
+ p1:['🌡️ THERMIQUE & AIR : Charge, Charge Pro, Psychro, Chauffage, Traitement d’air, Cycle frigo, Chambre froide, SCOP/COP, Désenfumage.','💧 RÉSEAUX & FLUIDES : Fluides, Réseaux, Vannes, Conversions.','🔧 DIAGNOSTIC & TERRAIN : Codes, Maintenance, OCR + IA, LOTO, Électricité, Mécatronique.','📋 GESTION & NORMES : Catalogue, Devis, Journal, Projet, Validation, Estimation horaire, Normes, RE2020.','Sur ordinateur : cliquez sur un pôle dans la barre du haut pour ouvrir la liste de ses modules. Sur téléphone : la barre fixe en bas de l’écran contient Accueil et les 4 pôles ; Aide, Contact et la recherche restent en haut. Aucun module n’a été supprimé.'],
+ s2:'Pays du profil',
+ p2:['La liste de pays dans la barre du haut règle en une fois la devise, le tarif du kWh, le réseau électrique du calcul TEWI et le pays des modules climat. Choisissez votre pays une seule fois : il est mémorisé sur cet appareil.','Au premier affichage, le pays est proposé d’après le fuseau horaire de l’appareil ; s’il n’est pas reconnu, l’Algérie est conservée. Vos saisies existantes ne sont pas modifiées.','RE2020 est la réglementation française : hors de France, ses seuils sont donnés à titre d’information. Les facteurs du réseau électrique viennent de bases différentes selon les pays (voir la note sous le calcul TEWI) ; en cas de doute, choisissez « Personnalisé ».'],
+ s3:'Compte et sécurité',
+ p3:['Le mot de passe doit contenir 8 caractères ou plus.','Après l’inscription, un e-mail de confirmation est envoyé depuis no-reply@thermosys.app : cliquez sur le lien, et vérifiez vos courriers indésirables s’il n’arrive pas. Le compte est ensuite validé par l’administrateur.']},
+en:{ttl:'🧭 Navigation, country and account',
+ s1:'Navigation in 4 groups',
+ p1:['🌡️ THERMAL & AIR: Load, Load Pro, Psychro, Heating, Air treatment, Refrigeration cycle, Cold room, SCOP/COP, Smoke extraction.','💧 NETWORKS & FLUIDS: Fluids, Networks, Valves, Conversions.','🔧 DIAGNOSTICS & FIELD: Codes, Maintenance, OCR + AI, LOTO, Electrical, Mechatronics.','📋 MANAGEMENT & STANDARDS: Catalogue, Quotes, Journal, Project, Validation, Hours estimate, Standards, RE2020.','On a computer: click a group in the top bar to open the list of its modules. On a phone: the fixed bar at the bottom of the screen holds Home and the 4 groups; Help, Contact and search stay at the top. No module has been removed.'],
+ s2:'Profile country',
+ p2:['The country list in the top bar sets the currency, the kWh tariff, the electrical grid of the TEWI calculation and the country of the climate modules in one go. Choose your country once: it is remembered on this device.','On first display, the country is suggested from the device time zone; if it is not recognised, Algeria is kept. Your existing entries are not changed.','RE2020 is the French regulation: outside France its thresholds are given for information only. Grid emission factors come from different databases depending on the country (see the note under the TEWI calculation); when in doubt, choose “Custom”.'],
+ s3:'Account and security',
+ p3:['The password must contain 8 characters or more.','After sign-up, a confirmation e-mail is sent from no-reply@thermosys.app: click the link, and check your spam folder if it does not arrive. The account is then validated by the administrator.']},
+es:{ttl:'🧭 Navegación, país y cuenta',
+ s1:'Navegación en 4 grupos',
+ p1:['🌡️ TÉRMICA Y AIRE: Carga, Carga Pro, Psicro, Calefacción, Tratamiento de aire, Ciclo frigorífico, Cámara fría, SCOP/COP, Extracción de humos.','💧 REDES Y FLUIDOS: Fluidos, Redes, Válvulas, Conversiones.','🔧 DIAGNÓSTICO Y CAMPO: Códigos, Mantenimiento, OCR + IA, LOTO, Electricidad, Mecatrónica.','📋 GESTIÓN Y NORMAS: Catálogo, Presupuestos, Diario, Proyecto, Validación, Estimación de horas, Normas, RE2020.','En ordenador: haga clic en un grupo de la barra superior para abrir la lista de sus módulos. En el teléfono: la barra fija en la parte inferior contiene Inicio y los 4 grupos; Ayuda, Contacto y la búsqueda quedan arriba. No se ha eliminado ningún módulo.'],
+ s2:'País del perfil',
+ p2:['La lista de países de la barra superior ajusta de una vez la divisa, la tarifa del kWh, la red eléctrica del cálculo TEWI y el país de los módulos de clima. Elija su país una sola vez: se recuerda en este dispositivo.','En la primera visualización, el país se propone según la zona horaria del dispositivo; si no se reconoce, se mantiene Argelia. Sus datos ya introducidos no se modifican.','La RE2020 es la norma francesa: fuera de Francia sus umbrales son solo informativos. Los factores de la red eléctrica proceden de bases distintas según el país (vea la nota bajo el cálculo TEWI); en caso de duda, elija «Personalizado».'],
+ s3:'Cuenta y seguridad',
+ p3:['La contraseña debe tener 8 caracteres o más.','Tras registrarse, se envía un correo de confirmación desde no-reply@thermosys.app: haga clic en el enlace y revise la carpeta de spam si no llega. Después, el administrador valida la cuenta.']}
+};
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return (l==='fr'||l==='es')?l:'en'; }catch(e){ return 'en'; } }
+function render(p,t){
+ var h='<div class="ph"></div><div class="ahd" style="font-size:12px;line-height:1.8;margin-top:8px"></div>';
+ p.innerHTML=h; p.querySelector('.ph').textContent=t.ttl;
+ var box=p.querySelector('.ahd');
+ [['s1','p1'],['s2','p2'],['s3','p3']].forEach(function(k){
+  var b=document.createElement('b'); b.textContent=t[k[0]]; box.appendChild(b); box.appendChild(document.createElement('br'));
+  t[k[1]].forEach(function(x){ box.appendChild(document.createTextNode('● '+x)); box.appendChild(document.createElement('br')); });
+  box.appendChild(document.createElement('br'));
+ });
+}
+function tick(){
+ try{
+  var pg=document.getElementById('pg-aide'); if(!pg) return;
+  var p=document.getElementById('aideNavPays');
+  if(!p){ var first=pg.querySelector('.panel'); if(!first) return; p=document.createElement('div'); p.id='aideNavPays'; p.className='panel'; p.style.marginBottom='10px'; first.parentNode.insertBefore(p,first.nextSibling); }
+  var L=lg(); if(p.getAttribute('data-l')!==L){ p.setAttribute('data-l',L); render(p,T[L]); }
+ }catch(e){}
+}
+setInterval(tick,600); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
