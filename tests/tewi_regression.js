@@ -137,6 +137,13 @@ chk(/PRG ≥ 2500/.test(wsrc), 'interdiction PRG >= 2500 mentionnee (formulation
 chk(/PRG AR4|GWP AR4/.test(html.slice(html.indexOf('id="tewi_ref"') - 300, html.indexOf('id="tewi_ref"') + 2500)), 'edition AR4 indiquee pres de la liste');
 
 
+// FACTEURS_RESEAU_V2 : une seule note visible ; ecart Ember/AIE mesure (-25 % a +40 %, 34 pays > 0,2 kgCO2/kWh), plus de "jusqu'a environ 25 %"
+{ const sc3 = html.slice(html.indexOf('<script id="tewi-grid-v1">')); const m3 = /var NT=(\[[\s\S]*?\]);/.exec(sc3); const bad3 = [];
+  if (!m3) bad3.push('note NT introuvable'); else { const N = new Function('return ' + m3[1])();
+    N.forEach((s, i) => { if (!/\u221225 %/.test(s) || !/\+40 %/.test(s) || !/34/.test(s) || !/0,2|0\.2/.test(s)) bad3.push('langue ' + i + ' : ecart -25/+40 % sur 34 pays'); if (/environ 25 %|about 25 %|un 25 % aproximadamente/.test(s)) bad3.push('langue ' + i + ' : ancien ecart 25 %'); }); }
+  if (!/getElementById\("tewi_grid_note"\); if\(!ref\)return; ref\.style\.display="none";/.test(sc3)) bad3.push('ancienne note non masquee');
+  chk(!bad3.length, 'note de sources v2 : ' + bad3.join(' ; '));
+}
 // FACTEURS_RESEAU_V1 : note de sources (FR/EN/ES) : verification officielle Ember + references nationales
 { const sc2 = html.slice(html.indexOf('<script id="tewi-grid-v1">')); const mm = /var NT=(\[[\s\S]*?\]);/.exec(sc2);
   if (!mm) { chk(false, 'note NT introuvable'); }

@@ -233,3 +233,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 04/12/2026 : aide_navigation_regression.js - panneau AIDE navigation/pays/compte FR/EN/ES (9 mutations)
 
 (04/12) facteurs_reseau_v1 : valeurs Ember verifiees dans le fichier officiel (22 pays) + references nationales (RTE, ADEME, UBA, EPA) : tests tewi_grid_regression.js et tewi_regression.js mis a jour.
+(04/12) facteurs_reseau_v2 : note de sources unique, ecart Ember/AIE corrige (-25 % a +40 %), tests tewi mis a jour.
