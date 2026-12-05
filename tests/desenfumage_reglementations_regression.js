@@ -23,8 +23,10 @@ function suite(h) {
   try { new Function('window', 'document', 'setInterval', s)(win, doc, fn => { tickFn = fn; return 1; }); } catch (e) { ok(false, 'execution : ' + e.message); }
   const txt = win.__dsfscopeText; ok(typeof txt === 'function', 'texte expose');
   if (typeof txt === 'function') {
-    ok(/IT 246/.test(txt(0)) && /DTR C3-41/.test(txt(0)) && /EN 12101/.test(txt(0)) && /NFPA 92/.test(txt(0)), 'quatre references citees (FR)');
-    ok(/Mode 1 = France \(IT 246\) et Algérie \(DTR C3-41\)/.test(txt(0)) && /Mode 1 = France \(IT 246\) and Algeria \(DTR C3-41\)/.test(txt(1)) && /Modo 1 = Francia \(IT 246\) y Argelia \(DTR C3-41\)/.test(txt(2)), 'mode 1 = France et Algerie FR/EN/ES');
+    ok(/IT 246/.test(txt(0)) && /EN 12101/.test(txt(0)) && /NFPA 92/.test(txt(0)) && /Protection civile/.test(txt(0)), 'references citees et Protection civile (FR)');
+    ok(!/C3-41/.test(txt(0) + txt(1) + txt(2)), 'aucune reference DTR C3-41 non verifiee dans la note');
+    ok(/Mode 1 = France \(IT 246\) ; Mode 2/.test(txt(0)) && /Mode 1 = France \(IT 246\); Mode 2/.test(txt(1)) && /Modo 1 = Francia \(IT 246\); Modo 2/.test(txt(2)), 'mode 1 = France seule FR/EN/ES');
+    ok(/Algérie : aucun texte algérien de désenfumage n’a pu être confirmé/.test(txt(0)) && /Algeria: Thermosys could not confirm any Algerian smoke-extraction text/.test(txt(1)) && /Argelia: Thermosys no ha podido confirmar ningún texto argelino/.test(txt(2)), 'avertissement Algerie FR/EN/ES');
     ok(/Mode 2 = Europe \(EN 12101\)/.test(txt(0)) && /Mode 2 = Europe \(EN 12101\)/.test(txt(1)) && /Modo 2 = Europa \(EN 12101\)/.test(txt(2)), 'mode 2 = Europe FR/EN/ES');
     ok(/Mode 3 = États-Unis \(NFPA 92\)/.test(txt(0)) && /Mode 3 = United States \(NFPA 92\)/.test(txt(1)) && /Modo 3 = Estados Unidos \(NFPA 92\)/.test(txt(2)), 'mode 3 = Etats-Unis FR/EN/ES');
     ok(/ne se cumulent pas/.test(txt(0)) && /not cumulative/.test(txt(1)) && /no son acumulativos/.test(txt(2)), 'modes non cumulatifs FR/EN/ES');
@@ -40,7 +42,9 @@ function suite(h) {
   } else ok(false, 'timer non demarre');
   ok(!/\.value\s*=/.test(s) && !/dispatchEvent/.test(s) && !/dsfSwitchMode/.test(s), 'aucun champ ni calcul modifie');
   /* la page contient bien les trois modes cites */
-  ok(/Mode 1 — IT 246 \/ DTR C3-41/.test(h) && /Mode 2 — EN 12101/.test(h) && /Mode 3 — NFPA 92/.test(h), 'les trois boutons de mode existent dans la page');
+  ok(/Mode 1 — IT 246 \(France\)/.test(h) && /Mode 2 — EN 12101/.test(h) && /Mode 3 — NFPA 92/.test(h), 'les trois boutons de mode existent dans la page');
+  ok(h.indexOf('C3-41') < 0, 'la page ne contient plus aucune reference DTR C3-41 (non verifiee)');
+  ok(/Algérie — à confirmer/.test(h) && /Aucun texte algérien de désenfumage n’a pu être confirmé/.test(h), 'carte Algerie : a confirmer');
   return f;
 }
 if (MUTSRC) { process.exit(suite(MUTSRC).length ? 1 : 0); }
@@ -48,7 +52,10 @@ const base = suite(html0);
 if (base.length) { console.log(base.join('\n')); console.log('ECHECS : ' + base.length); process.exit(1); }
 const a = html0.indexOf(OPEN), b = html0.indexOf('</script>', a), seg = html0.slice(a, b);
 const MUT = [
-  ['mode 1 France seule (FR)', 'France (IT 246) et Algérie (DTR C3-41)', 'France (IT 246)'],
+  ['reference non verifiee reintroduite (FR)', 'Mode 1 = France (IT 246) ; Mode 2', 'Mode 1 = France (IT 246) et Algérie (DTR C3-41) ; Mode 2'],
+  ['avertissement Algerie retire (FR)', ' Algérie : aucun texte algérien de désenfumage n’a pu être confirmé par Thermosys ; faites valider le projet par la Protection civile et un bureau d’études agréé.', ''],
+  ['avertissement Algerie retire (EN)', ' Algeria: Thermosys could not confirm any Algerian smoke-extraction text; have the project validated by the Civil Protection and an approved engineering firm.', ''],
+  ['avertissement Algerie retire (ES)', ' Argelia: Thermosys no ha podido confirmar ningún texto argelino de extracción de humos; haga validar el proyecto por Protección Civil y una oficina de ingeniería autorizada.', ''],
   ['mode 2 modifie (EN)', 'Mode 2 = Europe (EN 12101)', 'Mode 2 = Europe (EN 12101-6)'],
   ['mode 3 modifie (ES)', 'Modo 3 = Estados Unidos (NFPA 92)', 'Modo 3 = Estados Unidos'],
   ['non cumulatifs retire (FR)', 'ils ne se cumulent pas, et ', ''],
