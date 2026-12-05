@@ -22771,6 +22771,36 @@ function tick(){
 setInterval(tick,700); tick();
 })();
 </script>
+<script id="module-limits-note">
+/* Electricite et Chambre froide : limites du module affichees (idempotent, aucun calcul modifie) */
+(function(){
+if(window.__modlimits) return; window.__modlimits=1;
+var N={
+ elec:[
+  'Limites du module : schéma de liaison à la terre TN uniquement (TT et IT non traités) ; pas de câbles en parallèle (un courant très élevé doit être étudié à part). Dimensionnement de pré-étude : à valider avec la norme en vigueur dans le pays.',
+  'Module limits: TN earthing system only (TT and IT not covered); no parallel cables (a very high current must be studied separately). Pre-study sizing: validate against the standard in force in the country.',
+  'Límites del módulo: solo esquema de puesta a tierra TN (TT e IT no tratados); sin cables en paralelo (una corriente muy elevada debe estudiarse aparte). Dimensionamiento de preestudio: valide con la norma vigente en el país.'],
+ cold:[
+  'Limite du module : cycles sous-critiques seulement. Les cycles transcritiques (CO₂ R744 pur) ne sont pas modélisés : pour un système au CO₂ transcritique, utilisez les données du constructeur.',
+  'Module limit: subcritical cycles only. Transcritical cycles (pure CO₂ R744) are not modelled: for a transcritical CO₂ system, use the manufacturer’s data.',
+  'Límite del módulo: solo ciclos subcríticos. Los ciclos transcríticos (CO₂ R744 puro) no se modelan: para un sistema de CO₂ transcrítico, utilice los datos del fabricante.']
+};
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return l==='fr'?0:(l==='es'?2:1); }catch(e){ return 1; } }
+window.__modlimitsText=function(k,i){ return (N[k]||N.elec)[i]||(N[k]||N.elec)[1]; };
+function put(pageId,anchorFn,id,k){
+ var r=document.getElementById(pageId); if(!r) return; var a=anchorFn(r); if(!a||!a.parentNode) return;
+ var b=document.getElementById(id), t=N[k][lg()];
+ if(!b){ b=document.createElement('div'); b.id=id; b.style.cssText='font-size:10.5px;color:var(--ts);margin:6px 0;padding:5px 9px;border-left:2px solid #f5a623'; }
+ if(b.previousSibling!==a) a.parentNode.insertBefore(b,a.nextSibling);
+ if(b.textContent!==t) b.textContent=t;
+}
+function tick(){
+ try{ put('pg-elec',function(r){ return r.children[1]; },'elec-limits','elec'); }catch(e){}
+ try{ put('pg-coldroom',function(r){ return r.firstElementChild; },'cold-limits','cold'); }catch(e){}
+}
+setInterval(tick,700); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
