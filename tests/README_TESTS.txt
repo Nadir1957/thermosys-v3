@@ -255,3 +255,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (05/12) desenfumage_dtr_v1 : reference "DTR C3-41 (Algerie)" retiree (aucune source officielle trouvee) ; Mode 1 = France (IT 246) ; carte et avertissement Algerie "a confirmer aupres de la Protection civile", liste de normes du PDF et liste de controle corrigees, FR/EN/ES ; test desenfumage_reglementations_regression.js mis a jour (14 mutations ; ancien : desenfumage_reglementations_regression.v1.old.txt)
 (05/12) desenfumage_it246_v1 : Mode 1 aligne sur l'IT 246 (locaux accessibles au public : 12 renouvellements/h, minimum 1,5 m3/s par local, amenee d'air 0,6), calcul et verification imprimable, FR/EN/ES ; test desenfumage_it246_regression.js (14 mutations, fonctions reelles)
 (05/12) hebergement_local_v1 : jsPDF, html2canvas, supabase-js et generateur de QR code heberges dans dist/vendor (plus de Cloudflare, jsDelivr ni qrserver) ; test hebergement_local_regression.js
+
+(05/12) politique_stockage_local_v1 : politique de confidentialite FR/EN/ES, phrase sur le stockage sur l'appareil, date du 5 decembre 2026 ; test politique_stockage_local_regression.js
