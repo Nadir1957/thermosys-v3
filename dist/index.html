@@ -22714,6 +22714,29 @@ function tick(){
 setInterval(tick,700); tick();
 })();
 </script>
+<script id="dsf-scope-note">
+/* Desenfumage : chaque mode correspond a une reglementation differente (idempotent, aucun calcul modifie) */
+(function(){
+if(window.__dsfscope) return; window.__dsfscope=1;
+var T=[
+ 'Chaque mode correspond à une réglementation différente : Mode 1 = France (IT 246) et Algérie (DTR C3-41) ; Mode 2 = Europe (EN 12101) ; Mode 3 = États-Unis (NFPA 92). Choisissez celui qui s’applique au pays du projet : ils ne se cumulent pas, et la réglementation locale en vigueur prévaut.',
+ 'Each mode corresponds to a different regulation: Mode 1 = France (IT 246) and Algeria (DTR C3-41); Mode 2 = Europe (EN 12101); Mode 3 = United States (NFPA 92). Choose the one that applies to the project’s country: they are not cumulative, and the local regulation in force prevails.',
+ 'Cada modo corresponde a una reglamentación distinta: Modo 1 = Francia (IT 246) y Argelia (DTR C3-41); Modo 2 = Europa (EN 12101); Modo 3 = Estados Unidos (NFPA 92). Elija el que se aplique al país del proyecto: no son acumulativos, y prevalece la reglamentación local vigente.'
+];
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return l==='fr'?0:(l==='es'?2:1); }catch(e){ return 1; } }
+window.__dsfscopeText=function(i){ return T[i]||T[1]; };
+function tick(){
+ try{
+  var d=document.getElementById('dsfModeDesc'); if(!d||!d.parentNode) return;
+  var b=document.getElementById('dsfscope'), t=T[lg()];
+  if(!b){ b=document.createElement('div'); b.id='dsfscope'; b.style.cssText='font-size:10.5px;color:var(--ts);margin:6px 0 0;padding:5px 9px;border-left:2px solid #f5a623'; }
+  if(b.previousSibling!==d) d.parentNode.insertBefore(b,d.nextSibling);
+  if(b.textContent!==t) b.textContent=t;
+ }catch(e){}
+}
+setInterval(tick,700); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
