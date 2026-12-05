@@ -22688,6 +22688,32 @@ function tick(){
 setInterval(tick,700); tick();
 })();
 </script>
+<script id="zone-scope-note">
+/* Domaine d'emploi des modules CHARGE et CHARGE PRO : zone unique a temperature uniforme (idempotent, aucun calcul modifie) */
+(function(){
+if(window.__zscope) return; window.__zscope=1;
+var T=[
+ 'Domaine d’emploi : modèle à zone unique à température uniforme (un local homogène), sans échanges thermiques entre zones couplées ni régulation de plusieurs systèmes. Pour un bâtiment tertiaire complexe (plusieurs zones, débits variables, façades multiples), utilisez ce résultat comme pré-dimensionnement et complétez-le par une simulation dynamique.',
+ 'Scope: single-zone model at uniform temperature (one homogeneous room), without heat exchange between coupled zones or control of several systems. For a complex commercial building (several zones, variable flow rates, multiple façades), use this result as a preliminary sizing and complete it with a dynamic simulation.',
+ 'Ámbito de uso: modelo de zona única a temperatura uniforme (un local homogéneo), sin intercambio térmico entre zonas acopladas ni regulación de varios sistemas. Para un edificio terciario complejo (varias zonas, caudales variables, fachadas múltiples), utilice este resultado como predimensionado y complételo con una simulación dinámica.'
+];
+function lg(){ try{ var l=window.authLang?window.authLang():'en'; return l==='fr'?0:(l==='es'?2:1); }catch(e){ return 1; } }
+window.__zscopeText=function(i){ return T[i]||T[1]; };
+function tick(){
+ try{
+  var pages=['charge','chargepro'], t=T[lg()];
+  for(var k=0;k<pages.length;k++){
+   var pg=document.getElementById('pg-'+pages[k]); if(!pg) continue;
+   var id='zscope-'+pages[k], b=document.getElementById(id);
+   if(!b){ b=document.createElement('div'); b.id=id; b.style.cssText='font-size:10.5px;color:var(--ts);margin:4px 0 8px;padding:5px 9px;border-left:2px solid #f5a623'; }
+   if(b.parentNode!==pg){ var pt=null; for(var j=0;j<pg.children.length;j++){ if(pg.children[j].className==='ptitle'){ pt=pg.children[j]; break; } } if(pt) pg.insertBefore(b,pt.nextSibling); else pg.insertBefore(b,pg.firstChild); }
+   if(b.textContent!==t) b.textContent=t;
+  }
+ }catch(e){}
+}
+setInterval(tick,700); tick();
+})();
+</script>
 <script id="country-profile">
 /* Profil pays : un seul choix (en-tete) pilote devise, tarif kWh, reseau electrique TEWI et pays des modules climat (idempotent) */
 (function(){
