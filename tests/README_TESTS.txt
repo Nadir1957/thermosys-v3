@@ -249,3 +249,4 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (05/12) domaine_emploi_v1 : note FR/EN/ES sous le titre de CHARGE et CHARGE PRO (zone unique, simulation pour batiments complexes), aucun calcul modifie ; test charge_domaine_emploi_regression.js (10 mutations)
 (05/12) desenfumage_reglementations_v1 : note FR/EN/ES sous les boutons de mode du DESENFUMAGE (un mode = une reglementation, non cumulatifs), aucun calcul modifie ; test desenfumage_reglementations_regression.js (11 mutations)
 (05/12) charge_second_point_v1 : CHARGE PRO, second point de calcul facultatif (climat chaud et humide), puissance retenue = plus grand des deux points, FR/EN/ES ; test charge_second_point_regression.js (moteur reel, 18 mutations)
+(05/12) airtraitement_notes_v1 : notes du module Traitement d'air (silencieux sans acoustique ; verification de la loi a capacite variable), FR/EN/ES ; test airtraitement_notes_regression.js (10 mutations)
