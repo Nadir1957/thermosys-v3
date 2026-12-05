@@ -1,4 +1,4 @@
-// Thermosys - test des avertissements "humidite et charge latente" (CHARGE PRO et CHARGE simplifie)
+// (v2 : valeurs officielles ASHRAE) Thermosys - test des avertissements "humidite et charge latente" (CHARGE PRO et CHARGE simplifie)
 // Usage (depuis le dossier files) :  node tests\charge_climat_humide_regression.js
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -24,9 +24,9 @@ function suite(h) {
   ok(!!es1 && /^Humedad y carga latente/.test(es1), 'traduction espagnole de la note de saisie');
   ok(!!es2 && /^Condiciones deducidas del archivo/.test(es2), 'traduction espagnole de l’avertissement du fichier');
   /* 4. chiffres coherents dans les trois langues */
-  const nums1 = ['36,0', '22,7', '31,5', '90,2', '36 %'], nums1en = ['36.0', '22.7', '31.5', '90.2', '36 %'];
+  const nums1 = ['36,0', '22,7', '31,5', '90,2', '34 %'], nums1en = ['36.0', '22.7', '31.5', '90.2', '34 %'];
   if (m1 && es1) { nums1.forEach((n, i) => { ok(m1[1].indexOf(n) >= 0, 'FR note : ' + n); ok(m1[2].indexOf(nums1en[i]) >= 0, 'EN note : ' + nums1en[i]); ok(es1.indexOf(n) >= 0, 'ES note : ' + n); }); }
-  const n2 = ['35,0', '27,1', '36,1', '22,3', '33,0', '27,2', '33,4', '26,1', '55 %', '34 %'], n2en = n2.map(x => x.replace(',', '.'));
+  const n2 = ['35,0', '27,1', '36,0', '22,7', '33,0', '27,2', '33,2', '26,3', '52 %', '32 %'], n2en = n2.map(x => x.replace(',', '.'));
   if (m2 && es2) { n2.forEach((n, i) => { ok(m2[1].indexOf(n) >= 0, 'FR fichier : ' + n); ok(m2[2].indexOf(n2en[i]) >= 0, 'EN fichier : ' + n2en[i]); ok(es2.indexOf(n) >= 0, 'ES fichier : ' + n); }); }
   /* 5. note du module CHARGE simplifie : avertissement et humidites citees verifiees par le calcul */
   const a = h.indexOf('<script id="charge-latent-note">'), s = a < 0 ? '' : h.slice(a, h.indexOf('</script>', a));
@@ -45,9 +45,9 @@ if (MUTSRC) { process.exit(suite(MUTSRC).length ? 1 : 0); }
 const base = suite(html0);
 if (base.length) { console.log(base.join('\n')); console.log('ECHECS : ' + base.length); process.exit(1); }
 const MUT = [
-  ['chiffre note FR modifie', 'un local d’essai de 20 m² avec 4 personnes demande environ 36 % de puissance', 'un local d’essai de 20 m² avec 4 personnes demande environ 26 % de puissance'],
-  ['chiffre fichier EN modifie', 'a required capacity 55 % and 34 % above', 'a required capacity 45 % and 34 % above'],
-  ['chiffre fichier ES modifie', 'superior en un 55 % y un 34 %', 'superior en un 55 % y un 24 %'],
+  ['chiffre note FR modifie', 'environ 34 % de puissance en plus', 'environ 24 % de puissance en plus'],
+  ['chiffre fichier EN modifie', 'a required capacity 52 % and 32 % above', 'a required capacity 42 % and 32 % above'],
+  ['chiffre fichier ES modifie', 'superior en un 52 % y un 32 %', 'superior en un 52 % y un 22 %'],
   ['cle espagnole de la note cassee', '"Humidity and latent load: the ASHRAE', '"Humidity and latent load : the ASHRAE'],
   ['traduction du fichier retiree', 'Condiciones deducidas del archivo:', 'Archivo:'],
   ['note de saisie retiree', "note('Humidité et charge latente", "noteX('Humidité et charge latente"],
