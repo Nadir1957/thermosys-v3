@@ -24,19 +24,19 @@ function suite(h) {
   ok(!!es1 && /^Humedad y carga latente/.test(es1), 'traduction espagnole de la note de saisie');
   ok(!!es2 && /^Condiciones deducidas del archivo/.test(es2), 'traduction espagnole de l’avertissement du fichier');
   /* 4. chiffres coherents dans les trois langues */
-  const nums1 = ['36,0', '22,7', '31,5', '90,2', '34 %'], nums1en = ['36.0', '22.7', '31.5', '90.2', '34 %'];
+  const nums1 = ['36,1', '22,3', '31,6', '90,3', '38 %'], nums1en = ['36.1', '22.3', '31.6', '90.3', '38 %'];
   if (m1 && es1) { nums1.forEach((n, i) => { ok(m1[1].indexOf(n) >= 0, 'FR note : ' + n); ok(m1[2].indexOf(nums1en[i]) >= 0, 'EN note : ' + nums1en[i]); ok(es1.indexOf(n) >= 0, 'ES note : ' + n); }); }
-  const n2 = ['35,0', '27,1', '36,0', '22,7', '33,0', '27,2', '33,2', '26,3', '52 %', '32 %'], n2en = n2.map(x => x.replace(',', '.'));
+  const n2 = ['35,0', '27,1', '36,1', '22,3', '33,0', '27,2', '33,4', '26,1', '55 %', '34 %'], n2en = n2.map(x => x.replace(',', '.'));
   if (m2 && es2) { n2.forEach((n, i) => { ok(m2[1].indexOf(n) >= 0, 'FR fichier : ' + n); ok(m2[2].indexOf(n2en[i]) >= 0, 'EN fichier : ' + n2en[i]); ok(es2.indexOf(n) >= 0, 'ES fichier : ' + n); }); }
   /* 5. note du module CHARGE simplifie : avertissement et humidites citees verifiees par le calcul */
   const a = h.indexOf('<script id="charge-latent-note">'), s = a < 0 ? '' : h.slice(a, h.indexOf('</script>', a));
   ok(/Attention : la charge latente maximale ne survient pas à la température maximale/.test(s), 'note CHARGE : avertissement FR');
   ok(/Warning: the peak latent load does not occur at the peak temperature/.test(s), 'note CHARGE : avertissement EN');
   ok(/Atención: la carga latente máxima no se produce a la temperatura máxima/.test(s), 'note CHARGE : avertissement ES');
-  ok(/31,5 °C et environ 77 % d’humidité au lieu de 36,0 °C et environ 32 %/.test(s) && /31\.5 °C and about 77 % humidity instead of 36\.0 °C and about 32 %/.test(s) && /31,5 °C y alrededor de 77 % de humedad en lugar de 36,0 °C y alrededor de 32 %/.test(s), 'note CHARGE : humidites 77 % et 32 % dans les trois langues');
-  const rhEnth = rhFromW(31.5, (90.2 - 1.006 * 31.5) / (2501 + 1.86 * 31.5)), rhHot = rhFromW(36.0, wFromTwb(36.0, 22.7));
+  ok(/31,6 °C et environ 77 % d’humidité au lieu de 36,1 °C et environ 30 %/.test(s) && /31\.6 °C and about 77 % humidity instead of 36\.1 °C and about 30 %/.test(s) && /31,6 °C y alrededor de 77 % de humedad en lugar de 36,1 °C y alrededor de 30 %/.test(s), 'note CHARGE : humidites 77 % et 30 % dans les trois langues');
+  const rhEnth = rhFromW(31.6, (90.3 - 1.006 * 31.6) / (2501 + 1.86 * 31.6)), rhHot = rhFromW(36.1, wFromTwb(36.1, 22.3));
   ok(Math.abs(rhEnth - 77) <= 1.5, 'humidite du point d’enthalpie (calcul independant) : ' + rhEnth.toFixed(1) + ' % attendu 77 %');
-  ok(Math.abs(rhHot - 32) <= 1.5, 'humidite du point chaud (calcul independant) : ' + rhHot.toFixed(1) + ' % attendu 32 %');
+  ok(Math.abs(rhHot - 30) <= 1.5, 'humidite du point chaud (calcul independant) : ' + rhHot.toFixed(1) + ' % attendu 30 %');
   ok(/getElementById\('pg-charge'\)/.test(s) && !/pg-chargepro/.test(s) && !/\.value\s*=/.test(s), 'note : module simplifie uniquement, aucun champ modifie');
   try { new Function(s.replace(/^<script[^>]*>/, '')); } catch (e) { ok(false, 'syntaxe de la note invalide'); }
   return f;
@@ -45,9 +45,9 @@ if (MUTSRC) { process.exit(suite(MUTSRC).length ? 1 : 0); }
 const base = suite(html0);
 if (base.length) { console.log(base.join('\n')); console.log('ECHECS : ' + base.length); process.exit(1); }
 const MUT = [
-  ['chiffre note FR modifie', 'environ 34 % de puissance en plus', 'environ 24 % de puissance en plus'],
-  ['chiffre fichier EN modifie', 'a required capacity 52 % and 32 % above', 'a required capacity 42 % and 32 % above'],
-  ['chiffre fichier ES modifie', 'superior en un 52 % y un 32 %', 'superior en un 52 % y un 22 %'],
+  ['chiffre note FR modifie', 'environ 38 % de puissance en plus', 'environ 24 % de puissance en plus'],
+  ['chiffre fichier EN modifie', 'a required capacity 55 % and 34 % above', 'a required capacity 45 % and 34 % above'],
+  ['chiffre fichier ES modifie', 'superior en un 55 % y un 34 %', 'superior en un 55 % y un 24 %'],
   ['cle espagnole de la note cassee', '"Humidity and latent load: the ASHRAE', '"Humidity and latent load : the ASHRAE'],
   ['traduction du fichier retiree', 'Condiciones deducidas del archivo:', 'Archivo:'],
   ['note de saisie retiree', "note('Humidité et charge latente", "noteX('Humidité et charge latente"],
