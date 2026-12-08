@@ -10,7 +10,9 @@
 //    Melinder interpole donne environ 2,34 mPa.s (-6 %). Les tableaux d'EngineeringToolBox (en volume) sont ~10-25 % plus bas.
 //    Les donnees de viscosite des fabricants different donc de 5 a 25 % selon la source : ce test ne tranche pas entre elles.
 //  - Le propylene-glycol n'a pas ete compare a DOWFROST / ASHRAE (non fait).
-//  - Perte de charge : formule Swamee-Jain du module (rugosite 0,046 mm), recalculee ici independamment.
+//  - Perte de charge : Colebrook-White exact du module (64/Re si Re < 2300), rugosite 0,046 mm (acier noir neuf), diametre interieur EN 10255 serie moyenne
+//    (DN 40 -> 41,8 mm ; DN 32 -> 35,9 mm ; DN 65 -> 68,8 mm), recalcules ici independamment (iteration de Colebrook ecrite dans ce fichier).
+//    Mise a jour du 08/12/2026 : le module utilise desormais le materiau (pdcMat) et le diametre interieur reel ; les anciens resultats figes (DN = diametre interieur, Swamee-Jain) ont ete remplaces.
 //  - Les anciennes options « Glycol 30 % / 40 % » (1040 / 1060) gardent leurs valeurs fixes d'avant : resultat fige.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -27,13 +29,13 @@ try {
   G = win;
   const c = h.indexOf('var RESEAU_WT = '), d = h.indexOf('var reseauSegments = [];', c);
   const wsrc = h.slice(c, d);
-  const wf = new Function('window', wsrc + '\nreturn { water: reseauWater, seg: calcSegmentPDC };');
+  const wf = new Function('window', wsrc + '\nreturn { water: reseauWater, seg: calcSegmentPDC, matOf: pdcMatOf, innerD: pdcInnerD, lam: pdcLambda };');
   const o = wf(G); WATER = o.water; SEG = o.seg; G.reseauWater = WATER;
   const p = h.indexOf('window.calcPDC=function(){'), q = h.indexOf('\n/* 3. Separateur', p);
   if (p < 0 || q < 0) { throw new Error('calculateur pdc introuvable'); }
   const lang = 'fr';
-  const f = new Function('$', 'val', 'bad', 'L', 'window', h.slice(p, q) + '\nreturn window.calcPDC;');
-  PDC = f($, id => parseFloat($(id).value), (out, m) => { out.textContent = '⚠ ' + m; }, (fr, en) => fr, G);
+  const f = new Function('$', 'val', 'bad', 'L', 'window', 'pdcMatOf', 'pdcInnerD', 'pdcLambda', h.slice(p, q) + '\nreturn window.calcPDC;');
+  PDC = f($, id => parseFloat($(id).value), (out, m) => { out.textContent = '⚠ ' + m; }, (fr, en) => fr, G, o.matOf, o.innerD, o.lam);
 } catch (e) { console.error('Fonction illisible : ' + e.message); process.exit(2); }
 process.on('uncaughtException', e => { console.log('ECHEC : erreur ' + e.message); process.exit(1); });
 let ok = 0, ko = 0;
@@ -83,7 +85,13 @@ console.log('3) Controle independant : un point publie (DOW DOWCAL 100, ethylene
 }
 
 console.log('4) Calculateur « Pertes de charge » : recalcul independant (9 fluides x 4 temperatures x 3 cas)');
-function indep(rho, mu, Q, dn, L) { const D = dn / 1000, v = Q / (3600 * Math.PI * D * D / 4), Re = v * D * rho / mu, lam = Re < 2300 ? 64 / Re : 0.25 / Math.pow(Math.log10(0.000046 / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2); return { v: v, Re: Re, dp: lam * (L / D) * (rho * v * v / 2) }; }
+function colebrook(Re, rr) { let x = -2 * Math.log10(rr / 3.7 + 5.74 / Math.pow(Re, 0.9)); for (let i = 0; i < 200; i++) { x = -2 * Math.log10(rr / 3.7 + 2.51 * x / Re); } return 1 / (x * x); }
+// di en mm (diametre interieur) ; Re < 2300 : 64/Re, sinon Colebrook-White exact (rugosite 0,046 mm)
+function indep(rho, mu, Q, di, L) { const D = di / 1000, v = Q / (3600 * Math.PI * D * D / 4), Re = v * D * rho / mu, lam = Re < 2300 ? 64 / Re : colebrook(Re, 0.000046 / D); return { v: v, Re: Re, dp: lam * (L / D) * (rho * v * v / 2) }; }
+// Diametres interieurs EN 10255 serie moyenne (DN -> Di mm), ecrits ICI de facon independante du programme (Di = diametre exterieur - 2 x epaisseur ; 21,3x2,65 ; 26,9x2,65 ; 33,7x3,25 ; 42,4x3,25 ; 48,3x3,25 ; 60,3x3,65 ; 76,1x3,65 ; 88,9x4,05 ; 114,3x4,5 ; 139,7x4,85 ; 165,1x4,85).
+// Statut : ces dimensions sont rappelees de memoire de la serie moyenne ; elles n'ont pas ete confrontees au texte de la norme dans ce test.
+const EN10255 = { 15: 16.0, 20: 21.6, 25: 27.2, 32: 35.9, 40: 41.8, 50: 53.0, 65: 68.8, 80: 80.8, 100: 105.3, 125: 130.0, 150: 155.4 };
+const DI = dn => EN10255[dn] || dn;   // DN -> diametre interieur EN 10255 (acier noir neuf, materiau par defaut)
 function runPdc(f, T, Q, dn, L) { $('pdcFluid').value = f; $('pdcT').value = String(T); $('pdcQ').value = String(Q); $('pdcDN').value = String(dn); $('pdcL').value = String(L); $('pdcResult').textContent = ''; PDC(); return $('pdcResult').textContent; }
 const cases = [[10, 40, 50], [3, 32, 30], [25, 65, 100]];
 let nbc = 0;
@@ -95,7 +103,7 @@ KEYS.concat(['1000']).forEach(f => [-10, 5, 30, 60].forEach(T => cases.forEach(c
   check(tag + 'sortie lisible', !!(m && mv && mr), t.slice(0, 120));
   if (!(m && mv && mr)) { return; }
   nbc++;
-  const r = indep(gp.rho, gp.mu, c[0], c[1], c[2]);
+  const r = indep(gp.rho, gp.mu, c[0], DI(c[1]), c[2]);
   check(tag + 'dP', Math.abs(+m[1] - r.dp) <= 1 + 0.002 * r.dp, 'module ' + m[1] + ' attendu ' + r.dp.toFixed(1));
   check(tag + 'vitesse', Math.abs(+mv[1] - r.v) <= 0.001 + 0.001 * r.v);
   check(tag + 'Re', Math.abs(+mr[1] - r.Re) <= 1 + 0.002 * r.Re, 'module ' + mr[1] + ' attendu ' + Math.round(r.Re));
@@ -108,11 +116,11 @@ console.log('5) Sens physique et anciennes options');
   const dpOf = (f, T) => +(/dP = (\d+) Pa/.exec(runPdc(f, T, 10, 40, 50)) || [0, 0])[1];
   KEYS.forEach(k => { check(k + ' : plus froid -> plus de perte de charge (turbulent)', dpOf(k, 0) > dpOf(k, 40)); });
   check('glycol 40 % EG > eau a 20 C', dpOf('EG40', 20) > dpOf('1000', 20));
-  check('ancienne option 1040 inchangee (82941 Pa)', dpOf('1040', 20) === 82941 && dpOf('1040', -5) === 82941, dpOf('1040', 20) + ' / ' + dpOf('1040', -5));
-  check('ancienne option 1060 inchangee (rho 1060, mu 3,8)', (() => { const r = indep(1060, 0.0038, 10, 40, 50); return Math.abs(dpOf('1060', 20) - r.dp) <= 1; })());
-  check('eau 20 C proche de l\'ancien calcul (+-1 %)', rel(dpOf('1000', 20), 70457) < 1.5, String(dpOf('1000', 20)));
+  check('ancienne option 1040 : proprietes fixes (rho 1040, mu 2,8), independante de la temperature', (() => { const r = indep(1040, 0.0028, 10, DI(40), 50); return dpOf('1040', 20) === dpOf('1040', -5) && Math.abs(dpOf('1040', 20) - r.dp) <= 1 + 0.002 * r.dp; })(), dpOf('1040', 20) + ' / ' + dpOf('1040', -5));
+  check('ancienne option 1060 inchangee (rho 1060, mu 3,8)', (() => { const r = indep(1060, 0.0038, 10, DI(40), 50); return Math.abs(dpOf('1060', 20) - r.dp) <= 1; })());
+  check('eau 20 C : recalcul independant (DN 40 -> Di 41,8 mm, Colebrook exact)', (() => { const w = WATER(20), r = indep(w.rho, w.mu, 10, DI(40), 50); return Math.abs(dpOf('1000', 20) - r.dp) <= 1 + 0.002 * r.dp; })(), String(dpOf('1000', 20)));
   const t = runPdc('EG30', -5, 10, 40, 50);
-  check('exemple EG 30 % a -5 C : environ 932 mbar', /= 93[0-9]\.[0-9]+ mbar|= 932/.test(t) || /dP = 93[0-9]{3} Pa/.test(t), t.slice(0, 120));
+  check('exemple EG 30 % a -5 C : dP en mbar = recalcul independant', (() => { const g = G.glyProps('EG30', -5), r = indep(g.rho, g.mu, 10, DI(40), 50), m = /= ([0-9.]+) mbar/.exec(t); return !!m && Math.abs(+m[1] - r.dp / 100) <= 0.01 + 0.002 * r.dp / 100; })(), t.slice(0, 160));
   check('entree invalide refusee', /⚠/.test(runPdc('EG30', 20, 0, 40, 50)));
   check('temperature vide = 20 C', (() => { $('pdcFluid').value = 'EG30'; $('pdcT').value = ''; $('pdcQ').value = '10'; $('pdcDN').value = '40'; $('pdcL').value = '50'; PDC(); return /20 °C/.test($('pdcResult').textContent); })());
 }
@@ -120,11 +128,11 @@ console.log('5) Sens physique et anciennes options');
 console.log('6) Troncons du reseau : calcSegmentPDC identique au calculateur');
 KEYS.forEach(k => [-5, 20, 70].forEach(T => {
   const g = G.glyProps(k, T); if (!g) { return; }
-  const s = SEG(10, 40, 50, k, T), r = indep(g.rho, g.mu, 10, 40, 50), t = runPdc(k, T, 10, 40, 50), m = /dP = (\d+) Pa/.exec(t);
+  const di = DI(40), s = SEG(10, di, 50, k, T), r = indep(g.rho, g.mu, 10, di, 50), t = runPdc(k, T, 10, 40, 50), m = /dP = (\d+) Pa/.exec(t);
   check(k + ' ' + T + ' C troncon : rho', rel(s.rho, g.rho) < 1e-9);
   check(k + ' ' + T + ' C troncon : mu', rel(s.mu, g.mu) < 1e-9);
   check(k + ' ' + T + ' C troncon : dP', Math.abs(s.dP - r.dp) <= 0.002 * r.dp + 1, s.dP + ' vs ' + r.dp);
-  check(k + ' ' + T + ' C troncon = calculateur', m && Math.abs(+m[1] - s.dP) <= 1);
+  check(k + ' ' + T + ' C troncon = calculateur (DN 40 = Di 41,8 mm)', m && Math.abs(+m[1] - s.dP) <= 1);
 }));
 check('troncon eau 20 C inchange', (() => { const s = SEG(10, 40, 50, 1000, 20), r = indep(WATER(20).rho, WATER(20).mu, 10, 40, 50); return Math.abs(s.dP - r.dp) < 1; })());
 check('troncon ancien 1040 inchange (rho 1040, mu 2,8)', (() => { const s = SEG(10, 40, 50, 1040, -5), r = indep(1040, 0.0028, 10, 40, 50); return Math.abs(s.dP - r.dp) < 1; })());

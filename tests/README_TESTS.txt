@@ -257,3 +257,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (05/12) hebergement_local_v1 : jsPDF, html2canvas, supabase-js et generateur de QR code heberges dans dist/vendor (plus de Cloudflare, jsDelivr ni qrserver) ; test hebergement_local_regression.js
 
 (05/12) politique_stockage_local_v1 : politique de confidentialite FR/EN/ES, phrase sur le stockage sur l'appareil, date du 5 decembre 2026 ; test politique_stockage_local_regression.js
+
+(08/12) tests_obsoletes_v1 : 8 tests remis a jour sur le comportement actuel (coldroom : valeurs tabulees USDA ; glycol_pdc, vannes, network_k : diametre interieur EN 10255 et Colebrook exact ; ocr_repetitions 1 a 3 et ocr_troncature : nouvelle structure de api/ocr.js) ; anciens fichiers dans _archive\tests_avant_08dec2026

@@ -25,9 +25,10 @@ src.forEach(function(s,i){const n=F[i];
  // comportement de la partie reponse
  const a=s.indexOf('const finish ='),b=s.indexOf('truncated: cut });',a);t(n+' : bloc reponse trouve',a>0&&b>a);
  if(a>0&&b>a){const code=s.slice(a,b+'truncated: cut });'.length).replace('return res.status(200).json(','return (');
-  const run=(parsed,textResult)=>new Function('parsed','textResult','GEMINI_MODEL','console',code)(parsed,textResult,'m',{log(){}});
+  const run=(parsed,textResult,lang)=>new Function('parsed','textResult','GEMINI_MODEL','lang','console',code)(parsed,textResult,'m',lang||'fr',{log(){}});
   const r1=run({candidates:[{finishReason:'STOP'}]},'abc');t(n+' : reponse complete inchangee',r1.text==='abc'&&r1.truncated===false&&r1.finishReason==='STOP');
   const r2=run({candidates:[{finishReason:'MAX_TOKENS'}]},'abc');t(n+' : reponse coupee signalee',r2.truncated===true&&r2.text.indexOf('abc')===0&&r2.text.indexOf('incomplet')>0);
-  const r3=run({},'abc');t(n+' : reponse sans finishReason',r3.text==='abc'&&r3.truncated===false);}
+  const r3=run({},'abc');t(n+' : reponse sans finishReason',r3.text==='abc'&&r3.truncated===false);
+  const r4=run({candidates:[{finishReason:'MAX_TOKENS'}]},'abc','es');t(n+' : reponse coupee signalee en espagnol',r4.truncated===true&&r4.text.indexOf('abc')===0&&r4.text.indexOf('incompleto')>0);}
 });
 console.log('ocr_troncature : '+ok+' OK, '+ko+' echec(s)');process.exit(ko?1:0);

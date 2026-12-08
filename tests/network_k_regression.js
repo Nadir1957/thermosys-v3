@@ -13,12 +13,12 @@
 const fs = require('fs');
 const path = require('path');
 const htmlFile = process.argv[2] || path.join('dist', 'index.html');
-let h; try { h = fs.readFileSync(htmlFile, 'utf8'); } catch (e) { console.error('Fichier illisible : ' + htmlFile); process.exit(2); }
+let h; try { h = fs.readFileSync(htmlFile, 'utf8').replace(/\r\n/g, '\n'); } catch (e) { console.error('Fichier illisible : ' + htmlFile); process.exit(2); }
 function cut(startMark, endMark) { const a = h.indexOf(startMark); const b = h.indexOf(endMark, a); if (a < 0 || b < 0) { console.error('Repere introuvable : ' + startMark); process.exit(2); } return h.slice(a, b + endMark.length); }
 let K, P, W;
 try {
   const kSrc = cut('var RESEAU_N =', 'return { K: K, fT: fT };\n}');
-  const pSrc = cut('/* THERMOSYS_RESEAU_T_V1', 'return {v:v, Re:Re, f:f, dP:dP, rho:rho, mu:mu};\n}');
+  const pSrc = cut('/* THERMOSYS_RESEAU_T_V1', 'dPLam:lm.fLam*q2};\n}');
   K = new Function(kSrc + '\nreturn { N: RESEAU_N, fT: reseauFT, sum: reseauKsum };')();
   P = new Function(pSrc + '\nreturn { pdc: calcSegmentPDC, water: reseauWater };')();
 W = P.water; P = P.pdc;

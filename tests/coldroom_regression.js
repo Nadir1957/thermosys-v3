@@ -11,7 +11,10 @@
 //  - Modele de porte : formule ASHRAE (0,221.A.(hi-hr).rho_r.sqrt(1-rho_i/rho_r).sqrt(g.H).Fm ; Df 1,1 / 0,8 ; Dt) recalculee a la main ;
 //    elle n'a pas ete confrontee a un exemple chiffre publie.
 //  - Le bilan complet est recalcule par une SECONDE implementation independante (200 chambres aleatoires) et par 16 mutations volontaires.
-//  - NON verifie ici : les donnees des 40 produits (taux d'eau, respiration, durees), l'interface, les calculs de cycle/tuyauterie/charge du module.
+//  - Chaleurs massiques et chaleur latente : 36 produits sur 42 portent des valeurs TABULEES (champ {a, f, L}) ; les autres (poulet, pret-a-congeler, personnalise...) utilisent les formules de Siebel.
+//    Pomme : 3,81 / 1,98 / 280 (USDA Agriculture Handbook 66, retrouvees dans deux reproductions secondaires : fiches UW-Extension et GCCA ; le texte du Handbook n'a pas ete consulte ici).
+//    Les 35 autres valeurs tabulees ne sont PAS verifiees par ce test (voir la verification de coherence ci-dessous, qui ne controle que la plausibilite).
+//  - NON verifie ici : les donnees des 42 produits (taux d'eau, respiration, durees), l'interface, les calculs de cycle/tuyauterie/charge du module.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -104,8 +107,10 @@ function suite(E, log) {
     chk(E.achInterp(0.5, false) === E.achInterp(1, false) && E.achInterp(1e6, false) === D.Pm[D.Pm.length - 1][1], 'plafonnement aux extremites');
     chk(near(E.achInterp(70, false), D.Pm[8][1] + (Math.log(70) - Math.log(D.Pm[8][0])) / (Math.log(D.Pm[9][0]) - Math.log(D.Pm[8][0])) * (D.Pm[9][1] - D.Pm[8][1]), 1e-9), 'interpolation logarithmique entre deux lignes');
 
-    if (log) console.log('3) Chaleur du produit (Siebel)');
-    const T = E.PBY.apple; chk(near(T.cpA, 4.19 * 0.85 + 0.837 * 0.15, 1e-9) && near(T.cpF, 2.09 * 0.85 + 0.837 * 0.15, 1e-9) && near(T.L, 335 * 0.85, 1e-9), 'Siebel pomme : ' + T.cpA + ' ; ' + T.cpF + ' ; ' + T.L);
+    if (log) console.log('3) Chaleur du produit (valeurs tabulees USDA HB66 ou Siebel)');
+    const T = E.PBY.apple; chk(near(T.cpA, 3.81, 1e-9) && near(T.cpF, 1.98, 1e-9) && near(T.L, 280, 1e-9), 'pomme : valeurs tabulees USDA HB66 (3,81 ; 1,98 ; 280) : ' + T.cpA + ' ; ' + T.cpF + ' ; ' + T.L);
+    const Cu = E.PBY.custom; chk(Cu && near(Cu.cpA, 4.19 * 0.8 + 0.837 * 0.2, 1e-9) && near(Cu.cpF, 2.09 * 0.8 + 0.837 * 0.2, 1e-9) && near(Cu.L, 335 * 0.8, 1e-9), 'produit personnalise (eau 80 %) : formules de Siebel');
+    for (const id in E.PBY) { const P = E.PBY[id]; chk(P.cpA > 0 && P.cpF > 0 && P.L >= 0 && P.cpA < 4.3 && P.cpF < 3.2 && P.L <= 335, 'valeurs thermiques plausibles : ' + id); }
     chk(near(E.prodHeat(1000, 20, 2, 3.6, 1.9, 280, -1), 1000 * 3.6 * 18, 1e-6), 'refroidissement au-dessus du point de congelation');
     chk(near(E.prodHeat(1000, 20, -10, 3.6, 1.9, 280, -1), 1000 * 3.6 * 21 + 1000 * 280 + 1000 * 1.9 * 9, 1e-6), 'passage par la congelation');
     chk(near(E.prodHeat(1000, -5, -20, 3.6, 1.9, 280, -1), 1000 * 1.9 * 15, 1e-6), 'produit deja congele');

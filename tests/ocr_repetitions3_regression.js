@@ -15,7 +15,7 @@ const SAMPLE=[
 "**Section 4 (Colonne 2, Ligne 2) :**","**Section 5 (Colonne 1, Ligne 3) :**","",
 "**Pied de page :**","* Fabricant: DAIKIN INDUSTRIES, LTD."].join('\n');
 src.forEach(function(s,i){const n=F[i];
- const a=s.indexOf('const dedupeOcr = '),b=s.indexOf('const cleaned = dedupeOcr(textResult);',a);t(n+' : fonction trouvee',a>0&&b>a);
+ const a=s.indexOf('const dedupeOcr = '),b=s.indexOf('const cleaned = ',a);t(n+' : fonction trouvee',a>0&&b>a);
  if(!(a>0&&b>a))return;
  const D=new Function(s.slice(a,b)+';return dedupeOcr;')();
  const r=D(SAMPLE);
