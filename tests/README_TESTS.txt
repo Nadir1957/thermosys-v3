@@ -265,3 +265,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (09/12) fromage_ashrae2002_regression.js : fromage affine type Emmental (ASHRAE Refrigeration 2002, tableau 3 : 2,78 / 2,88 / 124), noms FR/EN/ES, 7 mutations.
 
 (09/12) chargepro_ashrae_rts_regression.js : CHARGE PRO compare a l'exemple publie d'ASHRAE (RTS, bureau d'Atlanta, 15 h) avec eclairement ASHRAE (ecart -2,3 %) et avec le ciel de Hottel (ecart connu d'environ -10 %), diffus du ciel par rapport Y, 9 mutations. chargepro_regression.js : 2 formules adaptees au diffus ASHRAE.
+
+(09/12) maturite_regression.js : etiquette de maturite par module (A / B / C), niveaux figes, affichage sur 12 pages et dans le bloc Validation de l'Aide, FR/EN/ES, 9 mutations.

@@ -17872,6 +17872,71 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   };
 })();
 </script>
+<script id="maturity-module">
+/* THERMOSYS_MATURITE_V1 : niveau de maturite de la verification, par module. Ce n'est pas une certification.
+   A = resultats principaux compares a une source independante, ecarts mesures ; B = comparaison partielle (calcul recalcule et donnees comparees, mais la norme ou la source
+   principale n'a pas ete consultee, ou la comparaison ne couvre qu'une partie) ; C = indicatif (un seul cas, ou estimation). Un niveau ne monte que si de nouvelles comparaisons
+   sont faites ; il est fige par tests/maturite_regression.js. */
+(function () {
+  'use strict';
+  if (window.__mat) { return; }
+  var LV = { hourly: 'A', psychro: 'A', refrigpipe: 'A', network: 'A', mesh: 'A', gaines_ef: 'A', vannesfiches: 'A', servo: 'A', cycle: 'A',
+    airtreat: 'B', coldroom: 'B', vase: 'B', electricity: 'B', heating: 'B', gaines: 'B', isolation: 'B', vannes: 'B', re2020: 'B', acoustic: 'B',
+    chargepro: 'C', scop: 'C', tewi: 'C' };
+  var LAB = { A: ['Comparé à des sources indépendantes', 'Compared with independent sources', 'Comparado con fuentes independientes'],
+    B: ['Comparaison partielle', 'Partial comparison', 'Comparación parcial'], C: ['Indicatif', 'Indicative', 'Indicativo'] };
+  var DEF = { A: ['les résultats principaux sont comparés à une source indépendante, avec des écarts mesurés.', 'the main results are compared with an independent source, with measured deviations.', 'los resultados principales se comparan con una fuente independiente, con desviaciones medidas.'],
+    B: ['le calcul est recalculé et ses données sont comparées, mais la norme ou la source principale n’a pas été consultée, ou la comparaison ne couvre qu’une partie.', 'the calculation is recomputed and its data compared, but the standard or main source was not consulted, or the comparison covers only part of it.', 'el cálculo se recalcula y sus datos se comparan, pero no se consultó la norma o la fuente principal, o la comparación solo cubre una parte.'],
+    C: ['estimation, ou comparaison limitée à un seul cas.', 'estimate, or comparison limited to a single case.', 'estimación, o comparación limitada a un solo caso.'] };
+  var TXT = { mat: ['Maturité', 'Maturity', 'Madurez'], det: ['voir la validation', 'see validation', 'ver validación'],
+    mix: ['variable selon le calculateur', 'varies by calculator', 'varía según la calculadora'],
+    nc: ['Ce niveau n’est pas une certification : il indique ce qui a été comparé à une source indépendante, et ce qui ne l’a pas été.', 'This level is not a certification: it shows what was compared with an independent source, and what was not.', 'Este nivel no es una certificación: indica lo que se comparó con una fuente independiente y lo que no.'],
+    lvl: ['Niveaux de maturité', 'Maturity levels', 'Niveles de madurez'] };
+  var PAGE = { 'pg-hourly': 'hourly', 'pg-coldroom': 'coldroom', 'pg-airtreat': 'airtreat', 'pg-chargepro': 'chargepro', 'pg-psy': 'psychro', 'pg-heat': 'heating',
+    'pg-elec': 'electricity', 'pg-cycle': 'cycle', 'pg-scop': 'scop', 'pg-rt2025': 're2020', 'pg-vannes': 'vannes', 'pg-hydraulique': '*' };
+  var COL = { A: 'var(--ok)', B: 'var(--ac)', C: 'var(--wn)' };
+  function lg() { try { if (window.I18N3 && window.I18N3.ov && window.I18N3.ov()) { return 2; } } catch (e) { /* sans effet */ } var l = (typeof lang !== 'undefined') ? lang : window.lang; return l === 'en' ? 1 : 0; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tag(id, i) { var L = LV[id]; return L ? ' — ' + TXT.mat[i] + ' ' + L + ' (' + LAB[L][i] + ')' : ''; }
+  function legend(i) {
+    var h = '<div style="font-size:11px;line-height:1.7;margin:8px 0"><b>' + esc(TXT.lvl[i]) + ' :</b>';
+    ['A', 'B', 'C'].forEach(function (L) { h += '<br><b style="color:' + COL[L] + '">' + L + '</b> — ' + esc(LAB[L][i]) + ' : ' + esc(DEF[L][i]); });
+    return h + '<br>' + esc(TXT.nc[i]) + '</div>';
+  }
+  function openVal(id) {
+    try { if (typeof goPage === 'function') { goPage('aide'); } } catch (e) { /* sans effet */ }
+    var n = 0, t = setInterval(function () {
+      var d = document.getElementById(id === '*' ? 'val46-panel' : 'val46-' + id); n++;
+      if (d || n > 25) { clearInterval(t); if (d) { if (d.tagName === 'DETAILS') { d.open = true; } if (d.scrollIntoView) { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } }
+    }, 200);
+  }
+  function badge(pg, id, i) {
+    var b = document.createElement('button'), L = LV[id], mixed = id === '*';
+    var lab = mixed ? TXT.mix[i] : LAB[L][i], col = mixed ? 'var(--ts)' : COL[L];
+    b.type = 'button'; b.className = 'mat-badge'; b.__lg = i; b.__id = id;
+    b.setAttribute('aria-label', TXT.mat[i] + ' : ' + (mixed ? '' : L + ' — ') + lab);
+    b.setAttribute('style', 'display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 10px;border:1px solid ' + col + ';border-radius:999px;background:transparent;color:var(--ts);font-size:11px;cursor:pointer;font-family:inherit');
+    b.innerHTML = '<span style="color:' + col + ';font-weight:700">' + (mixed ? '●' : L) + '</span><span>' + esc(TXT.mat[i]) + ' : ' + esc(lab) + ' · <u>' + esc(TXT.det[i]) + '</u></span>';
+    b.addEventListener('click', function () { openVal(id); });
+    return b;
+  }
+  function install() {
+    try {
+      var i = lg();
+      Object.keys(PAGE).forEach(function (pid) {
+        var pg = document.getElementById(pid); if (!pg) { return; }
+        var cur = pg.querySelector('.mat-badge');
+        if (cur && cur.__lg === i && cur.parentNode === pg && pg.firstChild === cur) { return; }
+        if (cur && cur.parentNode) { cur.parentNode.removeChild(cur); }
+        pg.insertBefore(badge(pg, PAGE[pid], i), pg.firstChild);
+      });
+    } catch (e) { /* sans effet */ }
+  }
+  window.__mat = { LV: LV, PAGE: PAGE, tag: tag, legend: legend, install: install };
+  install();
+  if (typeof setInterval === 'function') { setInterval(install, 700); }
+})();
+</script>
 <script id="validation-46-module">
 /* THERMOSYS_VALIDATION_V14 */
 (function () {
@@ -17978,10 +18043,10 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   function lg() { try { if (window.I18N3 && window.I18N3.ov && window.I18N3.ov()) { return 2; } } catch (e) { /* sans effet */ } var l = (typeof lang !== 'undefined') ? lang : window.lang; return l === 'en' ? 1 : 0; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function render(i) {
-    var h = '<div class="ph">✅ ' + esc(TXT.title[i]) + '</div><div style="font-size:11px;line-height:1.7;margin:8px 0">' + esc(TXT.intro[i]) + '</div>';
+    var h = '<div class="ph">✅ ' + esc(TXT.title[i]) + '</div><div style="font-size:11px;line-height:1.7;margin:8px 0">' + esc(TXT.intro[i]) + '</div>' + (window.__mat ? window.__mat.legend(i) : '');
     V.forEach(function (m) {
       var cnt = m.k ? ' — ' + m.k[0] + ' ' + TXT.chk[i] + ', ' + m.k[1] + ' ' + TXT.mut[i] : '';
-      h += '<details style="margin-top:6px;border:1px solid var(--border);border-radius:6px;padding:6px 10px"><summary style="cursor:pointer;font-weight:700;font-size:11.5px">' + esc(m.n[i]) + esc(cnt) + '</summary>' +
+      h += '<details id="val46-' + m.id + '" style="margin-top:6px;border:1px solid var(--border);border-radius:6px;padding:6px 10px"><summary style="cursor:pointer;font-weight:700;font-size:11.5px">' + esc(m.n[i]) + esc(cnt) + esc(window.__mat ? window.__mat.tag(m.id, i) : '') + '</summary>' +
         '<div style="font-size:11px;line-height:1.7;margin-top:6px"><b>' + esc(TXT.cmp[i]) + ' :</b> ' + esc(m.c[i]) + '<br><b style="color:var(--wn)">' + esc(TXT.lim[i]) + ' :</b> ' + esc(m.l[i]) + '<br><b>' + esc(TXT.tst[i]) + ' :</b> <code>node tests\\' + esc(m.t) + '</code></div></details>';
     });
     return h + '<div style="font-size:10px;color:var(--ts);margin-top:8px">' + esc(TXT.foot[i]) + '</div>';
