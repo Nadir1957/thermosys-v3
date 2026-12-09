@@ -119,6 +119,10 @@ function suite(C, irr, log) {
   return { ok, ko };
 }
 
+// la note imprimable et la traduction espagnole citent la comparaison (sans cela, l'utilisateur ne voit pas l'ecart connu)
+const NOTE_OK = html.indexOf("Exemple publi\u00e9 ASHRAE (m\u00e9thode RTS") >= 0 && html.indexOf('"Published ASHRAE example (RTS method, Atlanta office)": "Ejemplo publicado') >= 0 && html.indexOf('(diffus du ciel)') >= 0;
+const NOTE_KO = NOTE_OK ? 0 : 1;
+if (!NOTE_OK) { console.log('  ECHEC  la note imprimable de CHARGE PRO ne cite pas la comparaison a l\'exemple ASHRAE ou sa traduction espagnole'); }
 const CA = load(CODE, false), CB = load(CODE, true);
 if (!CA || !CB || typeof CA.runDay !== 'function') { console.error('Moteur CLE illisible ou non expose'); process.exit(2); }
 const rA = suite(CA, false, true), rB = suite(CB, true, true);
@@ -145,6 +149,6 @@ for (const [nm, s, rr] of MUT) {
   const q = suite(A2, false, false), q2 = suite(B2, true, false);
   if (q.ko + q2.ko > 0) mok++; else { console.log('  ECHEC  mutation « ' + nm + ' » NON detectee'); mko++; }
 }
-const ok = rA.ok + rB.ok + mok, ko = rA.ko + rB.ko + mko;
+const ok = rA.ok + rB.ok + mok, ko = rA.ko + rB.ko + mko + NOTE_KO;
 console.log('\n' + (ko === 0 ? 'TOUT EST BON' : 'ECHEC') + ' : ' + ok + ' verification(s) reussie(s) (dont ' + mok + '/' + MUT.length + ' mutations detectees), ' + ko + ' echec(s).');
 process.exit(ko === 0 ? 0 : 1);
