@@ -263,3 +263,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (08/12) textes_coldroom_nfpa_regression.js : textes chambre froide (valeurs tabulees / Siebel) et aide NFPA 92 (+0,0018 Qc), FR/EN/ES, 8 mutations.
 
 (09/12) fromage_ashrae2002_regression.js : fromage affine type Emmental (ASHRAE Refrigeration 2002, tableau 3 : 2,78 / 2,88 / 124), noms FR/EN/ES, 7 mutations.
+
+(09/12) chargepro_ashrae_rts_regression.js : CHARGE PRO compare a l'exemple publie d'ASHRAE (RTS, bureau d'Atlanta, 15 h) avec eclairement ASHRAE (ecart -2,3 %) et avec le ciel de Hottel (ecart connu d'environ -10 %), diffus du ciel par rapport Y, 9 mutations. chargepro_regression.js : 2 formules adaptees au diffus ASHRAE.

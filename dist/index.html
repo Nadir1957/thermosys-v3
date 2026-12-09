@@ -13446,6 +13446,14 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
     return sc[h];
   }
   function angFactor(theta) { var x = Math.min(90, Math.max(0, theta)) / 90; return 1 - Math.pow(x, 5); }
+  /* diffus du ciel sur une surface inclinee : relations d'ASHRAE Fundamentals ch. 14 (eq. 27 a 30 ; Stephenson 1965, Threlkeld 1963), valables par ciel CLAIR.
+     Y = rapport du diffus recu par une paroi verticale de meme azimut au diffus horizontal (cv = cosinus de l'angle d'incidence sur cette paroi verticale).
+     Par ciel moins clair (kc < 1) : melange progressif vers le ciel uniforme, car l'anisotropie disparait sous un ciel couvert (choix de Thermosys, absent d'ASHRAE). */
+  function idSky(Gdh, beta, cv, kc) {
+    var Y = cv > -0.2 ? 0.55 + 0.437 * cv + 0.313 * cv * cv : 0.45, S = Math.sin(beta), C = Math.cos(beta);
+    var aniso = beta <= PI / 2 + 1e-9 ? Gdh * (Y * S + C) : Gdh * Y * S, iso = Gdh * (1 + C) / 2, w = Math.max(0, Math.min(1, kc == null ? 1 : kc));
+    return w * aniso + (1 - w) * iso;
+  }
 
   /* ---------- calcul principal d'une journee de calcul ---------- */
   function runDay(c, o) {
@@ -13484,7 +13492,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
         if (adj === 'ext') {
           var tilt = (sf.tilt == null ? 90 : sf.tilt), beta = tilt * R, gam = ((sf.az == null ? 180 : sf.az) - 180) * R;
           var ci = Math.max(0, cosInc(sunp, beta, gam)); if (sunp.cz <= 0.017) ci = 0;
-          var Ib = cs.Gbn * ci, Id = cs.Gdh * (1 + Math.cos(beta)) / 2, Ir = rhoG * Gh[s_] * (1 - Math.cos(beta)) / 2;
+          var Ib = cs.Gbn * ci, Id = idSky(cs.Gdh, beta, cosInc(sunp, PI / 2, gam), kc), Ir = rhoG * Gh[s_] * (1 - Math.cos(beta)) / 2;
           var a = sf.abs == null ? 0.6 : sf.abs;
           tsa = To + a * (Ib + Id + Ir) / cfg.hO - (tilt < 45 ? 3.9 : 0);
         } else if (adj === 'ground') tsa = Tg;
@@ -13509,7 +13517,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
           }
         }
         var Agl = wn.area * (1 - (wn.fr == null ? 0.1 : wn.fr));
-        var Ib = cs.Gbn * ci * frac, Id = cs.Gdh * (1 + Math.cos(beta)) / 2, Ir = rhoG * Gh[s_] * (1 - Math.cos(beta)) / 2;
+        var Ib = cs.Gbn * ci * frac, Id = idSky(cs.Gdh, beta, cosInc(sunp, PI / 2, gam), kc), Ir = rhoG * Gh[s_] * (1 - Math.cos(beta)) / 2;
         var sh = wn.shgc == null ? 0.7 : wn.shgc, tau = wn.tau == null ? 0.86 * sh : wn.tau, iac = wn.iac == null ? 1 : wn.iac;
         var gBeam = Agl * sh * angFactor(theta) * Ib * iac, gDif = Agl * sh * 0.9 * (Id + Ir) * iac;
         var rf = Math.min(1, tau / sh);
@@ -13603,7 +13611,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
     return { rows: rows, best: best };
   }
 
-  root.CLE = { runDay: runDay, scanMonths: scanMonths, monthParams: monthParams, monthlyTmax: monthlyTmax, sun: sun, clearSky: clearSky, cosInc: cosInc, decl: decl, g0n: g0n, dayOfYear: dayOfYear, toutAt: toutAt, buildWall: buildWall, step: step, simulate: simulate, psat: psat, pAlt: pAlt, wFromRH: wFromRH, wFromWB: wFromWB, angFactor: angFactor };
+  root.CLE = { runDay: runDay, scanMonths: scanMonths, monthParams: monthParams, monthlyTmax: monthlyTmax, sun: sun, clearSky: clearSky, cosInc: cosInc, decl: decl, g0n: g0n, dayOfYear: dayOfYear, toutAt: toutAt, buildWall: buildWall, step: step, simulate: simulate, psat: psat, pAlt: pAlt, wFromRH: wFromRH, wFromWB: wFromWB, angFactor: angFactor, idSky: idSky };
   if (typeof module !== 'undefined') module.exports = root.CLE;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -17875,8 +17883,8 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       l: ['Écarts plus grands sous 1000 kWh/an. Avec les options par défaut d’EnergyPlus (convection intérieure calculée), le froid est supérieur de 14 % dans un cas (Denver). Comparaison entre deux programmes, pas avec des mesures réelles en climat algérien ; le fichier EnergyPlus a été écrit par nous.', 'Larger deviations below 1000 kWh/year. With EnergyPlus default options (calculated interior convection), cooling is 14 % higher in one case (Denver). Comparison between two programs, not with real measurements in an Algerian climate; the EnergyPlus file was written by us.', 'Desviaciones mayores por debajo de 1000 kWh/año. Con las opciones por defecto de EnergyPlus (convección interior calculada), la refrigeración es un 14 % superior en un caso (Denver). Comparación entre dos programas, no con mediciones reales en clima argelino; el archivo de EnergyPlus lo escribimos nosotros.'] },
     { id: 'chargepro', t: 'chargepro_regression.js',
       n: ['CHARGE PRO', 'CHARGE PRO', 'CHARGE PRO'],
-      c: ['Conduction comparée à la solution analytique EN ISO 13786, géométrie solaire, ciel clair de Hottel, psychrométrie (CoolProp), conservation de l’énergie en enceinte adiabatique, 18 mutations.', 'Conduction compared with the EN ISO 13786 analytical solution, solar geometry, Hottel clear sky, psychrometrics (CoolProp), energy conservation in an adiabatic enclosure, 18 mutations.', 'Conducción comparada con la solución analítica de la EN ISO 13786, geometría solar, cielo despejado de Hottel, psicrometría (CoolProp), conservación de la energía en recinto adiabático, 18 mutaciones.'],
-      l: ['Non vérifié : comparaison avec un logiciel de référence (ASHRAE RTS/CLTD, EnergyPlus) ou un exemple publié, bibliothèques de matériaux et de vitrages, interface.', 'Not verified: comparison with reference software (ASHRAE RTS/CLTD, EnergyPlus) or a published example, material and glazing libraries, interface.', 'No verificado: comparación con un programa de referencia (ASHRAE RTS/CLTD, EnergyPlus) o un ejemplo publicado, bibliotecas de materiales y acristalamientos, interfaz.'] },
+      c: ['Conduction comparée à la solution analytique EN ISO 13786, géométrie solaire, ciel clair de Hottel, diffus du ciel selon ASHRAE (rapport Y), psychrométrie (CoolProp), conservation de l’énergie en enceinte adiabatique, comparaison à l’exemple publié d’ASHRAE (méthode RTS, bureau d’Atlanta), 27 mutations.', 'Conduction compared with the EN ISO 13786 analytical solution, solar geometry, Hottel clear sky, sky diffuse per ASHRAE (Y ratio), psychrometrics (CoolProp), energy conservation in an adiabatic enclosure, comparison with the published ASHRAE example (RTS method, Atlanta office), 27 mutations.', 'Conducción comparada con la solución analítica de la EN ISO 13786, geometría solar, cielo despejado de Hottel, difusa del cielo según ASHRAE (relación Y), psicrometría (CoolProp), conservación de la energía en recinto adiabático, comparación con el ejemplo publicado de ASHRAE (método RTS, oficina de Atlanta), 27 mutaciones.'],
+      l: ['Comparaison à un seul exemple publié : le bureau d’Atlanta du supplément en ligne d’ASHRAE (méthode RTS, 21 juillet, 15 h). Avec l’éclairement direct et diffus d’ASHRAE injecté dans le moteur, la charge sensible totale est inférieure de 2,3 % à la référence (3639 contre 3724 Btu/h) et la pointe de 1,0 % ; éclairage, personnes, équipement et vitrage avec stores et auvent sont à moins de 3 %. Avec le ciel clair propre à l’application (air sec de Hottel, moins de diffus que le ciel humide d’Atlanta), l’écart est d’environ −10 % : écart connu, non corrigé. Un seul exemple, un seul climat, pas une validation générale. Diffus du ciel : relations d’ASHRAE (rapport Y) par ciel clair, fondu vers le ciel uniforme quand le ciel se couvre (choix de Thermosys). Non vérifié : EnergyPlus et cas BESTEST, murs en brique (écart de −40 % à −55 % sur un poste faible, cause non établie), heure de la pointe (environ 1 h de retard sur les parois lourdes), bibliothèques de matériaux et de vitrages, interface.', 'Compared with a single published example: the Atlanta office of the ASHRAE online supplement (RTS method, July 21, 3 pm). With ASHRAE’s direct and diffuse irradiance fed into the engine, the total sensible load is 2.3 % below the reference (3639 versus 3724 Btu/h) and the peak 1.0 % below; lighting, people, equipment and glazing with blinds and overhang are within 3 %. With the application’s own clear sky (dry Hottel air, less diffuse than the humid Atlanta sky) the gap is about −10 %: a known deviation, not corrected. One example, one climate, not a general validation. Sky diffuse: ASHRAE relations (Y ratio) for a clear sky, blended toward the uniform sky as the sky clouds over (a Thermosys choice). Not verified: EnergyPlus and BESTEST cases, brick walls (−40 % to −55 % on a small item, cause not established), time of peak (about 1 h late on heavy walls), material and glazing libraries, interface.', 'Comparación con un único ejemplo publicado: la oficina de Atlanta del suplemento en línea de ASHRAE (método RTS, 21 de julio, 15 h). Con la irradiancia directa y difusa de ASHRAE introducida en el motor, la carga sensible total es un 2,3 % inferior a la referencia (3639 frente a 3724 Btu/h) y la punta un 1,0 %; iluminación, personas, equipos y acristalamiento con persianas y alero quedan a menos del 3 %. Con el cielo despejado propio de la aplicación (aire seco de Hottel, menos difusa que el cielo húmedo de Atlanta) la diferencia es de aproximadamente −10 %: desviación conocida, no corregida. Un solo ejemplo, un solo clima, no es una validación general. Difusa del cielo: relaciones de ASHRAE (relación Y) con cielo despejado, mezcladas con el cielo uniforme cuando se nubla (decisión de Thermosys). No verificado: EnergyPlus y casos BESTEST, muros de ladrillo (−40 % a −55 % en una partida pequeña, causa no establecida), hora de la punta (aprox. 1 h de retraso en muros pesados), bibliotecas de materiales y acristalamientos, interfaz.'] },
     { id: 'psychro', t: 'psychro_regression.js',
       n: ['PSYCHROMÉTRIE', 'PSYCHROMETRICS', 'PSICROMETRÍA'],
       c: ['140 états comparés à CoolProp (4 pressions, −10 à 50 °C), pression de saturation (eau liquide : IAPWS ; glace : Murphy-Koop), pression selon l’altitude (atmosphère standard).', '140 states compared with CoolProp (4 pressures, −10 to 50 °C), saturation pressure (liquid water: IAPWS; ice: Murphy-Koop), pressure versus altitude (standard atmosphere).', '140 estados comparados con CoolProp (4 presiones, −10 a 50 °C), presión de saturación (agua líquida: IAPWS; hielo: Murphy-Koop), presión según la altitud (atmósfera estándar).'],

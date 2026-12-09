@@ -16,6 +16,8 @@
 //  - CHARGE (estimation rapide, +-30 %) : formules recalculees a la main ; ce n'est pas une methode normalisee.
 //  - 18 mutations volontaires du moteur doivent toutes etre detectees.
 'use strict';
+// diffus du ciel clair sur surface inclinee, ecrit ici de facon independante : ASHRAE Fundamentals ch. 14, eq. 27-30 (rapport Y)
+function idAshrae(Gdh, beta, cv) { const Y = cv > -0.2 ? 0.55 + 0.437 * cv + 0.313 * cv * cv : 0.45; return beta <= Math.PI / 2 + 1e-9 ? Gdh * (Y * Math.sin(beta) + Math.cos(beta)) : Gdh * Y * Math.sin(beta); }
 const fs = require('fs');
 const path = require('path');
 const htmlFile = process.argv[2] || path.join('dist', 'index.html');
@@ -179,7 +181,7 @@ function suite(C, log) {
     for (let s = 0; s < 96; s++) {
       const t = (s + 1) / 4, sp = C.sun(36.7, n, t), cs = C.clearSky(sp, n, 25, 'midlat-summer', 1), beta = 90 * RAD, gam = (225 - 180) * RAD;
       let ci = Math.max(0, C.cosInc(sp, beta, gam)); if (sp.cz <= 0.017) ci = 0;
-      const th = Math.acos(Math.min(1, ci)) / RAD, Gh = cs.Gbn * Math.max(sp.cz, 0) + cs.Gdh, Id = cs.Gdh * (1 + Math.cos(beta)) / 2, Ir = 0.2 * Gh * (1 - Math.cos(beta)) / 2;
+      const th = Math.acos(Math.min(1, ci)) / RAD, Gh = cs.Gbn * Math.max(sp.cz, 0) + cs.Gdh, Id = idAshrae(cs.Gdh, beta, C.cosInc(sp, 90 * RAD, gam)), Ir = 0.2 * Gh * (1 - Math.cos(beta)) / 2;
       const Ag = 6 * 0.9; gSol += (Ag * 0.6 * C.angFactor(th) * cs.Gbn * ci * 0.8 + Ag * 0.6 * 0.9 * (Id + Ir) * 0.8) / 4;
       gCond += 6 * 2.8 * (C.toutAt(35, 10, t) - 24) / 4;
     }
@@ -200,7 +202,7 @@ function suite(C, log) {
       for (let q = 0; q < 96; q++) {
         const t = (q + 1) / 4, sp = C.sun(36.7, nn, t), cs = C.clearSky(sp, nn, 25, 'midlat-summer', 1);
         let ci = Math.max(0, C.cosInc(sp, beta, gam)); if (sp.cz <= 0.017) ci = 0;
-        const Gh = cs.Gbn * Math.max(sp.cz, 0) + cs.Gdh, I = cs.Gbn * ci + cs.Gdh * (1 + Math.cos(beta)) / 2 + 0.2 * Gh * (1 - Math.cos(beta)) / 2;
+        const Gh = cs.Gbn * Math.max(sp.cz, 0) + cs.Gdh, I = cs.Gbn * ci + idAshrae(cs.Gdh, beta, C.cosInc(sp, 90 * RAD, gam)) + 0.2 * Gh * (1 - Math.cos(beta)) / 2;
         ts += (C.toutAt(35, 10, t) + 0.6 * I / 17 - (cfg.tilt < 45 ? 3.9 : 0) - 24) / 96;
       }
       const Ueff = 1 / (1 / 17 + 1 / cfg.hc + lyr.reduce((s2, x) => s2 + x.d / x.k, 0)), mean = rr.hours.reduce((s2, x) => s2 + x.comp[cfg.type === 'roof' ? 'roof' : 'walls'], 0) / 24;
