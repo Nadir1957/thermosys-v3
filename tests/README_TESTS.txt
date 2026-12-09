@@ -261,3 +261,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (08/12) tests_obsoletes_v1 : 8 tests remis a jour sur le comportement actuel (coldroom : valeurs tabulees USDA ; glycol_pdc, vannes, network_k : diametre interieur EN 10255 et Colebrook exact ; ocr_repetitions 1 a 3 et ocr_troncature : nouvelle structure de api/ocr.js) ; anciens fichiers dans _archive\tests_avant_08dec2026
 
 (08/12) textes_coldroom_nfpa_regression.js : textes chambre froide (valeurs tabulees / Siebel) et aide NFPA 92 (+0,0018 Qc), FR/EN/ES, 8 mutations.
+
+(09/12) fromage_ashrae2002_regression.js : fromage affine type Emmental (ASHRAE Refrigeration 2002, tableau 3 : 2,78 / 2,88 / 124), noms FR/EN/ES, 7 mutations.
