@@ -273,3 +273,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (10/12) icones_regression.js : icones de l'application installable (manifest.json, vercel.json, apple-touch-icon dans index.html). Verifie presence, taille reelle des PNG, publication Vercel.
 
 (10/12) favicon_regression.js : dist\favicon.ico (en-tete ICO, tailles 16/32/48) et publication par dist\vercel.json.
+
+(10/12) chargepro_tau_regression.js : ciel clair ASHRAE « tau » facultatif de CHARGE PRO. 60 irradiances de midi de 5 fiches de stations ASHRAE (ecarts max 4,1 W/m2 direct, 1,3 W/m2 diffus), lecture de la saisie, calcul complet, interface, note imprimable, textes FR/EN/ES, 20 mutations. Ne compare pas la charge complete a une reference.
