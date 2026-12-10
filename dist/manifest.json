@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "Thermosys v3 — HVAC Workstation",
   "short_name": "Thermosys",
   "description": "Station de travail HVAC professionnelle",
@@ -8,15 +9,9 @@
   "theme_color": "#00e5ff",
   "orientation": "any",
   "icons": [
-    {
-      "src": "icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "icon-192.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-192.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

@@ -269,3 +269,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (09/12) maturite_regression.js : etiquette de maturite par module (A / B / C), niveaux figes, affichage sur 12 pages et dans le bloc Validation de l'Aide, FR/EN/ES, 9 mutations.
 
 (10/12) sw_regression.js : service worker (dist\sw.js), installation, activation, hors ligne, pages inconnues, reponses partielles, 10 mutations. Simulation minimale ; l'essai complet hors ligne se fait dans un navigateur.
+
+(10/12) icones_regression.js : icones de l'application installable (manifest.json, vercel.json, apple-touch-icon dans index.html). Verifie presence, taille reelle des PNG, publication Vercel.
