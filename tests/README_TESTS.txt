@@ -271,3 +271,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (10/12) sw_regression.js : service worker (dist\sw.js), installation, activation, hors ligne, pages inconnues, reponses partielles, 10 mutations. Simulation minimale ; l'essai complet hors ligne se fait dans un navigateur.
 
 (10/12) icones_regression.js : icones de l'application installable (manifest.json, vercel.json, apple-touch-icon dans index.html). Verifie presence, taille reelle des PNG, publication Vercel.
+
+(10/12) favicon_regression.js : dist\favicon.ico (en-tete ICO, tailles 16/32/48) et publication par dist\vercel.json.
