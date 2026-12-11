@@ -277,3 +277,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (10/12) chargepro_tau_regression.js : ciel clair ASHRAE « tau » facultatif de CHARGE PRO. 60 irradiances de midi de 5 fiches de stations ASHRAE (ecarts max 4,1 W/m2 direct, 1,3 W/m2 diffus), lecture de la saisie, calcul complet, interface, note imprimable, textes FR/EN/ES, 20 mutations. Ne compare pas la charge complete a une reference.
 
 (10/12) aide_chargepro_ciel_regression.js : ligne « Ciel clair » de la fiche d'Aide 19 (CHARGE PRO) en FR/EN/ES, sans promesse de validation ; 6 mutations. Ne verifie pas le rendu a l'ecran.
+
+(11/12) chargepro_vitrage_rayonne_regression.js : part rayonnee du gain solaire du vitrage sans store (ASHRAE : transmis 100 %, absorbe 63 %), comparee a EnergyPlus 26.2.0 sur 4 configurations d'une piece ; ancienne regle conservee avec store. 21 verifications, 5 mutations.
