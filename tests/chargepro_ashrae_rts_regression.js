@@ -11,7 +11,7 @@
 //    sensible totale a 15 h) et doit rester dans une plage ; ce n'est PAS un resultat de validation, c'est un ecart connu. (B) le meme moteur alimente avec l'eclairement
 //    direct normal et le diffus horizontal d'ASHRAE (tableau 19) : l'ecart tombe a environ -2 % ; cela isole le calcul thermique (parois, inertie, vitrage, gains internes)
 //    de la difference de ciel. Le ciel d'ASHRAE (Atlanta, humide) donne plus de diffus (153 W/m2 contre 98 W/m2 a 15 h).
-//  - Un seul exemple, un seul climat. Pas de comparaison avec EnergyPlus ni avec les cas BESTEST de l'AIE.
+//  - Un seul exemple, un seul climat. Pas de comparaison avec EnergyPlus dans ce test (voir chargepro_vitrage_rayonne_regression.js), ni avec les cas BESTEST de l'AIE.
 //  - Murs en brique : ecart important (-40 % a -55 %), sur un poste faible (50 a 100 Btu/h) ; cause non elucidee (absorptivite et couches non donnees par ASHRAE) ; non verifie ici.
 //  - Heure de la pointe : le moteur est environ 1 h en retard sur les postes a forte inertie ; les verifications portent donc sur les valeurs a 15 h, les sommes sur 24 h et les maxima, pas sur l'heure exacte.
 //  - Hypotheses de reconstitution (a relire) : couches des parois ajustees pour retrouver les U de l'exemple ; cloisons interieures de 25 m2 ; absorptivite de la brique 0,45 ; temps solaire = heure
