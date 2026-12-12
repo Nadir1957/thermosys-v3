@@ -283,3 +283,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (12/12) chargepro_vitrage_store_regression.js : part rayonnee 0,54 du gain solaire d'un vitrage avec store (ASHRAE), independante de la transmission du verre ; vitrage sans store inchange (15 verifications, 6 mutations).
 
 (12/12) chargepro_note_protection_regression.js : note « Protection interieure » (ecran, Aide, FR/EN/ES) et verification chiffree de ses affirmations sur le moteur reel ; 9 mutations. Ne verifie pas le rendu a l'ecran.
+
+(12/12) catalogue_compteurs_regression.js : les compteurs d'equipements et de constructeurs annonces (accueil, titre du catalogue, pied de page, messages ; FR/EN/ES) sont identiques (78 / 37) et les « plus de N » ne les depassent pas ; valeurs de reference comptees le 12/12/2026 dans l'application, a mettre a jour si le catalogue change.
