@@ -281,3 +281,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (11/12) chargepro_vitrage_rayonne_regression.js : part rayonnee du gain solaire du vitrage sans store (ASHRAE : transmis 100 %, absorbe 63 %), comparee a EnergyPlus 26.2.0 sur 4 configurations d'une piece ; ancienne regle conservee avec store. 21 verifications, 5 mutations.
 
 (12/12) chargepro_vitrage_store_regression.js : part rayonnee 0,54 du gain solaire d'un vitrage avec store (ASHRAE), independante de la transmission du verre ; vitrage sans store inchange (15 verifications, 6 mutations).
+
+(12/12) chargepro_note_protection_regression.js : note « Protection interieure » (ecran, Aide, FR/EN/ES) et verification chiffree de ses affirmations sur le moteur reel ; 9 mutations. Ne verifie pas le rendu a l'ecran.
