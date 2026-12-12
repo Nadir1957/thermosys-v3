@@ -1,7 +1,7 @@
 // Thermosys - CHARGE PRO : part rayonnee du gain solaire du vitrage (sans store), comparee a EnergyPlus 26.2.0 et a la convention d'ASHRAE.
 // Usage : node tests\chargepro_vitrage_rayonne_regression.js [dist\index.html]
 // Regle (ASHRAE, methode RTS, Fundamentals ch. 18) : le rayonnement transmis est rayonne a 100 %, la part absorbee par le vitrage et renvoyee vers la piece l'est a 63 %.
-//   Part rayonnee du gain total = t + 0,63 (1 - t), avec t = tau / SHGC. Vitrage avec store (facteur de protection < 1) : ancienne regle (part rayonnee = t), inchangee.
+//   Part rayonnee du gain total = t + 0,63 (1 - t), avec t = tau / SHGC. Vitrage avec store (facteur de protection < 1) : part rayonnee 0,54 (voir chargepro_vitrage_store_regression.js).
 // Reference EnergyPlus (10/12/2026) : une piece de 4 x 5 x 3 m, Mumbai, ciel ASHRAE tau identique, consigne 24 C ; pointe et energie du jour de la charge sensible (4 cas).
 // Limites : une piece, un site, un vitrage (U 2,8 ; SHGC 0,70) ; pas une certification. Mutations volontaires : chacune doit faire echouer au moins une verification.
 'use strict';
@@ -62,11 +62,11 @@ const SNAP = { snapT1: 1104.5, snapShade: 1398.0 };
 const C0 = load(CODE); if (!C0 || typeof C0.runDay !== 'function') { console.error('Moteur CLE illisible'); process.exit(2); }
 const r0 = suite(C0, true, SNAP);
 console.log('Mutations (chacune doit etre detectee)');
-const OLD = 'var tT = Math.min(1, tau / sh), rf = iac < 1 ? tT : tT + 0.63 * (1 - tT);';
+const OLD = 'var tT = Math.min(1, tau / sh), rf = iac < 1 ? 0.54 : tT + 0.63 * (1 - tT);';
 let det = 0, tot = 0;
 if (CODE.split(OLD).length !== 2) { console.log('  ECHEC  point d\'accroche du moteur introuvable'); r0.ko++; } else {
-  const MUT = [['retour a l\'ancienne regle (part absorbee 0 %)', 'rf = tT;'], ['part absorbee 100 %', 'rf = 1;'], ['part absorbee 63 % devient 30 %', 'rf = iac < 1 ? tT : tT + 0.30 * (1 - tT);'],
-    ['regle appliquee aussi avec store', 'rf = tT + 0.63 * (1 - tT);'], ['inversion : part convective 63 %', 'rf = iac < 1 ? tT : tT + 0.37 * (1 - tT);']];
+  const MUT = [['retour a l\'ancienne regle (part absorbee 0 %)', 'rf = tT;'], ['part absorbee 100 %', 'rf = 1;'], ['part absorbee 63 % devient 30 %', 'rf = iac < 1 ? 0.54 : tT + 0.30 * (1 - tT);'],
+    ['regle appliquee aussi avec store', 'rf = tT + 0.63 * (1 - tT);'], ['inversion : part convective 63 %', 'rf = iac < 1 ? 0.54 : tT + 0.37 * (1 - tT);']];
   MUT.forEach(m => { tot++; const code = CODE.replace(OLD, 'var tT = Math.min(1, tau / sh), ' + m[1]); const C = load(code); const r = C ? suite(C, false, SNAP) : { ko: 1 }; const d = r.ko > 0; if (d) det++; console.log('  ' + (d ? 'detectee   ' : 'NON DETECTEE ') + m[0]); });
 }
 const ko = r0.ko + (tot - det);

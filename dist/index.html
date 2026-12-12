@@ -13555,7 +13555,7 @@ window._zdef=function(v,d){return isFinite(v)?v:d;};
         var Ib = cs.Gbn * ci * frac, Id = idSky(cs.Gdh, beta, cosInc(sunp, PI / 2, gam), kc), Ir = rhoG * Gh[s_] * (1 - Math.cos(beta)) / 2;
         var sh = wn.shgc == null ? 0.7 : wn.shgc, tau = wn.tau == null ? 0.86 * sh : wn.tau, iac = wn.iac == null ? 1 : wn.iac;
         var gBeam = Agl * sh * angFactor(theta) * Ib * iac, gDif = Agl * sh * 0.9 * (Id + Ir) * iac;
-        var tT = Math.min(1, tau / sh), rf = iac < 1 ? tT : tT + 0.63 * (1 - tT);
+        var tT = Math.min(1, tau / sh), rf = iac < 1 ? 0.54 : tT + 0.63 * (1 - tT);
         qS_rad += rf * (gBeam + gDif); qS_conv += (1 - rf) * (gBeam + gDif);
         qradSolB[s_] += rf * gBeam; qradSolD[s_] += rf * gDif;
         qC += wn.area * (wn.U == null ? 2.8 : wn.U) * (To - Ti);

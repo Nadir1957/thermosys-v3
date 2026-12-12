@@ -279,3 +279,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (10/12) aide_chargepro_ciel_regression.js : ligne « Ciel clair » de la fiche d'Aide 19 (CHARGE PRO) en FR/EN/ES, sans promesse de validation ; 6 mutations. Ne verifie pas le rendu a l'ecran.
 
 (11/12) chargepro_vitrage_rayonne_regression.js : part rayonnee du gain solaire du vitrage sans store (ASHRAE : transmis 100 %, absorbe 63 %), comparee a EnergyPlus 26.2.0 sur 4 configurations d'une piece ; ancienne regle conservee avec store. 21 verifications, 5 mutations.
+
+(12/12) chargepro_vitrage_store_regression.js : part rayonnee 0,54 du gain solaire d'un vitrage avec store (ASHRAE), independante de la transmission du verre ; vitrage sans store inchange (15 verifications, 6 mutations).
