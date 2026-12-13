@@ -289,3 +289,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (12/12) accueil_internet_regression.js : le texte d'accueil annonce les trois usages d'internet (connexion, enregistrement sur le compte a la demande, OCR) en FR/EN/ES ; aucune promesse « ne quitte jamais l'ordinateur », « air-gap » ou « hors ligne ».
 
 (12/12) accueil_conception_regression.js : « concue pour les professionnels » (et non « par et pour ») en FR/EN/ES. catalogue_compteurs_regression.js mis a jour : les « plus de 75 » de l'accueil et du texte vocal sont remplaces par le nombre exact (78), 9 phrases a nombre exact exigees.
+
+(13/12) normatif_r290_regression.js : R290 (bandeau et recharge renvoient a la notice et a l'EN 378-1, plus de « 8 g/m3 » mis en avant), designation EN 378-1:2016+A1:2020, titre du protocole R290 sans annee, FR/EN/ES. 10 verifications, 9 mutations.
