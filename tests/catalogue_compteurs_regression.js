@@ -2,6 +2,7 @@
 // Usage : node tests\catalogue_compteurs_regression.js [dist\index.html]
 // Verifie que TOUS les endroits qui annoncent le nombre d'equipements et de constructeurs disent la meme chose,
 // et que les formulations « plus de N » ne depassent pas ce nombre.
+// (12/12, 2e version) les formulations « plus de 75 » ont ete remplacees par le nombre exact (78) : le test exige 9 phrases a nombre exact.
 // Limite : les valeurs de reference (78 equipements, 37 constructeurs) ont ete comptees le 12/12/2026 en executant l'application
 // (tableau PRODS : 78 fiches, 37 marques) ; ce test ne recompte pas le catalogue lui-meme : si le catalogue change, mettre a jour REF ici.
 // Mutations volontaires : chacune doit faire echouer au moins une verification. Pas une certification.
@@ -13,11 +14,13 @@ var SP='(?:\\s|&nbsp;)+';
 var RX_EQ=new RegExp('(\\d+)'+SP+'(?:HVAC'+SP+')?(?:[ÉE]QUIPEMENTS|[ée]quipements|&eacute;quipements|equipment items|equipment(?=\\W)|equipos|PRODUCTS|products|PRODUCTOS|productos|produits)','gi');
 var RX_MF=new RegExp('(\\d+)'+SP+'(?:constructeurs|manufacturers|fabricantes|fabricants)','gi');
 var RX_MORE=new RegExp('(?:plus de|over|más de|more than)'+SP+'(\\d+)'+SP+'(?:[ée]quipements|units|equipos|unités)','gi');
+var RX_PH=new RegExp('(\\d+)'+SP+'(?:units|[\u00e9e]quipements|equipos)(?='+SP+'(?:covering|couvrant|de las principales|que cubren|available|disponibles))','gi');
 function norm(t){return t.replace(/\\x20/g,' ');}
 function collect(t){
   t=norm(t);var eq=[],mf=[],more=[],m;
   RX_EQ.lastIndex=0;while((m=RX_EQ.exec(t)))eq.push({n:+m[1],ctx:t.slice(Math.max(0,m.index-30),m.index+m[0].length+10).replace(/\n/g,' ')});
   RX_MF.lastIndex=0;while((m=RX_MF.exec(t)))mf.push({n:+m[1],ctx:t.slice(Math.max(0,m.index-30),m.index+m[0].length+10).replace(/\n/g,' ')});
+  RX_PH.lastIndex=0;while((m=RX_PH.exec(t)))eq.push({n:+m[1],ctx:t.slice(Math.max(0,m.index-30),m.index+m[0].length+10).replace(/\n/g,' ')});
   RX_MORE.lastIndex=0;while((m=RX_MORE.exec(t)))more.push({n:+m[1],ctx:t.slice(Math.max(0,m.index-30),m.index+m[0].length+10).replace(/\n/g,' ')});
   return {eq:eq,mf:mf,more:more};
 }
@@ -33,7 +36,8 @@ function suite(t,verbose){
   eq.forEach(function(x){chk('equipements = '+REF.equip,x.n===REF.equip,'« '+x.ctx+' » dit '+x.n);});
   mf.forEach(function(x){chk('constructeurs = '+REF.mfr,x.n===REF.mfr,'« '+x.ctx+' » dit '+x.n);});
   c.more.forEach(function(x){chk('« plus de N » <= '+REF.equip,x.n<=REF.equip,'« '+x.ctx+' » dit plus de '+x.n);});
-  chk('au moins 4 formulations « plus de N » trouvees (FR, EN, ES, voix)',c.more.length>=4,c.more.length+' trouvees');
+  var ph=[];var mm;RX_PH.lastIndex=0;var tn=norm(t);while((mm=RX_PH.exec(tn)))ph.push(+mm[1]);
+  chk('7 phrases du catalogue avec le nombre exact (accueil FR/EN/ES x2 dictionnaires, voix FR/EN/ES)',ph.length===9,ph.length+' trouvees');
   chk('titre FR du catalogue annonce '+REF.mfr+' constructeurs et '+REF.equip+' equipements',/37 CONSTRUCTEURS — 78 [ÉE]QUIPEMENTS/.test(norm(t)),'');
   chk('titre EN du catalogue annonce '+REF.mfr+' manufacturers et '+REF.equip+' products',/37 MANUFACTURERS — 78 PRODUCTS/.test(norm(t)),'');
   chk('titre ES du catalogue annonce '+REF.mfr+' fabricantes et '+REF.equip+' productos',/37 FABRICANTES — 78 PRODUCTOS/.test(norm(t)),'');
@@ -47,8 +51,10 @@ var MUT=[
  ['accueil FR : 78 equipements remplace par 80',function(t){return t.replace(/Affiche les statistiques clés : 78 /,'Affiche les statistiques clés : 80 ');}],
  ['accueil EN : 37 manufacturers remplace par 38',function(t){return t.replace(/Displays key statistics: 78 equipment items, 37 manufacturers/,'Displays key statistics: 78 equipment items, 38 manufacturers');}],
  ['pied de page ES : 78 productos remplace par 80',function(t){return t.replace(/37 fabricantes · 78 productos/,'37 fabricantes · 80 productos');}],
- ['« over 75 units » remis a 80 dans le texte vocal',function(t){return t.replace('Over 75 units available','Over 80 units available');}],
- ['« over 75 units » remis a 80 dans l\'accueil EN',function(t){return t.replace('database of over 75 units','database of over 80 units');}],
+ ['texte vocal EN : 78 units available remis a 80',function(t){return t.replace('Catalogue. 78 units available','Catalogue. 80 units available').replace('catalogue. 78 units available','catalogue. 80 units available');}],
+ ['accueil EN : database of 78 units remis a 80',function(t){return t.replace('database of 78 units','database of 80 units');}],
+ ['accueil FR : base de donnees de 78 equipements remis a 75',function(t){return t.replace('base de donn\u00e9es de 78 \u00e9quipements','base de donn\u00e9es de 75 \u00e9quipements');}],
+ ['texte vocal FR : 78 equipements disponibles remis a plus de 75',function(t){return t.replace('Module catalogue HVAC. 78 \u00e9quipements disponibles','Module catalogue HVAC. 75 \u00e9quipements disponibles');}],
  ['titre ES remis a 38 fabricantes',function(t){return t.replace('37 FABRICANTES','38 FABRICANTES');}],
  ['message d\'initialisation : 55 vannes ignore, 78 remplace par 79',function(t){return t.replace('initialisé — 78 équipements','initialisé — 79 équipements');}]
 ];

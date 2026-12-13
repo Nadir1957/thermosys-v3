@@ -287,3 +287,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (12/12) catalogue_compteurs_regression.js : les compteurs d'equipements et de constructeurs annonces (accueil, titre du catalogue, pied de page, messages ; FR/EN/ES) sont identiques (78 / 37) et les « plus de N » ne les depassent pas ; valeurs de reference comptees le 12/12/2026 dans l'application, a mettre a jour si le catalogue change.
 
 (12/12) accueil_internet_regression.js : le texte d'accueil annonce les trois usages d'internet (connexion, enregistrement sur le compte a la demande, OCR) en FR/EN/ES ; aucune promesse « ne quitte jamais l'ordinateur », « air-gap » ou « hors ligne ».
+
+(12/12) accueil_conception_regression.js : « concue pour les professionnels » (et non « par et pour ») en FR/EN/ES. catalogue_compteurs_regression.js mis a jour : les « plus de 75 » de l'accueil et du texte vocal sont remplaces par le nombre exact (78), 9 phrases a nombre exact exigees.
