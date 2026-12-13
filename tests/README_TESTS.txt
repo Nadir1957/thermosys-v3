@@ -291,3 +291,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (12/12) accueil_conception_regression.js : « concue pour les professionnels » (et non « par et pour ») en FR/EN/ES. catalogue_compteurs_regression.js mis a jour : les « plus de 75 » de l'accueil et du texte vocal sont remplaces par le nombre exact (78), 9 phrases a nombre exact exigees.
 
 (13/12) normatif_r290_regression.js : R290 (bandeau et recharge renvoient a la notice et a l'EN 378-1, plus de « 8 g/m3 » mis en avant), designation EN 378-1:2016+A1:2020, titre du protocole R290 sans annee, FR/EN/ES. 10 verifications, 9 mutations.
+
+(13/12) normatif_r290_protocole_regression.js : protocole R290 sans valeurs non fondees (EPI, ventilation, pompage, registre, pression, manifold, temperature bouteille), calculateur de charge maximale retire et remplace par une note (notice, EN 378-1, IEC 60335-2-40), FR/EN/ES. 89 verifications, 54 mutations.
