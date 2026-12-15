@@ -297,3 +297,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (13/12) etiquettes_datees_regression.js : plus de « 2024-2025 » ni de « F-Gas 2025 » dans les libelles generaux (FR/EN/ES) ; element de checklist F-Gas 2025 (GWP <= 750) conserve. 16 verifications, 17 mutations.
 
 (15/12) degres_heures_regression.js : calculateur de degres-heures, libelles sans « EN 15251 », seuils de DH indicatifs (FR/EN/ES). 21 verifications, 21 mutations.
+
+(15/12) note_tn_regression.js : encadre « schema TN uniquement » du module ELECTRICITE plus visible, texte inchange. 5 verifications, 5 mutations.

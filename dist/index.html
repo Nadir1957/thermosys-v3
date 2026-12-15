@@ -22935,7 +22935,7 @@ window.__modlimitsText=function(k,i){ return (N[k]||N.elec)[i]||(N[k]||N.elec)[1
 function put(pageId,anchorFn,id,k){
  var r=document.getElementById(pageId); if(!r) return; var a=anchorFn(r); if(!a||!a.parentNode) return;
  var b=document.getElementById(id), t=N[k][lg()];
- if(!b){ b=document.createElement('div'); b.id=id; b.style.cssText='font-size:10.5px;color:var(--ts);margin:6px 0;padding:5px 9px;border-left:2px solid #f5a623'; }
+ if(!b){ b=document.createElement('div'); b.id=id; b.style.cssText='font-size:12px;font-weight:600;color:var(--tp);background:rgba(245,166,35,.14);margin:8px 0;padding:8px 12px;border-left:4px solid #f5a623;border-radius:4px'; }
  if(b.previousSibling!==a) a.parentNode.insertBefore(b,a.nextSibling);
  if(b.textContent!==t) b.textContent=t;
 }
