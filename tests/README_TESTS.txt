@@ -301,3 +301,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (15/12) note_tn_regression.js : encadre « schema TN uniquement » du module ELECTRICITE plus visible, texte inchange. 5 verifications, 5 mutations.
 
 (15/12) en10255_dimensions_regression.js : tableau des diametres interieurs EN 10255 serie moyenne (epaisseurs de l'EN 10255, plus celles de la DIN 2440), 13 DN, 28 mutations. Tests glycol_pdc, pdc_materiaux et vannes mis a jour.
+
+(15/12) version_validation_regression.js : la ligne Version de la page VALIDATION (FR/EN/ES) porte la date du 15/12/2026, les trois langues identiques.

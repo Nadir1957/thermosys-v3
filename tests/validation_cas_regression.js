@@ -38,7 +38,7 @@ if (gly && eau && a > 0) {
   const base = check(gly);
   base.fails.forEach(x => console.log('ECART : ' + x));
   n += 10; bad += base.fails.length;
-  ok(/état du 27\/11\/2026/.test(s) && !/étape 56 — 30\/10\/2026/.test(s), 'ligne de version non mise a jour');
+  ok(/état du 15\/12\/2026/.test(s) && !/étape 56 — 30\/10\/2026/.test(s), 'ligne de version non mise a jour');
   ok(s.indexOf("'EAU GLYCOLÉE':'GLYCOL WATER'") > 0, 'traduction du titre de module absente');
   // mutations : chaque alteration de 8 % d'une colonne d'un melange utilise doit etre detectee
   let killed = 0, total = 0;
