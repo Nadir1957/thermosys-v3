@@ -295,3 +295,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (13/12) normatif_r290_protocole_regression.js : protocole R290 sans valeurs non fondees (EPI, ventilation, pompage, registre, pression, manifold, temperature bouteille), calculateur de charge maximale retire et remplace par une note (notice, EN 378-1, IEC 60335-2-40), FR/EN/ES. 89 verifications, 54 mutations.
 
 (13/12) etiquettes_datees_regression.js : plus de « 2024-2025 » ni de « F-Gas 2025 » dans les libelles generaux (FR/EN/ES) ; element de checklist F-Gas 2025 (GWP <= 750) conserve. 16 verifications, 17 mutations.
+
+(15/12) degres_heures_regression.js : calculateur de degres-heures, libelles sans « EN 15251 », seuils de DH indicatifs (FR/EN/ES). 21 verifications, 21 mutations.
