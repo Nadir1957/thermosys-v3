@@ -11,7 +11,7 @@
 //    Les donnees de viscosite des fabricants different donc de 5 a 25 % selon la source : ce test ne tranche pas entre elles.
 //  - Le propylene-glycol n'a pas ete compare a DOWFROST / ASHRAE (non fait).
 //  - Perte de charge : Colebrook-White exact du module (64/Re si Re < 2300), rugosite 0,046 mm (acier noir neuf), diametre interieur EN 10255 serie moyenne
-//    (DN 40 -> 41,8 mm ; DN 32 -> 35,9 mm ; DN 65 -> 68,8 mm), recalcules ici independamment (iteration de Colebrook ecrite dans ce fichier).
+//    (DN 40 -> 41,9 mm ; DN 32 -> 36,0 mm ; DN 65 -> 68,9 mm), recalcules ici independamment (iteration de Colebrook ecrite dans ce fichier).
 //    Mise a jour du 08/12/2026 : le module utilise desormais le materiau (pdcMat) et le diametre interieur reel ; les anciens resultats figes (DN = diametre interieur, Swamee-Jain) ont ete remplaces.
 //  - Les anciennes options « Glycol 30 % / 40 % » (1040 / 1060) gardent leurs valeurs fixes d'avant : resultat fige.
 'use strict';
@@ -88,9 +88,9 @@ console.log('4) Calculateur « Pertes de charge » : recalcul independant (9 flu
 function colebrook(Re, rr) { let x = -2 * Math.log10(rr / 3.7 + 5.74 / Math.pow(Re, 0.9)); for (let i = 0; i < 200; i++) { x = -2 * Math.log10(rr / 3.7 + 2.51 * x / Re); } return 1 / (x * x); }
 // di en mm (diametre interieur) ; Re < 2300 : 64/Re, sinon Colebrook-White exact (rugosite 0,046 mm)
 function indep(rho, mu, Q, di, L) { const D = di / 1000, v = Q / (3600 * Math.PI * D * D / 4), Re = v * D * rho / mu, lam = Re < 2300 ? 64 / Re : colebrook(Re, 0.000046 / D); return { v: v, Re: Re, dp: lam * (L / D) * (rho * v * v / 2) }; }
-// Diametres interieurs EN 10255 serie moyenne (DN -> Di mm), ecrits ICI de facon independante du programme (Di = diametre exterieur - 2 x epaisseur ; 21,3x2,65 ; 26,9x2,65 ; 33,7x3,25 ; 42,4x3,25 ; 48,3x3,25 ; 60,3x3,65 ; 76,1x3,65 ; 88,9x4,05 ; 114,3x4,5 ; 139,7x4,85 ; 165,1x4,85).
-// Statut : ces dimensions sont rappelees de memoire de la serie moyenne ; elles n'ont pas ete confrontees au texte de la norme dans ce test.
-const EN10255 = { 15: 16.0, 20: 21.6, 25: 27.2, 32: 35.9, 40: 41.8, 50: 53.0, 65: 68.8, 80: 80.8, 100: 105.3, 125: 130.0, 150: 155.4 };
+// Diametres interieurs EN 10255 serie moyenne (DN -> Di mm), ecrits ICI de facon independante du programme (Di = diametre exterieur - 2 x epaisseur ; 21,3x2,6 ; 26,9x2,6 ; 33,7x3,2 ; 42,4x3,2 ; 48,3x3,2 ; 60,3x3,6 ; 76,1x3,6 ; 88,9x4,0 ; 114,3x4,5 ; 139,7x5,0 ; 165,1x5,0).
+// Statut (15/12/2026) : epaisseurs de la serie moyenne de l'EN 10255:2004+A1:2007 (tableau 2 lu dans une copie de la norme hebergee par un siderurgiste, recoupe avec Zickwolff (DIN EN 10255:2007-07), Tata Steel et Engineering Toolbox). L'ancien tableau (2,35 ; 2,65 ; 3,25 ; 3,65 ; 4,05 ; 4,85) reprenait les epaisseurs de l'ancienne DIN 2440. Exemplaire officiel de la norme (payant) non consulte.
+const EN10255 = { 15: 16.1, 20: 21.7, 25: 27.3, 32: 36.0, 40: 41.9, 50: 53.1, 65: 68.9, 80: 80.9, 100: 105.3, 125: 129.7, 150: 155.1 };
 const DI = dn => EN10255[dn] || dn;   // DN -> diametre interieur EN 10255 (acier noir neuf, materiau par defaut)
 function runPdc(f, T, Q, dn, L) { $('pdcFluid').value = f; $('pdcT').value = String(T); $('pdcQ').value = String(Q); $('pdcDN').value = String(dn); $('pdcL').value = String(L); $('pdcResult').textContent = ''; PDC(); return $('pdcResult').textContent; }
 const cases = [[10, 40, 50], [3, 32, 30], [25, 65, 100]];
@@ -118,7 +118,7 @@ console.log('5) Sens physique et anciennes options');
   check('glycol 40 % EG > eau a 20 C', dpOf('EG40', 20) > dpOf('1000', 20));
   check('ancienne option 1040 : proprietes fixes (rho 1040, mu 2,8), independante de la temperature', (() => { const r = indep(1040, 0.0028, 10, DI(40), 50); return dpOf('1040', 20) === dpOf('1040', -5) && Math.abs(dpOf('1040', 20) - r.dp) <= 1 + 0.002 * r.dp; })(), dpOf('1040', 20) + ' / ' + dpOf('1040', -5));
   check('ancienne option 1060 inchangee (rho 1060, mu 3,8)', (() => { const r = indep(1060, 0.0038, 10, DI(40), 50); return Math.abs(dpOf('1060', 20) - r.dp) <= 1; })());
-  check('eau 20 C : recalcul independant (DN 40 -> Di 41,8 mm, Colebrook exact)', (() => { const w = WATER(20), r = indep(w.rho, w.mu, 10, DI(40), 50); return Math.abs(dpOf('1000', 20) - r.dp) <= 1 + 0.002 * r.dp; })(), String(dpOf('1000', 20)));
+  check('eau 20 C : recalcul independant (DN 40 -> Di 41,9 mm, Colebrook exact)', (() => { const w = WATER(20), r = indep(w.rho, w.mu, 10, DI(40), 50); return Math.abs(dpOf('1000', 20) - r.dp) <= 1 + 0.002 * r.dp; })(), String(dpOf('1000', 20)));
   const t = runPdc('EG30', -5, 10, 40, 50);
   check('exemple EG 30 % a -5 C : dP en mbar = recalcul independant', (() => { const g = G.glyProps('EG30', -5), r = indep(g.rho, g.mu, 10, DI(40), 50), m = /= ([0-9.]+) mbar/.exec(t); return !!m && Math.abs(+m[1] - r.dp / 100) <= 0.01 + 0.002 * r.dp / 100; })(), t.slice(0, 160));
   check('entree invalide refusee', /⚠/.test(runPdc('EG30', 20, 0, 40, 50)));
@@ -132,7 +132,7 @@ KEYS.forEach(k => [-5, 20, 70].forEach(T => {
   check(k + ' ' + T + ' C troncon : rho', rel(s.rho, g.rho) < 1e-9);
   check(k + ' ' + T + ' C troncon : mu', rel(s.mu, g.mu) < 1e-9);
   check(k + ' ' + T + ' C troncon : dP', Math.abs(s.dP - r.dp) <= 0.002 * r.dp + 1, s.dP + ' vs ' + r.dp);
-  check(k + ' ' + T + ' C troncon = calculateur (DN 40 = Di 41,8 mm)', m && Math.abs(+m[1] - s.dP) <= 1);
+  check(k + ' ' + T + ' C troncon = calculateur (DN 40 = Di 41,9 mm)', m && Math.abs(+m[1] - s.dP) <= 1);
 }));
 check('troncon eau 20 C inchange', (() => { const s = SEG(10, 40, 50, 1000, 20), r = indep(WATER(20).rho, WATER(20).mu, 10, 40, 50); return Math.abs(s.dP - r.dp) < 1; })());
 check('troncon ancien 1040 inchange (rho 1040, mu 2,8)', (() => { const s = SEG(10, 40, 50, 1040, -5), r = indep(1040, 0.0028, 10, 40, 50); return Math.abs(s.dP - r.dp) < 1; })());

@@ -31,9 +31,9 @@ if (HSTART < 0 || HEND < 0) { console.error('Fonctions pdcInnerD / pdcLambda int
 const HSRC = h.slice(HSTART, HEND);
 function loadH(src) { return new Function(src + '\nreturn { inner: pdcInnerD, lam: pdcLambda, EN: PDC_EN10255 };')(); }
 let CURH = loadH(HSRC);
-// Diametres interieurs EN 10255 serie moyenne (DN -> Di mm), ecrits ICI de facon independante du programme (Di = diametre exterieur - 2 x epaisseur ; 21,3x2,65 ; 26,9x2,65 ; 33,7x3,25 ; 42,4x3,25 ; 48,3x3,25 ; 60,3x3,65 ; 76,1x3,65 ; 88,9x4,05 ; 114,3x4,5 ; 139,7x4,85 ; 165,1x4,85).
-// Statut : ces dimensions sont rappelees de memoire de la serie moyenne ; elles n'ont pas ete confrontees au texte de la norme dans ce test.
-const EN10255 = { 15: 16.0, 20: 21.6, 25: 27.2, 32: 35.9, 40: 41.8, 50: 53.0, 65: 68.8, 80: 80.8, 100: 105.3, 125: 130.0, 150: 155.4 };
+// Diametres interieurs EN 10255 serie moyenne (DN -> Di mm), ecrits ICI de facon independante du programme (Di = diametre exterieur - 2 x epaisseur ; 21,3x2,6 ; 26,9x2,6 ; 33,7x3,2 ; 42,4x3,2 ; 48,3x3,2 ; 60,3x3,6 ; 76,1x3,6 ; 88,9x4,0 ; 114,3x4,5 ; 139,7x5,0 ; 165,1x5,0).
+// Statut (15/12/2026) : epaisseurs de la serie moyenne de l'EN 10255:2004+A1:2007 (tableau 2 lu dans une copie de la norme hebergee par un siderurgiste, recoupe avec Zickwolff (DIN EN 10255:2007-07), Tata Steel et Engineering Toolbox). L'ancien tableau (2,35 ; 2,65 ; 3,25 ; 3,65 ; 4,05 ; 4,85) reprenait les epaisseurs de l'ancienne DIN 2440. Exemplaire officiel de la norme (payant) non consulte.
+const EN10255 = { 15: 16.1, 20: 21.7, 25: 27.3, 32: 36.0, 40: 41.9, 50: 53.1, 65: 68.9, 80: 80.9, 100: 105.3, 125: 129.7, 150: 155.1 };
 const DI = dn => EN10255[dn] || dn;
 function makeRun(code) {
   const els = {};
@@ -224,7 +224,7 @@ const MUT = [
   ['seuil laminaire (pdcLambda)', 'if (!(Re >= 2300))', 'if (!(Re >= 1))', 'H'],
   ['rugosite', '0.000046 / d', '0.00046 / d'],
   ['diametre interieur = DN', 'if (m.dn && PDC_EN10255.hasOwnProperty(x))', 'if (false)', 'H'],
-  ['Di DN 25 modifie (EN 10255)', '25: 27.2,', '25: 25.0,', 'H'],
+  ['Di DN 25 modifie (EN 10255)', '25: 27.3,', '25: 25.0,', 'H'],
   ['coefficient 1,4 sur dP', 'dp: r.R * L / 1000', 'dp: r.R * L / 1000 * 1.4'],
   ['plage vitesse basse', 'best.v < 0.5 ||', 'best.v < 0.3 ||'],
   ['plage vitesse haute', '|| best.v > 2 ?', '|| best.v > 3 ?'],

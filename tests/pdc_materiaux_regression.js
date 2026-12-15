@@ -8,9 +8,9 @@ const file = process.argv[2] || path.join('dist', 'index.html');
 const s = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 let n = 0, bad = 0;
 function ok(c, m) { n++; if (!c) { bad++; console.log('ECHEC : ' + m); } }
-const FROZEN = {"D1": [45461.86, 0.05], "D2": [64711.87, 0.05], "D3": [29418.34, 0.05], "D4": [354.24, 0.05], "D5": [55899.77, 0.1], "D6": [178234.45, 0.05], "D7": [50090.56, 0.05], "D8": [8761.61, 0.05], "D9": [32692.22, 0.05], "D10": [79521.61, 0.05], "D11": [144.35, 0.05]};
+const FROZEN = {"D1": [45461.86, 0.05], "D2": [64711.87, 0.05], "D3": [29418.34, 0.05], "D4": [354.24, 0.05], "D5": [55899.77, 0.1], "D6": [178234.45, 0.05], "D7": [49176.23, 0.05], "D8": [8678.13, 0.05], "D9": [32481.56, 0.05], "D10": [79521.61, 0.05], "D11": [144.35, 0.05]};
 const MATS = { steel_new: [0.046, true], steel_galv: [0.15, true], steel_old: [0.3, true], copper: [0.0015, false], inox: [0.0015, false], plastic: [0.007, false] };
-const EN10255 = { 8: 8.8, 10: 12.5, 15: 16.0, 20: 21.6, 25: 27.2, 32: 35.9, 40: 41.8, 50: 53.0, 65: 68.8, 80: 80.8, 100: 105.3, 125: 130.0, 150: 155.4 };
+const EN10255 = { 8: 8.9, 10: 12.6, 15: 16.1, 20: 21.7, 25: 27.3, 32: 36.0, 40: 41.9, 50: 53.1, 65: 68.9, 80: 80.9, 100: 105.3, 125: 129.7, 150: 155.1 };
 function scriptWith(marker) { const re = /<script[^>]*>([\s\S]*?)<\/script>/g; let m; while ((m = re.exec(s))) if (m[1].indexOf(marker) >= 0 && m[1].length < 400000) return m[1]; return null; }
 const eng = scriptWith('function calcSegmentPDC(');
 ok(!!eng, 'script du moteur introuvable');
@@ -51,7 +51,7 @@ function engineChecks(src, rowsSrc) {
     for (const k of Object.keys(MATS)) { const m = run('pdcMatOf(' + JSON.stringify(k) + ')'); if (m.eps !== MATS[k][0] || m.dn !== MATS[k][1]) f.push('materiau ' + k); }
     if (run('pdcMatOf("inconnu").eps') !== 0.046) f.push('materiau inconnu');
     for (const k of Object.keys(EN10255)) { const r = run('pdcInnerD("steel_new",' + k + ')'); if (r.di !== EN10255[k] || r.fromDN !== true) f.push('EN 10255 DN' + k); }
-    for (const k of ['steel_galv', 'steel_old']) { const r = run('pdcInnerD("' + k + '",50)'); if (r.di !== 53.0 || !r.fromDN) f.push('Di ' + k); }
+    for (const k of ['steel_galv', 'steel_old']) { const r = run('pdcInnerD("' + k + '",50)'); if (r.di !== 53.1 || !r.fromDN) f.push('Di ' + k); }
     for (const k of ['copper', 'inox', 'plastic']) { const r = run('pdcInnerD("' + k + '",40)'); if (r.di !== 40 || r.fromDN) f.push('Di saisi ' + k); }
     for (const x of [200, 41, 3]) { const r = run('pdcInnerD("steel_new",' + x + ')'); if (r.di !== x || r.fromDN) f.push('DN hors tableau ' + x); }
     if (run('calcSegmentPDC(10,50,100,1000,20).dP') !== run('calcSegmentPDC(10,50,100,1000,20,0.046).dP')) f.push('eps par defaut');
@@ -85,8 +85,8 @@ function textChecks(src, calcCode) {
   try {
     const t1 = calcText(src, calcCode, { Q: 3, dn: 25, L: 50, mat: 'steel_new' }, 'fr');
     if (t1.indexOf('Matériau : Acier noir neuf (DN, EN 10255), ε = 0.046 mm') < 0) f.push('ligne materiau FR');
-    if (t1.indexOf('Ø intérieur : 27.2 mm (DN 25, EN 10255)') < 0) f.push('ligne Ø interieur acier');
-    const m1 = /dP = (\d+) Pa/.exec(t1); if (!m1 || Math.abs(m1[1] - 50091) / 50091 > 0.005) f.push('dP acier DN25 : ' + (m1 && m1[1]));
+    if (t1.indexOf('Ø intérieur : 27.3 mm (DN 25, EN 10255)') < 0) f.push('ligne Ø interieur acier');
+    const m1 = /dP = (\d+) Pa/.exec(t1); if (!m1 || Math.abs(m1[1] - 49176) / 49176 > 0.005) f.push('dP acier DN25 : ' + (m1 && m1[1]));
     if (t1.indexOf('(turbulent)') < 0 || t1.indexOf('Zone critique') >= 0) f.push('regime turbulent');
     if (t1.indexOf('λ par Colebrook-White exact') < 0 || t1.indexOf('Swamee') >= 0) f.push('hypotheses');
     const t2 = calcText(src, calcCode, { Q: 2, dn: 20, L: 100, mat: 'copper' }, 'en');
@@ -127,7 +127,7 @@ if (eng && a > 0 && cs > 0) {
     const MUT = [['rr / 3.7', 'rr / 3.0'], ['2.51 * x / Re', '3.5 * x / Re'], ['i < 100', 'i < 1'], ['Re < 4000 ?', 'Re < 3500 ?'], ['!(Re >= 2300)', '!(Re >= 2000)'], ['fLam = 64 / Re', 'fLam = 60 / Re'],
     ['steel_new:  { eps: 0.046', 'steel_new:  { eps: 0.05'], ['steel_galv: { eps: 0.15', 'steel_galv: { eps: 0.2'], ['steel_old:  { eps: 0.3', 'steel_old:  { eps: 0.25'], ['copper:     { eps: 0.0015', 'copper:     { eps: 0.003'], ['inox:       { eps: 0.0015', 'inox:       { eps: 0.003'], ['plastic:    { eps: 0.007', 'plastic:    { eps: 0.01'],
     ['steel_new:  { eps: 0.046,  dn: true', 'steel_new:  { eps: 0.046,  dn: false'], ['copper:     { eps: 0.0015, dn: false', 'copper:     { eps: 0.0015, dn: true'],
-    ['25: 27.2', '25: 27.0'], ['40: 41.8', '40: 42.5'], ['50: 53.0', '50: 52.0'], ['80: 80.8', '80: 81.8'], ['150: 155.4', '150: 150.4'], ['8: 8.8', '8: 9.8'],
+    ['25: 27.3', '25: 27.0'], ['40: 41.9', '40: 42.5'], ['50: 53.1', '50: 52.0'], ['80: 80.9', '80: 81.8'], ['150: 155.1', '150: 150.4'], ['8: 8.9', '8: 9.8'],
     ['(eps > 0) ? eps : 0.046', '(eps > 0) ? eps : 0.05'], ['dPLam:lm.fLam*q2', 'dPLam:lm.f*q2'], ['reg: Re < 4000', 'reg: Re < 3000'], ['PDC_MAT.hasOwnProperty(key) ? PDC_MAT[key] : PDC_MAT.steel_new', 'PDC_MAT.hasOwnProperty(key) ? PDC_MAT[key] : PDC_MAT.copper'], ['m.dn && PDC_EN10255', 'false && PDC_EN10255'], ['e/1000/Dm', 'e/100/Dm']];
   let killed = 0, total = 0;
   for (const [o, m] of MUT) {

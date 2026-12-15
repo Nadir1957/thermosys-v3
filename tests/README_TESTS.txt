@@ -299,3 +299,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (15/12) degres_heures_regression.js : calculateur de degres-heures, libelles sans « EN 15251 », seuils de DH indicatifs (FR/EN/ES). 21 verifications, 21 mutations.
 
 (15/12) note_tn_regression.js : encadre « schema TN uniquement » du module ELECTRICITE plus visible, texte inchange. 5 verifications, 5 mutations.
+
+(15/12) en10255_dimensions_regression.js : tableau des diametres interieurs EN 10255 serie moyenne (epaisseurs de l'EN 10255, plus celles de la DIN 2440), 13 DN, 28 mutations. Tests glycol_pdc, pdc_materiaux et vannes mis a jour.
