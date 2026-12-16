@@ -303,3 +303,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (15/12) en10255_dimensions_regression.js : tableau des diametres interieurs EN 10255 serie moyenne (epaisseurs de l'EN 10255, plus celles de la DIN 2440), 13 DN, 28 mutations. Tests glycol_pdc, pdc_materiaux et vannes mis a jour.
 
 (15/12) version_validation_regression.js : la ligne Version de la page VALIDATION (FR/EN/ES) porte la date du 15/12/2026, les trois langues identiques.
+
+(16/12) langue_correctifs_regression.js : liste des pays TEWI en FR/EN/ES, selection du pays du profil par data-en, Debit total accentue, balise Vase traduite, 10 mutations.
