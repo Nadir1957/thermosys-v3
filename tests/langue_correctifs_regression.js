@@ -1,4 +1,4 @@
-// Thermosys - correctifs de langue (16/12/2026, v2 : langue du bouton FR/EN) : liste des pays du bilan TEWI dans la langue de l'interface (FR/EN/ES), selection du pays du profil independante de la langue, « Débit total » accentue, balise « Vase » traduite.
+// Thermosys - correctifs de langue (16/12/2026, v3 : bouton FR/EN/ES de la barre) : liste des pays du bilan TEWI dans la langue de l'interface (FR/EN/ES), selection du pays du profil independante de la langue, « Débit total » accentue, balise « Vase » traduite.
 // Usage : node tests\langue_correctifs_regression.js [dist\index.html]
 'use strict';
 var fs=require('fs'),path=require('path');
@@ -27,6 +27,8 @@ function fails(h){var r=[];
  if(cnt(h,'"Vase": "Vaso", "Expansion vessel": "Vaso de expansión",')!==1)r.push('paire ES de la balise Vase');
  if(cnt(h,'function gridLang(){try{if(window.I18N3&&typeof window.I18N3.ov==="function"&&window.I18N3.ov())return "es";}catch(e){}return window.lang==="en"?"en":"fr";}')!==1)r.push('langue courante (bouton FR/EN et ES)');
  if(cnt(h,'document.documentElement.lang||"fr"')!==0)r.push('langue lue sur l attribut html (le bouton FR/EN ne le change pas)');
+ if(cnt(h,'lb.__tewiObs=true;new MutationObserver(function(){setTimeout(updateGrid,300)')!==1)r.push('observateur du bouton de langue (clic)');
+ if(cnt(h,'document.documentElement.__tewiObs=true;new MutationObserver')!==1)r.push('observateur de l attribut lang');
  return r;}
 var b=fails(H);if(b.length){console.log(b.map(function(x){return 'ECHEC : '+x;}).join('\n'));process.exit(1);}
 var MUT=[
@@ -40,6 +42,8 @@ var MUT=[
  ['paire Vase EN retiree',function(h){return h.replace('["Vase","Expansion vessel"],','');}],
  ['paire Vase ES retiree',function(h){return h.replace(' "Expansion vessel": "Vaso de expansión",','');}],
  ['langue lue sur l attribut html',function(h){return h.replace('function gridLang(){try{if(window.I18N3&&typeof window.I18N3.ov==="function"&&window.I18N3.ov())return "es";}catch(e){}return window.lang==="en"?"en":"fr";}','function gridLang(){var l=(document.documentElement.lang||"fr").slice(0,2);return (l==="en"||l==="es")?l:"fr";}');}],
+ ['observateur du bouton de langue retire',function(h){return h.replace('lb.__tewiObs=true;new MutationObserver(function(){setTimeout(updateGrid,300)','lb.__tewiObs=true;new MutationObserver(function(){setTimeout(function(){},300)');}],
+ ['observateur lang retire',function(h){return h.replace('document.documentElement.__tewiObs=true;new MutationObserver','document.documentElement.__tewiX=true;new MutationObserver');}],
  ['entree GRID supprimee',function(h){return h.replace('["0.221","Peru (0.221)"],','');}]
 ];
 var s=[];MUT.forEach(function(m){var h2=m[1](H);if(h2===H||fails(h2).length===0)s.push(m[0]);});

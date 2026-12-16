@@ -307,3 +307,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (16/12) langue_correctifs_regression.js : liste des pays TEWI en FR/EN/ES, selection du pays du profil par data-en, Debit total accentue, balise Vase traduite, 10 mutations.
 
 (16/12) langue_correctifs_regression.js v2 : la liste des pays TEWI suit aussi le bouton de langue FR/EN, 11 mutations.
+
+(16/12) langue_correctifs_regression.js v3 : la liste des pays TEWI suit le bouton de langue de la barre (clic reel), 13 mutations.

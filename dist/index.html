@@ -8975,6 +8975,9 @@ document.addEventListener("DOMContentLoaded",function(){
         window.toggleLang=function(){var r=ot.apply(this,arguments);setTimeout(updateGrid,600);return r;};
         window.toggleLang.__tewiGridHook=true;
       }
+      var lb=document.getElementById("langLbl");
+      if(lb&&!lb.__tewiObs){lb.__tewiObs=true;new MutationObserver(function(){setTimeout(updateGrid,300);setTimeout(updateGrid,1200);}).observe(lb,{childList:true,characterData:true,subtree:true});}
+      if(!document.documentElement.__tewiObs){document.documentElement.__tewiObs=true;new MutationObserver(function(){setTimeout(updateGrid,300);setTimeout(updateGrid,1200);}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}
     }catch(e){}
   }
   document.addEventListener("DOMContentLoaded",function(){
