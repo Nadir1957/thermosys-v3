@@ -4168,21 +4168,22 @@ function getCurrency() {
   }
   var country = (document.getElementById('scopCountry')||{}).value||'DZ';
   if (typeof getCountryElec === 'function') {
-    return getCountryElec(country).sym;
+    var ce = getCountryElec(country);
+    return ce.cur || ce.sym;
   }
   var sel = document.getElementById('dvDevise');
   return sel ? sel.value : 'DA';
 }
 function fmtMoney(n) {
   var cur = getCurrency();
-  var d = deviseSymbols[cur] || deviseSymbols['DA'];
+  var d = deviseSymbols[cur] || (cur ? { sym: cur, sep: ' ', after: true } : deviseSymbols['DA']);
   var str = Math.round(n).toLocaleString();
   return d.after ? str + d.sep + d.sym : d.sym + d.sep + str;
 }
 function updateDevise() {
   window._devisManualCurrency = true;
   var cur = getCurrency();
-  var d = deviseSymbols[cur] || deviseSymbols['DA'];
+  var d = deviseSymbols[cur] || (cur ? { sym: cur, sep: ' ', after: true } : deviseSymbols['DA']);
   // Update PU label
   var puLbl = document.getElementById('t_pu');
   if (puLbl) puLbl.textContent = (lang==='fr'?'PU (':'Unit price (') + d.sym + ') :';
@@ -8951,7 +8952,7 @@ document.addEventListener("DOMContentLoaded",function(){
   function updateGrid(){
     var sel=document.getElementById("tewi_grid");
     if(!sel)return;
-    var cur=sel.value;
+    var cur=sel.value,ci=sel.selectedIndex;
     var lg=gridLang();
     sel.innerHTML="";
     GRID.forEach(function(c){
@@ -8961,7 +8962,7 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     if(cur){
       var opts=Array.from(sel.options);
-      for(var oi=0;oi<opts.length;oi++){if(opts[oi].value===cur){opts[oi].selected=true;break;}}
+      if(ci>=0&&ci<opts.length&&opts[ci].value===cur){opts[ci].selected=true;}else{for(var oj=0;oj<opts.length;oj++){if(opts[oj].value===cur){opts[oj].selected=true;break;}}}
     }
   }
   function hookGridLang(){
@@ -18634,7 +18635,7 @@ function rd(x,d){var f=Math.pow(10,d);return _round((x*f)+(x<0?-1e-9:1e-9))/f;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function money(n,cur){
  if(typeof deviseSymbols!=='undefined'){['EUR','MAD','TND','CHF','SAR','AED','QAR','KWD','BHD','OMR','SEK','NOK','DKK','DA','DZD','RUB'].forEach(function(c){var x=deviseSymbols[c];if(x&&x.after&&x.sep==='')x.sep=' ';});}
- cur=cur||getCurrency(); var d=(typeof deviseSymbols!=='undefined'&&deviseSymbols[cur])||deviseSymbols['DA']; var k=dec(cur);
+ cur=cur||getCurrency(); var d=(typeof deviseSymbols!=='undefined'&&deviseSymbols[cur])||(cur?{sym:cur,sep:' ',after:true}:deviseSymbols['DA']); var k=dec(cur);
  var s=Number(rd(Number(n)||0,k)).toLocaleString(isFr()?'fr-FR':'en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
  return d.after?s+d.sep+d.sym:d.sym+d.sep+s;
 }
@@ -23011,7 +23012,9 @@ function detect(){
  if(TZ[tz]) return TZ[tz];
  return '';
 }
+function fillDev(){ if(fillDev.d) return; try{ var dv=document.getElementById('dv'+'Devise'); if(!dv||typeof countryElec==='undefined') return; var seen={}; Object.keys(countryElec).forEach(function(k){ var c=countryElec[k].cur||countryElec[k].sym; if(c==='DA') c='DZD'; if(c&&/^[A-Z]{3}$/.test(c)&&!has(dv,c)) seen[c]=1; }); Object.keys(seen).sort().forEach(function(c){ var o=document.createElement('option'); o.value=c; o.textContent=c; dv.appendChild(o); }); fillDev.d=1; }catch(e){} }
 function apply(cc){
+ fillDev();
  var sc=$('scopCountry'); if(!has(sc,cc)) return false;
  setSel('scopCountry',cc); setSel('costCountry',cc); var cl=CL[cc]||cc; setSel('cr_country',cl); setSel('cp_country',cl);
  try{
@@ -23025,6 +23028,7 @@ function apply(cc){
  return true;
 }
 function build(){
+ fillDev();
  if($('profilePays')) return true;
  var bar=document.querySelector('.htools'), sc=$('scopCountry'), lb=$('langLbl');
  if(!bar||!sc||!sc.options.length||!lb||!lb.parentNode) return false;
