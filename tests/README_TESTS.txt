@@ -309,3 +309,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (16/12) langue_correctifs_regression.js v2 : la liste des pays TEWI suit aussi le bouton de langue FR/EN, 11 mutations.
 
 (16/12) langue_correctifs_regression.js v3 : la liste des pays TEWI suit le bouton de langue de la barre (clic reel), 13 mutations.
+
+(18/12) fluides_table_langue_regression.js : la table des refrigerants, les huiles et le F-Gas gardent leur contenu a jour en FR/EN/ES apres un changement de page ; point decimal en anglais, 9 mutations.
