@@ -313,3 +313,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (18/12) fluides_table_langue_regression.js : la table des refrigerants, les huiles et le F-Gas gardent leur contenu a jour en FR/EN/ES apres un changement de page ; point decimal en anglais, 9 mutations.
 
 (18/12) fluides_impression_regression.js : a l impression, les tableaux de la page FLUIDES ne sont plus coupes a droite ; titre de la table des refrigerants dans la langue choisie sans annee, 11 mutations.
+
+(18/12) langues_es_v5_regression.js : corrections de langue (ACCUEIL, VALIDATION, RT2025, DESENFUMAGE, CODES, VANNES en espagnol ; phrase HYDRAULIQUE selon la langue), 9 mutations.
