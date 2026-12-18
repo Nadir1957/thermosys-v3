@@ -317,3 +317,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (18/12) langues_es_v5_regression.js : corrections de langue (ACCUEIL, VALIDATION, RT2025, DESENFUMAGE, CODES, VANNES en espagnol ; phrase HYDRAULIQUE selon la langue), 9 mutations.
 
 (18/12) pays_defaut_regression.js : liste des devises complete, liste TEWI sans confusion entre pays de meme facteur, montants du devis dans la devise du pays.
+
+(18/12) fgas_titre_regression.js : le titre du panneau F-Gas ne porte plus l'annee 2025 (FR, EN, ES), le reglement (UE) 2024/573 reste cite, l'element de checklist F-Gas 2025 (GWP <= 750) est conserve.
