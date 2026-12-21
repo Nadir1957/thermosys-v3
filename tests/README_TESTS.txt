@@ -324,3 +324,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (19/12) codes_libelles_fr_regression.js : page CODES, le bouton Tous et le champ de recherche sont en francais des l ouverture.
 
 (21/12) maint_protection_regression.js : la ligne de protection electrique de la liste MAINT ne porte plus la formule In = In_moteur x 1.25 (FR/EN/ES).
+
+(21/12) re2020_libelles_en_regression.js : page RE2020, ligne EPI/PPE et quatre lignes du protocole 8 etapes / MES hydraulique correctement traduites (EN/ES).
