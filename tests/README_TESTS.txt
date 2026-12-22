@@ -330,3 +330,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (21/12) re2020_vibration_es_regression.js : onglet MES hydraulique, ligne vibrations traduite en espagnol.
 
 (22/12) compte_suppression_regression.js : bouton COMPTE et suppression du compte par l utilisateur (mot de passe, fonction supprimer_mon_compte, FR/EN/ES).
+
+(22/12) compte_email_regression.js : bouton COMPTE, changement d adresse e-mail (mot de passe, confirmation par e-mail, FR/EN/ES) sans casser la suppression de compte.

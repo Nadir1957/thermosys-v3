@@ -10555,9 +10555,9 @@ document.addEventListener('focus', function(e){ /* remote-nav-autoscroll */
 authCheckState();
 </script>
 <script id="compte-suppression-v1">
-/* THERMOSYS - Suppression de compte par l'utilisateur (bouton COMPTE + fenetre de confirmation par mot de passe)
-   Appelle la fonction Supabase public.supprimer_mon_compte() : elle ne supprime que le compte connecte,
-   refuse les comptes administrateurs, et la suppression efface en cascade le profil et les projets. */
+/* THERMOSYS - Compte utilisateur : changement d'adresse e-mail et suppression du compte (bouton COMPTE + fenetre, confirmation par mot de passe)
+   Suppression : fonction Supabase public.supprimer_mon_compte() (ne supprime que le compte connecte, refuse les administrateurs, efface en cascade profil et projets).
+   Changement d'e-mail : _sb.auth.updateUser({email}) ; l'adresse ne change qu'apres confirmation par e-mail (un declencheur Supabase recopie ensuite l'adresse dans le profil). */
 (function () {
   var T = {
     fr: { btn: 'COMPTE', title: 'Mon compte', email: 'Compte connecté : ', h: 'Supprimer mon compte',
@@ -10565,21 +10565,36 @@ authCheckState();
       p2: 'Pour confirmer, saisissez votre mot de passe.', pw: 'Mot de passe', del: 'Supprimer définitivement', cancel: 'Annuler', close: 'Fermer',
       admin: 'Ce compte est un compte administrateur : il ne peut pas être supprimé depuis l’application.',
       wrong: 'Mot de passe incorrect.', fail: 'La suppression a échoué. Votre compte n’a pas été supprimé. Réessayez ou écrivez à l’éditeur.',
-      done: 'Votre compte a été supprimé.', wait: 'Suppression en cours…', need: 'Saisissez votre mot de passe.', load: 'Chargement…' },
+      done: 'Votre compte a été supprimé.', wait: 'Suppression en cours…', need: 'Saisissez votre mot de passe.', load: 'Chargement…',
+      chg: 'Changer d’adresse e-mail', chgp: 'Saisissez la nouvelle adresse et votre mot de passe. Un e-mail de confirmation est envoyé : l’adresse ne change qu’après avoir cliqué sur le lien reçu.',
+      newm: 'Nouvelle adresse e-mail', send: 'Envoyer la confirmation', back: 'Retour', sending: 'Envoi en cours…',
+      bad: 'Adresse e-mail invalide.', same: 'Cette adresse est déjà celle de votre compte.',
+      sent: 'Un e-mail de confirmation a été envoyé. Ouvrez-le et cliquez sur le lien pour valider le changement. Votre adresse actuelle reste valable jusqu’à cette confirmation. Si on vous demande aussi de confirmer depuis l’ancienne adresse, ouvrez également le message reçu sur celle-ci.',
+      mfail: 'Le changement n’a pas pu être demandé. Vérifiez l’adresse (elle ne doit pas déjà être utilisée) ou réessayez plus tard.' },
     en: { btn: 'ACCOUNT', title: 'My account', email: 'Signed-in account: ', h: 'Delete my account',
       p1: 'This action is permanent and immediate. It deletes your account, your profile and all your saved content (projects, networks, favorites).',
       p2: 'To confirm, enter your password.', pw: 'Password', del: 'Delete permanently', cancel: 'Cancel', close: 'Close',
       admin: 'This is an administrator account: it cannot be deleted from the application.',
       wrong: 'Incorrect password.', fail: 'Deletion failed. Your account has not been deleted. Try again or write to the publisher.',
-      done: 'Your account has been deleted.', wait: 'Deleting…', need: 'Enter your password.', load: 'Loading…' },
+      done: 'Your account has been deleted.', wait: 'Deleting…', need: 'Enter your password.', load: 'Loading…',
+      chg: 'Change e-mail address', chgp: 'Enter the new address and your password. A confirmation e-mail is sent: the address only changes after you click the link you receive.',
+      newm: 'New e-mail address', send: 'Send confirmation', back: 'Back', sending: 'Sending…',
+      bad: 'Invalid e-mail address.', same: 'This is already the address of your account.',
+      sent: 'A confirmation e-mail has been sent. Open it and click the link to confirm the change. Your current address stays valid until then. If you are also asked to confirm from the old address, open the message received there as well.',
+      mfail: 'The change could not be requested. Check the address (it must not already be in use) or try again later.' },
     es: { btn: 'CUENTA', title: 'Mi cuenta', email: 'Cuenta conectada: ', h: 'Eliminar mi cuenta',
       p1: 'Esta acción es definitiva e inmediata. Elimina su cuenta, su perfil y todos sus contenidos guardados (proyectos, redes, favoritos).',
       p2: 'Para confirmar, introduzca su contraseña.', pw: 'Contraseña', del: 'Eliminar definitivamente', cancel: 'Cancelar', close: 'Cerrar',
       admin: 'Esta cuenta es de administrador: no se puede eliminar desde la aplicación.',
       wrong: 'Contraseña incorrecta.', fail: 'No se pudo eliminar. Su cuenta no ha sido eliminada. Inténtelo de nuevo o escriba al editor.',
-      done: 'Su cuenta ha sido eliminada.', wait: 'Eliminación en curso…', need: 'Introduzca su contraseña.', load: 'Cargando…' }
+      done: 'Su cuenta ha sido eliminada.', wait: 'Eliminación en curso…', need: 'Introduzca su contraseña.', load: 'Cargando…',
+      chg: 'Cambiar la dirección de correo', chgp: 'Introduzca la nueva dirección y su contraseña. Se envía un correo de confirmación: la dirección solo cambia después de pulsar el enlace recibido.',
+      newm: 'Nueva dirección de correo', send: 'Enviar la confirmación', back: 'Volver', sending: 'Enviando…',
+      bad: 'Dirección de correo no válida.', same: 'Esta ya es la dirección de su cuenta.',
+      sent: 'Se ha enviado un correo de confirmación. Ábralo y pulse el enlace para validar el cambio. Su dirección actual sigue siendo válida hasta entonces. Si también se le pide confirmar desde la dirección anterior, abra además el mensaje recibido en ella.',
+      mfail: 'No se pudo solicitar el cambio. Compruebe la dirección (no debe estar ya en uso) o inténtelo más tarde.' }
   };
-  var st = { open: false, email: '', admin: false, loaded: false, busy: false, msg: '', lang: '' };
+  var st = { open: false, email: '', admin: false, loaded: false, busy: false, msg: '', ok: '', view: 'home', lang: '' };
 
   function L() {
     try { if (typeof window.authLang === 'function') { var l = window.authLang(); if (T[l]) return l; } } catch (e) {}
@@ -10615,39 +10630,66 @@ authCheckState();
     return m;
   }
 
+  var INP = 'width:100%;box-sizing:border-box;padding:9px;border:1px solid #2a4a68;border-radius:6px;background:#0e1c28;color:#e8f0f5;font-size:13px;margin-bottom:8px';
+  var BTN = 'padding:8px 14px;border:1px solid #2a4a68;border-radius:6px;background:transparent;color:#e8f0f5;font-size:12.5px;cursor:pointer';
+
   function render() {
     var m = overlay(), t = T[L()]; st.lang = L();
+    var dis = st.busy ? ' disabled' : '';
     var h = '<div style="width:100%;max-width:460px;max-height:80vh;overflow-y:auto;background:#12202e;border:1px solid #1e3a52;border-radius:10px;padding:24px;color:#e8f0f5;font-size:12.5px;line-height:1.6">';
     h += '<div style="font-size:14px;font-weight:700;margin-bottom:6px">' + esc(t.title) + '</div>';
     if (!st.loaded) {
       h += '<div style="color:#9ab5cc">' + esc(t.load) + '</div>';
     } else {
       h += '<div style="color:#9ab5cc;margin-bottom:14px">' + esc(t.email) + '<b style="color:#e8f0f5">' + esc(st.email) + '</b></div>';
-      h += '<div style="font-size:12.5px;font-weight:700;margin:6px 0 4px;color:#ff8a80">' + esc(t.h) + '</div>';
-      if (st.admin) {
-        h += '<div style="color:#c5d6e3;margin-bottom:12px">' + esc(t.admin) + '</div>';
+      if (st.view === 'home') {
+        h += '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">';
+        h += '<button id="accGoMail" type="button" style="' + BTN + ';text-align:left">&#9993; ' + esc(t.chg) + '</button>';
+        h += '<button id="accGoDel" type="button" style="' + BTN + ';text-align:left;border-color:#c0392b;color:#ff8a80">' + esc(t.h) + '</button>';
+        h += '</div>';
+        if (st.ok) h += '<div id="accOk" style="color:#7fd9a0;margin:4px 0 8px">' + esc(st.ok) + '</div>';
+        h += '<div style="display:flex;justify-content:flex-end"><button id="accCancel" type="button" style="' + BTN + '">' + esc(t.close) + '</button></div>';
+      } else if (st.view === 'mail') {
+        h += '<div style="font-size:12.5px;font-weight:700;margin:6px 0 4px">' + esc(t.chg) + '</div>';
+        h += '<div style="color:#c5d6e3;margin-bottom:8px">' + esc(t.chgp) + '</div>';
+        h += '<input id="accNewMail" type="email" autocomplete="email" placeholder="' + esc(t.newm) + '" style="' + INP + '"' + dis + '>';
+        h += '<input id="accPw" type="password" autocomplete="current-password" placeholder="' + esc(t.pw) + '" style="' + INP + '"' + dis + '>';
+        h += '<div id="accMsg" style="min-height:18px;color:#ff8a80;margin:4px 0 8px">' + esc(st.msg) + '</div>';
+        h += '<div style="display:flex;gap:8px;justify-content:flex-end">';
+        h += '<button id="accBack" type="button" style="' + BTN + '"' + dis + '>' + esc(t.back) + '</button>';
+        h += '<button id="accSend" type="button" style="padding:8px 14px;border:1px solid #2a4a68;border-radius:6px;background:#1e5a8a;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer"' + dis + '>' + esc(st.busy ? t.sending : t.send) + '</button></div>';
       } else {
-        h += '<div style="color:#c5d6e3;margin-bottom:8px">' + esc(t.p1) + '</div>';
-        h += '<div style="color:#c5d6e3;margin-bottom:6px">' + esc(t.p2) + '</div>';
-        h += '<input id="accPw" type="password" autocomplete="current-password" placeholder="' + esc(t.pw) + '" style="width:100%;box-sizing:border-box;padding:9px;border:1px solid #2a4a68;border-radius:6px;background:#0e1c28;color:#e8f0f5;font-size:13px;margin-bottom:8px"' + (st.busy ? ' disabled' : '') + '>';
+        h += '<div style="font-size:12.5px;font-weight:700;margin:6px 0 4px;color:#ff8a80">' + esc(t.h) + '</div>';
+        if (st.admin) {
+          h += '<div style="color:#c5d6e3;margin-bottom:12px">' + esc(t.admin) + '</div>';
+        } else {
+          h += '<div style="color:#c5d6e3;margin-bottom:8px">' + esc(t.p1) + '</div>';
+          h += '<div style="color:#c5d6e3;margin-bottom:6px">' + esc(t.p2) + '</div>';
+          h += '<input id="accPw" type="password" autocomplete="current-password" placeholder="' + esc(t.pw) + '" style="' + INP + '"' + dis + '>';
+        }
+        h += '<div id="accMsg" style="min-height:18px;color:#ff8a80;margin:4px 0 8px">' + esc(st.msg) + '</div>';
+        h += '<div style="display:flex;gap:8px;justify-content:flex-end">';
+        h += '<button id="accBack" type="button" style="' + BTN + '"' + dis + '>' + esc(st.admin ? t.back : t.cancel) + '</button>';
+        if (!st.admin) h += '<button id="accDel" type="button" style="padding:8px 14px;border:1px solid #c0392b;border-radius:6px;background:#c0392b;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer"' + dis + '>' + esc(st.busy ? t.wait : t.del) + '</button>';
+        h += '</div>';
       }
-      h += '<div id="accMsg" style="min-height:18px;color:#ff8a80;margin:4px 0 8px">' + esc(st.msg) + '</div>';
-      h += '<div style="display:flex;gap:8px;justify-content:flex-end">';
-      h += '<button id="accCancel" type="button" style="padding:8px 14px;border:1px solid #2a4a68;border-radius:6px;background:transparent;color:#e8f0f5;font-size:12.5px;cursor:pointer"' + (st.busy ? ' disabled' : '') + '>' + esc(st.admin ? t.close : t.cancel) + '</button>';
-      if (!st.admin) h += '<button id="accDel" type="button" style="padding:8px 14px;border:1px solid #c0392b;border-radius:6px;background:#c0392b;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer"' + (st.busy ? ' disabled' : '') + '>' + esc(st.busy ? t.wait : t.del) + '</button>';
-      h += '</div>';
     }
     h += '</div>';
     m.innerHTML = h;
-    var c = document.getElementById('accCancel'); if (c) c.addEventListener('click', function () { window.closeAccountModal(); });
-    var d = document.getElementById('accDel'); if (d) d.addEventListener('click', function () { doDelete(); });
+    function on(id, f) { var e = document.getElementById(id); if (e) e.addEventListener('click', f); }
+    on('accCancel', function () { window.closeAccountModal(); });
+    on('accGoMail', function () { st.view = 'mail'; st.msg = ''; st.ok = ''; render(); var p = document.getElementById('accNewMail'); if (p) p.focus(); });
+    on('accGoDel', function () { st.view = 'delete'; st.msg = ''; st.ok = ''; render(); var p = document.getElementById('accPw'); if (p) p.focus(); });
+    on('accBack', function () { st.view = 'home'; st.msg = ''; render(); });
+    on('accSend', function () { doChangeMail(); });
+    on('accDel', function () { doDelete(); });
     var p = document.getElementById('accPw');
-    if (p) p.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doDelete(); } });
+    if (p) p.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (st.view === 'mail') doChangeMail(); else doDelete(); } });
   }
 
   window.openAccountModal = async function () {
     var m = overlay();
-    st.open = true; st.loaded = false; st.busy = false; st.msg = ''; st.admin = false; st.email = '';
+    st.open = true; st.loaded = false; st.busy = false; st.msg = ''; st.ok = ''; st.view = 'home'; st.admin = false; st.email = '';
     m.style.display = 'flex'; render();
     try {
       var u = await _sb.auth.getUser(); var user = u && u.data && u.data.user;
@@ -10657,19 +10699,39 @@ authCheckState();
       st.admin = !!(pr && pr.data && pr.data.is_admin);
     } catch (e) {}
     st.loaded = true; render();
-    var p = document.getElementById('accPw'); if (p) p.focus();
   };
   window.closeAccountModal = function () {
     st.open = false; var m = document.getElementById('accountModal'); if (m) { m.style.display = 'none'; m.innerHTML = ''; }
   };
 
-  function setMsg(k) { st.msg = k ? T[L()][k] : ''; var e = document.getElementById('accMsg'); if (e) e.textContent = st.msg; }
-  function setBusy(b) { st.busy = b; var pw = (document.getElementById('accPw') || {}).value || ''; render(); var p = document.getElementById('accPw'); if (p) p.value = pw; }
+  function keep() { var o = {}; ['accPw', 'accNewMail'].forEach(function (id) { var e = document.getElementById(id); if (e) o[id] = e.value; }); return o; }
+  function restore(o) { Object.keys(o).forEach(function (id) { var e = document.getElementById(id); if (e) e.value = o[id]; }); }
+  function setBusy(b) { var k = keep(); st.busy = b; render(); restore(k); }
+
+  async function doChangeMail() {
+    if (st.busy) return;
+    var nm = ((document.getElementById('accNewMail') || {}).value || '').trim();
+    var pw = (document.getElementById('accPw') || {}).value || '';
+    var t = T[L()];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(nm)) { st.msg = t.bad; var k0 = keep(); render(); restore(k0); return; }
+    if (nm.toLowerCase() === String(st.email).toLowerCase()) { st.msg = t.same; var k1 = keep(); render(); restore(k1); return; }
+    if (!pw) { st.msg = t.need; var k2 = keep(); render(); restore(k2); return; }
+    st.msg = ''; setBusy(true);
+    try {
+      var s = await _sb.auth.signInWithPassword({ email: st.email, password: pw });
+      if (s && s.error) { st.busy = false; st.msg = T[L()].wrong; var k3 = keep(); render(); restore(k3); return; }
+      var r = await _sb.auth.updateUser({ email: nm }, { emailRedirectTo: 'https://www.thermosys.app/' });
+      if (r && r.error) { st.busy = false; st.msg = T[L()].mfail; var k4 = keep(); render(); restore(k4); return; }
+      st.busy = false; st.view = 'home'; st.msg = ''; st.ok = T[L()].sent; render();
+    } catch (e) {
+      st.busy = false; st.msg = T[L()].mfail; var k5 = keep(); render(); restore(k5);
+    }
+  }
 
   async function doDelete() {
     if (st.busy || st.admin) return;
     var pw = (document.getElementById('accPw') || {}).value || '';
-    if (!pw) { setMsg('need'); return; }
+    if (!pw) { st.msg = T[L()].need; var k0 = keep(); render(); restore(k0); return; }
     st.msg = ''; setBusy(true);
     try {
       var s = await _sb.auth.signInWithPassword({ email: st.email, password: pw });
@@ -10699,7 +10761,7 @@ authCheckState();
   setInterval(function () {
     if (!document.getElementById('accBtn')) addButton();
     btnLabel();
-    if (st.open && st.lang && st.lang !== L() && !st.busy) render();
+    if (st.open && st.lang && st.lang !== L() && !st.busy) { var k = keep(); render(); restore(k); }
   }, 500);
 })();
 </script>
