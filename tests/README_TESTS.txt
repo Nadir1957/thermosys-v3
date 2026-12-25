@@ -334,3 +334,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (22/12) compte_email_regression.js : bouton COMPTE, changement d adresse e-mail (mot de passe, confirmation par e-mail, FR/EN/ES) sans casser la suppression de compte.
 
 (25/12) desenfumage_libelles_regression.js : page DESENFUMAGE, presentation sans doublon, bouton CALCULER, legende NFPA 92 et alerte dans une seule langue.
+
+(25/12) desenfumage_doublons_regression.js : page DESENFUMAGE, fiches equipements sans description en double (FR/EN), en-tete du resultat dans une seule langue, traductions ES conservees.
