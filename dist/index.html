@@ -10553,6 +10553,76 @@ document.addEventListener('focus', function(e){ /* remote-nav-autoscroll */
 }, true);
 authCheckState();
 </script>
+<script id="attente-approbation-v1">
+/* THERMOSYS - Ecran "Compte en attente d approbation" : bouton de verification et controle automatique du statut (toutes les 30 secondes).
+   Ne fait que LIRE le statut du profil connecte (meme requete que l ecran de connexion) puis rappelle authCheckState() des que le compte n est plus en attente. */
+(function () {
+  if (window.__attenteApprob1) return; window.__attenteApprob1 = 1;
+  var T = {
+    fr: { btn: 'J’ai été approuvé : vérifier', busy: 'Vérification…', still: 'Votre compte n’est pas encore approuvé. Cette page vérifie automatiquement toutes les 30 secondes.', err: 'Vérification impossible pour le moment. Réessayez dans un instant.' },
+    en: { btn: 'I have been approved: check', busy: 'Checking…', still: 'Your account is not approved yet. This page checks automatically every 30 seconds.', err: 'Unable to check right now. Please try again in a moment.' },
+    es: { btn: 'Me han aprobado: comprobar', busy: 'Comprobando…', still: 'Su cuenta aún no está aprobada. Esta página comprueba automáticamente cada 30 segundos.', err: 'No se puede comprobar en este momento. Inténtelo de nuevo en un instante.' }
+  };
+  var busy = false;
+  function L() {
+    try { if (typeof window.authLang === 'function') { var l = window.authLang(); if (T[l]) return l; } } catch (e) {}
+    return (window.lang === 'fr') ? 'fr' : 'en';
+  }
+  function visible() {
+    var p = document.getElementById('authPending'), g = document.getElementById('authGate');
+    return !!(p && g && p.style.display !== 'none' && g.style.display !== 'none');
+  }
+  function ensure() {
+    var p = document.getElementById('authPending');
+    if (!p || document.getElementById('authPendingCheckBtn')) return;
+    var out = document.getElementById('authPendingLogoutBtn'); if (!out) return;
+    var b = document.createElement('button');
+    b.id = 'authPendingCheckBtn'; b.type = 'button';
+    b.style.cssText = 'width:100%;padding:9px;border:none;border-radius:6px;background:#1a3a5a;color:#fff;font-weight:600;font-size:12.5px;cursor:pointer;margin-bottom:8px';
+    b.onclick = function () { verifier(true); };
+    var m = document.createElement('div');
+    m.id = 'authPendingCheckMsg'; m.style.cssText = 'font-size:11.5px;color:#9ab5cc;margin-bottom:8px;display:none';
+    p.insertBefore(b, out); p.insertBefore(m, out);
+  }
+  function libelle() {
+    ensure();
+    var b = document.getElementById('authPendingCheckBtn'); if (!b) return;
+    var t = T[L()];
+    if (!busy && b.textContent !== t.btn) b.textContent = t.btn;
+    var m = document.getElementById('authPendingCheckMsg');
+    if (m && m.getAttribute('data-k') && m.style.display !== 'none') { var k = m.getAttribute('data-k'); if (m.textContent !== t[k]) m.textContent = t[k]; }
+  }
+  function dire(k) {
+    var m = document.getElementById('authPendingCheckMsg'); if (!m) return;
+    if (!k) { m.style.display = 'none'; m.removeAttribute('data-k'); return; }
+    m.setAttribute('data-k', k); m.textContent = T[L()][k]; m.style.display = 'block';
+  }
+  async function verifier(manuel) {
+    if (busy || !visible()) return;
+    busy = true;
+    var b = document.getElementById('authPendingCheckBtn');
+    if (manuel && b) { b.disabled = true; b.textContent = T[L()].busy; }
+    var suite = null;
+    try {
+      var s = await _sb.auth.getSession();
+      var session = s && s.data ? s.data.session : null;
+      if (!session) { suite = 'login'; }
+      else {
+        var r = await _sb.from('profiles').select('status').eq('id', session.user.id).single();
+        if (r.error || !r.data) { if (manuel) dire('err'); }
+        else if (r.data.status === 'approved' || r.data.status === 'disabled') { suite = 'etat'; }
+        else if (manuel) { dire('still'); }
+      }
+    } catch (e) { if (manuel) dire('err'); }
+    busy = false;
+    if (b) { b.disabled = false; b.textContent = T[L()].btn; }
+    if (suite) { dire(null); try { await authCheckState(); } catch (e) {} }
+  }
+  setInterval(function () { try { libelle(); } catch (e) {} }, 600);
+  setInterval(function () { try { if (visible() && document.visibilityState !== 'hidden') verifier(false); } catch (e) {} }, 30000);
+  document.addEventListener('visibilitychange', function () { try { if (document.visibilityState === 'visible' && visible()) verifier(false); } catch (e) {} });
+})();
+</script>
 <script id="compte-suppression-v1">
 /* THERMOSYS - Compte utilisateur : changement d'adresse e-mail et suppression du compte (bouton COMPTE + fenetre, confirmation par mot de passe)
    Suppression : fonction Supabase public.supprimer_mon_compte() (ne supprime que le compte connecte, refuse les administrateurs, efface en cascade profil et projets).
