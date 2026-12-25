@@ -342,3 +342,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) desenfumage_titres_regression.js : bouton Reset, symbole du bouton de verification, titres AIDE et MAINTENANCE dans les trois langues.
 
 (25/12) attente_approbation_regression.js : ecran Compte en attente d approbation : bouton de verification et controle automatique du statut toutes les 30 secondes (FR/EN/ES).
+
+(25/12) codes_impression_regression.js : page CODES : le tableau des codes defaut s imprime en entier, sans texte coupe a droite (retour a la ligne, colonnes Cause/Action et Equipement visibles).
