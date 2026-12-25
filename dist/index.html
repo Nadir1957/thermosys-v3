@@ -169,7 +169,7 @@
   function fill() {
     var e = document.getElementById('phdrSub'); if (!e) { return; }
     var en = (window.lang === 'en'), pg = document.querySelector('.page.active'), t = pg && pg.querySelector('.ptitle'), tt = '', i;
-    if (t) { for (i = 0; i < t.childNodes.length; i++) { if (t.childNodes[i].nodeType === 3) { tt += t.childNodes[i].textContent; } } tt = tt.replace(/\s+/g, ' ').trim(); }
+    if (t) { for (i = 0; i < t.childNodes.length; i++) { if (t.childNodes[i].nodeType === 3) { tt += t.childNodes[i].textContent; } } if (!/[A-Za-zÀ-ÿ]/.test(tt)) { var sp = t.querySelector('span') || t; tt = ''; for (i = 0; i < sp.childNodes.length; i++) { if (sp.childNodes[i].nodeType === 3) { tt += sp.childNodes[i].textContent; } } } tt = tt.replace(/\s+/g, ' ').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '').trim(); }
     e.textContent = (en ? ((window.I18N3&&I18N3.ov&&I18N3.ov()) ? 'Estación de trabajo de ingeniería HVAC' : 'HVAC engineering workstation') : 'Poste de travail génie climatique') + (tt ? ' — ' + tt : '') + ' — ' + new Date().toLocaleDateString(en ? ((window.I18N3&&I18N3.ov&&I18N3.ov()) ? 'es-ES' : 'en-GB') : 'fr-FR') + ' — www.thermosys.app';
   }
   window.addEventListener('beforeprint', fill);

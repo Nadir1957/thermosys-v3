@@ -336,3 +336,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) desenfumage_libelles_regression.js : page DESENFUMAGE, presentation sans doublon, bouton CALCULER, legende NFPA 92 et alerte dans une seule langue.
 
 (25/12) desenfumage_doublons_regression.js : page DESENFUMAGE, fiches equipements sans description en double (FR/EN), en-tete du resultat dans une seule langue, traductions ES conservees.
+
+(25/12) entete_impression_regression.js : en-tete d impression avec le nom du module (FR/EN/ES).
