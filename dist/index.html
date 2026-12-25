@@ -2277,8 +2277,7 @@ Oui, Thermosys est entièrement responsive et fonctionne sur smartphone, tablett
 <div class="panel" style="margin-bottom:10px">
 <div class="ph">&#128204; Présentation / Overview</div>
 <div style="font-size:12px;line-height:1.9;margin-top:8px;color:var(--ts)">
-Le désenfumage est une mesure de <b style="color:var(--ac)">sécurité incendie obligatoire</b> visant à extraire fumées et gaz chauds afin de faciliter l'évacuation des personnes et l'intervention des secours. Il est régi par des textes réglementaires stricts applicables en France, Algérie et à l'international.<br><br>
-<span style="font-style:italic;color:var(--tm)">Smoke extraction is a mandatory fire safety measure aimed at removing smoke and hot gases to facilitate evacuation and emergency response. It is governed by strict regulatory texts applicable in France, Algeria and internationally.</span>
+Le désenfumage est une mesure de <b style="color:var(--ac)">sécurité incendie obligatoire</b> visant à extraire fumées et gaz chauds afin de faciliter l'évacuation des personnes et l'intervention des secours. Il est régi par des textes réglementaires stricts applicables en France, Algérie et à l'international.
 </div>
 </div>
 
@@ -2456,7 +2455,7 @@ Le désenfumage est une mesure de <b style="color:var(--ac)">sécurité incendie
 </div>
 
 <div class="brow" style="margin-top:12px">
-  <button class="btn bp" onclick="calcDesenfumage()" style="font-size:12px">&#9881; CALCULER / CALCULATE</button>
+  <button class="btn bp" onclick="calcDesenfumage()" style="font-size:12px" data-fr="&#9881; CALCULER" data-en="&#9881; CALCULATE">&#9881; CALCULER</button>
   <button class="btn bs" onclick="resetDesenfumage()">&#128465; Reset</button>
 </div>
 <div id="dsf_result" style="margin-top:12px;display:none"></div>
@@ -2745,9 +2744,9 @@ Le désenfumage est une mesure de <b style="color:var(--ac)">sécurité incendie
     <div style="font-family:monospace;font-size:12px;color:var(--ac);margin:8px 0;text-shadow:var(--glow-ac)">Mp = 0.071 × Qc^(1/3) × z^(5/3) + 0.0018 × Qc</div>
     <div style="font-size:10.5px;color:var(--ts);line-height:1.8">
       Mp = Smoke mass / Masse de fumée (kg/s)<br>
-      Qc = 0.7 × Q : convective part of the fire HRR / part convective de la puissance du feu (kW)<br>
+      Qc = 0.7 × Q : <span data-fr="part convective de la puissance du feu (kW)" data-en="convective part of the fire HRR (kW)">part convective de la puissance du feu (kW)</span><br>
       z = Height above fire / Hauteur au-dessus foyer (m)<br>
-      Flame zone / Zone de flamme (z &lt; zl = 0.166 × Qc^0.4) : Mp = 0.032 × Qc^(3/5) × z<br>
+      <span data-fr="Zone de flamme" data-en="Flame zone">Zone de flamme</span> (z &lt; zl = 0.166 × Qc^0.4)<span data-fr=" :" data-en=":"> :</span> Mp = 0.032 × Qc^(3/5) × z<br>
       Applicable: atria and large volumes / grands volumes
     </div>
   </div>
@@ -2815,7 +2814,7 @@ function calcDesenfumage() {
   var s = parseFloat(document.getElementById('dsf_surface').value) || 0;
   var h = parseFloat(document.getElementById('dsf_hauteur').value) || 0;
   if (s <= 0 || h <= 0) {
-    alert((window.I18N3&&I18N3.ov&&I18N3.ov())?'Introduzca la superficie y la altura.':'Veuillez saisir la superficie et la hauteur / Please enter area and height');
+    alert((window.I18N3&&I18N3.ov&&I18N3.ov())?'Introduzca la superficie y la altura.':(window.lang==='en'?'Please enter the area and the height.':'Veuillez saisir la superficie et la hauteur.'));
     return;
   }
   if (_dsfMode === 1) _calcIT246(s, h);
@@ -21216,7 +21215,7 @@ I.rx=function(k,m){
 </script>
 <script id="lang-es-fix-v5">
 (window.I18N3=window.I18N3||{dict:{}});
-(function(){var D={"It centralizes in a single tool the technical resources, calculators and reference data":"Centraliza en una sola herramienta los recursos técnicos, las calculadoras y los datos de referencia","essential to the daily work of technicians, engineers and HVAC consulting firms.":"esenciales para el trabajo diario de técnicos, ingenieros y consultoras de climatización.","Laminar flow: water 20 °C, Ø 20 mm, 0.05 m³/h, 100 m (Re ≈ 880)":"Flujo laminar: agua a 20 °C, Ø 20 mm, 0,05 m³/h, 100 m (Re ≈ 880)","Specific heat of dates above freezing (ASHRAE: 2.31 kJ/kg·K)":"Calor específico de los dátiles por encima de la congelación (ASHRAE: 2,31 kJ/kg·K)","Specific heat of garlic below freezing (ASHRAE: 2.19 kJ/kg·K)":"Calor específico del ajo por debajo de la congelación (ASHRAE: 2,19 kJ/kg·K)","Specific heat of pear below freezing (ASHRAE: 2.06 kJ/kg·K)":"Calor específico de la pera por debajo de la congelación (ASHRAE: 2,06 kJ/kg·K)","≈ 0.35 to 0.70 V":"≈ 0,35 a 0,70 V","Qc = 0.7 \u00d7 Q : convective part of the fire HRR":"Qc = 0,7 \u00d7 Q : parte convectiva de la potencia del fuego (HRR)","(based on Hisense technology, Condor manufacturing partner since 2022)":"(basado en la tecnología Hisense, socio de fabricación de Condor desde 2022)","No manufacturer table is shown: the settings depend on each valve model. Read them on the manufacturer’s chart.":"No se muestra ninguna tabla del fabricante: los escalones dependen de cada modelo de válvula. Léalos en el ábaco del fabricante.","Algeria — to be confirmed":"Argelia — por confirmar","Algérie — à confirmer":"Argelia — por confirmar"};
+(function(){var D={"It centralizes in a single tool the technical resources, calculators and reference data":"Centraliza en una sola herramienta los recursos técnicos, las calculadoras y los datos de referencia","essential to the daily work of technicians, engineers and HVAC consulting firms.":"esenciales para el trabajo diario de técnicos, ingenieros y consultoras de climatización.","Laminar flow: water 20 °C, Ø 20 mm, 0.05 m³/h, 100 m (Re ≈ 880)":"Flujo laminar: agua a 20 °C, Ø 20 mm, 0,05 m³/h, 100 m (Re ≈ 880)","Specific heat of dates above freezing (ASHRAE: 2.31 kJ/kg·K)":"Calor específico de los dátiles por encima de la congelación (ASHRAE: 2,31 kJ/kg·K)","Specific heat of garlic below freezing (ASHRAE: 2.19 kJ/kg·K)":"Calor específico del ajo por debajo de la congelación (ASHRAE: 2,19 kJ/kg·K)","Specific heat of pear below freezing (ASHRAE: 2.06 kJ/kg·K)":"Calor específico de la pera por debajo de la congelación (ASHRAE: 2,06 kJ/kg·K)","≈ 0.35 to 0.70 V":"≈ 0,35 a 0,70 V","convective part of the fire HRR (kW)":"parte convectiva de la potencia del fuego, HRR (kW)","Flame zone":"Zona de llama","⚙ CALCULATE":"⚙ CALCULAR","Qc = 0.7 \u00d7 Q : convective part of the fire HRR":"Qc = 0,7 \u00d7 Q : parte convectiva de la potencia del fuego (HRR)","(based on Hisense technology, Condor manufacturing partner since 2022)":"(basado en la tecnología Hisense, socio de fabricación de Condor desde 2022)","No manufacturer table is shown: the settings depend on each valve model. Read them on the manufacturer’s chart.":"No se muestra ninguna tabla del fabricante: los escalones dependen de cada modelo de válvula. Léalos en el ábaco del fabricante.","Algeria — to be confirmed":"Argelia — por confirmar","Algérie — à confirmer":"Argelia — por confirmar"};
 try{ if(window.I18N3&&window.I18N3.add){ window.I18N3.add("es",D); var __r=function(){ if(window.I18N3.mlRules&&window.I18N3.mlRules.unshift&&!window.__vnClapetEs){ window.__vnClapetEs=1; window.I18N3.mlRules.unshift(function(k){ var m=/^Clapet d’air \(pas vanne d’eau\) — (.+)$/.exec(k); return m?('Compuerta de aire (no es válvula de agua) — '+m[1]):null; }); window.I18N3.add('es',{}); } }; if(document.readyState==='complete'){ __r(); } else { window.addEventListener('load',function(){ setTimeout(__r,0); }); } } }catch(e){}
 })();
 </script>
