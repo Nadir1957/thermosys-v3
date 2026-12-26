@@ -348,3 +348,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) obd_bluetooth_retrait_regression.js : pages OBD et Bluetooth et fonctions OBD/BLE retires du fichier (boutons de menu masques conserves)
 
 (25/12) codes_aucun_resultat_regression.js : message aucun code trouve traduit en FR, EN et ES
+
+(26/12) ocr_quota_regression.js : OCR : quota journalier persistant par compte (administrateurs exemptes, echec ferme), corps de requete verifie, erreurs generiques sans message interne, messages 400/500/503 affiches par la page, api\ocr.js et dist\api\ocr.js identiques.

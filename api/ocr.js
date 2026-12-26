@@ -14,6 +14,27 @@ const RATE_MAX = 40;            // demandes max par utilisateur
 const RATE_WINDOW_MS = 600000;  // par fenetre de 10 minutes
 const MAX_IMAGE_CHARS = 8000000;
 const _rate = new Map();
+// THERMOSYS_OCR_QUOTA_V2 : quota journalier persistant par compte (table ocr_usage, fonction Supabase consommer_quota_ocr)
+const _dm = parseInt(process.env.OCR_DAILY_MAX, 10);
+const DAILY_MAX = (_dm >= 1 && _dm <= 5000) ? _dm : 100;
+
+function supaRpc(fn, args, token) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify(args || {});
+    const r = https.request({
+      hostname: SUPABASE_HOST, port: 443, path: '/rest/v1/rpc/' + fn, method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }
+    }, (rs) => {
+      let d = '';
+      rs.on('data', ch => d += ch);
+      rs.on('end', () => { try { resolve({ status: rs.statusCode, json: JSON.parse(d) }); } catch (e) { resolve({ status: rs.statusCode, json: null }); } });
+    });
+    r.setTimeout(8000, () => r.destroy(new Error('timeout')));
+    r.on('error', reject);
+    r.write(body);
+    r.end();
+  });
+}
 
 function supaGet(p, token) {
   return new Promise((resolve, reject) => {
@@ -76,15 +97,33 @@ export default async function handler(req, res) {
 
     const aiKey = process.env.GEMINI_API_KEY;
     if (!aiKey)
-      return res.status(500).json({ error: 'GEMINI_API_KEY manquante dans les variables Vercel.' });
+      return (console.error('[THERMOSYS OCR] GEMINI_API_KEY manquante'), res.status(500).json({ error: 'Service OCR non disponible, réessayez plus tard / OCR service unavailable, try again later / Servicio OCR no disponible, inténtelo más tarde.', code: 'ocr_config' }));
 
     // ── Récupération des données ───────────────────────────────────
+    if (!req.body || typeof req.body !== 'object')
+      return res.status(400).json({ error: 'Requête invalide / Invalid request / Solicitud no válida.' });
     const { imageBase64, mimeType, mode, lang } = req.body;
     if (req.body && typeof (req.body.imageBase64 || req.body.image) === 'string' && (req.body.imageBase64 || req.body.image).length > MAX_IMAGE_CHARS)
       return res.status(413).json({ error: 'Image trop volumineuse / Image too large / Imagen demasiado grande.' });
     const rawImage = imageBase64 || req.body.image;
     if (!rawImage)
       return res.status(400).json({ error: 'Aucune donnée image reçue.' });
+
+    if (typeof rawImage !== 'string')
+      return res.status(400).json({ error: 'Requête invalide / Invalid request / Solicitud no válida.' });
+
+    // THERMOSYS_OCR_QUOTA_V2 : quota journalier par compte (les administrateurs en sont exemptes)
+    if (row.is_admin !== true) {
+      let q;
+      try { q = await supaRpc('consommer_quota_ocr', { p_max: DAILY_MAX }, token); }
+      catch (e) { return res.status(503).json({ error: 'Verification du quota indisponible. Reessayez / Verificación de la cuota no disponible, inténtelo de nuevo.', code: 'quota_unavailable' }); }
+      if (q.status !== 200 || typeof q.json !== 'boolean') {
+        console.error('[THERMOSYS OCR] quota indisponible, statut ' + q.status);
+        return res.status(503).json({ error: 'Verification du quota indisponible. Reessayez / Verificación de la cuota no disponible, inténtelo de nuevo.', code: 'quota_unavailable' });
+      }
+      if (q.json === false)
+        return res.status(429).json({ error: 'Limite journalière de votre compte atteinte (' + DAILY_MAX + ' analyses par jour), réessayez demain / Daily limit for your account reached (' + DAILY_MAX + ' analyses per day), try again tomorrow / Límite diario de su cuenta alcanzado (' + DAILY_MAX + ' análisis por día), inténtelo mañana.', code: 'quota_user_daily' });
+    }
 
     const base64Input = rawImage.includes(',') ? rawImage.split(',')[1] : rawImage;
     const inputBuffer = Buffer.from(base64Input, 'base64');
@@ -301,7 +340,7 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error('[THERMOSYS OCR] Error:', error.message);
-    return res.status(500).json({ error: error.message });
+    return res.status(500).json({ error: 'Erreur du service OCR, réessayez / OCR service error, try again / Error del servicio OCR, inténtelo de nuevo.', code: 'ocr_error' });
   }
 }
 
