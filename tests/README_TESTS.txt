@@ -354,3 +354,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) desenfumage_algerie_regression.js : titre de la boite Algerie a confirmer traduit en EN (data-en) sans toucher FR ni ES.
 
 (26/12) vercel_en_tetes_regression.js : dist\vercel.json : Permissions-Policy sans Bluetooth, Content-Security-Policy prudente (frame-ancestors, base-uri, object-src, form-action), routes et build OCR inchanges.
+
+(25/12) textes_comparaisons_regression.js : les textes ASHRAE 140 et PSYCHRO disent ce qui a ete mesure (27 sur 28 dans la fourchette ; 0,7 pour cent au plus).
