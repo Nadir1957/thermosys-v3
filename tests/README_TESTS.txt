@@ -352,3 +352,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (26/12) ocr_quota_regression.js : OCR : quota journalier persistant par compte (administrateurs exemptes, echec ferme), corps de requete verifie, erreurs generiques sans message interne, messages 400/500/503 affiches par la page, api\ocr.js et dist\api\ocr.js identiques.
 
 (25/12) desenfumage_algerie_regression.js : titre de la boite Algerie a confirmer traduit en EN (data-en) sans toucher FR ni ES.
+
+(26/12) vercel_en_tetes_regression.js : dist\vercel.json : Permissions-Policy sans Bluetooth, Content-Security-Policy prudente (frame-ancestors, base-uri, object-src, form-action), routes et build OCR inchanges.
