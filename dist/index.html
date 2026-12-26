@@ -369,25 +369,7 @@
 <div class="blog" id="histLog"><div class="ll"><span class="lt">--:--</span><span class="ls i" id="t_hist_init">Thermosys v3 initialise</span></div></div></div>
 </div>
 
-<!-- OBD -->
-<div class="page" id="pg-obd" data-hidden-v1="obd" style="display:none!important">
-<div class="ptitle"><span id="t_obd_title" data-fr="DIAGNOSTIC OBD HVAC" data-en="OBD HVAC DIAGNOSTIC">DIAGNOSTIC OBD HVAC</span></div>
-<div class="g2">
-<div class="panel" style="border-color:var(--wn)">
-  <div class="ph" style="color:var(--wn)" id="t_obd_conn" data-fr="⚠ MATÉRIEL REQUIS — CONNEXION OBD" data-en="⚠ HARDWARE REQUIRED — OBD CONNECTION">⚠ MATÉRIEL REQUIS — CONNEXION OBD</div>
-  <div id="obd-hw-block" style="background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.25);border-radius:var(--r);padding:10px 14px;margin-bottom:10px;font-size:11px;line-height:1.7;color:var(--ts)">
-    <div style="font-weight:700;color:var(--wn);margin-bottom:6px">🔌 OBD-II interface required:</div>
-    <div>• <b>ELM327 Bluetooth/WiFi</b> — Compatible Android/iOS (recommandé)</div>
-    <div>• <b>HS-OBD HVAC</b> — Interface RS-232 ou USB vers port série</div>
-    <div>• <b>Connexion préalable</b> : Associer l'adaptateur dans les paramètres Bluetooth ou WiFi de votre appareil, puis revenir ici</div>
-    <div style="margin-top:6px;padding:5px 8px;background:rgba(0,229,255,.06);border-radius:4px;color:var(--ac);font-size:10.5px">ℹ️ Ce module est opérationnel avec le matériel adapté. Il lit les paramètres HP/BP, températures et codes défauts en temps réel.</div>
-  </div>
-  <div class="frow"><select class="fsel" id="obdPort"><option id="t_obd_sel" data-fr="Sélectionner port..." data-en="Select port...">Sélectionner port...</option></select><button class="btn bp" onclick="obdConnect()" id="t_obd_connect_btn" data-fr="Connecter" data-en="Connect">Connecter</button></div>
-  <div class="blog" id="obdLog" style="margin-top:6px"><div class="ll"><span class="lt">--</span><span class="ls i" id="t_obd_wait" data-fr="En attente interface OBD..." data-en="Waiting for OBD interface...">En attente interface OBD...</span></div></div>
-</div>
-<div class="panel"><div class="ph" id="t_obd_scan_h" data-fr="DIAGNOSTIC RAPIDE" data-en="QUICK DIAGNOSTIC">DIAGNOSTIC RAPIDE</div>
-<div class="brow"><button class="btn bp" onclick="obdScan('HP')" id="t_obd_hp" data-fr="HP Système" data-en="HP System">HP Système</button><button class="btn bp" onclick="obdScan('BP')" id="t_obd_bp" data-fr="BP Système" data-en="BP System">BP Système</button><button class="btn bp" onclick="obdScan('temp')" id="t_obd_temp" data-fr="Températures" data-en="Temperatures">Températures</button><button class="btn bk" onclick="runDiag()" id="t_obd_diag" data-fr="Diagnostic complet" data-en="Full diagnostic">Diagnostic complet</button></div>
-</div></div></div>
+<!-- OBD : module retire (aucun materiel connecte) -->
 
 <!-- FLUIDES -->
 <div class="page" id="pg-fluides">
@@ -532,25 +514,7 @@
 <div class="ai-panel" id="aiOutput2"><span style="color:var(--tm)" id="t_ocr_wait" data-fr="Charger un document pour commencer l'analyse Gemini..." data-en="Load a document to start the Gemini analysis...">Charger un document pour commencer l'analyse Gemini...</span></div>
 </div></div></div>
 
-<!-- BLUETOOTH -->
-<div class="page" id="pg-bluetooth" data-hidden-v1="bluetooth" style="display:none!important">
-<div class="ptitle"><span id="t_bt_title">BLUETOOTH HVAC</span></div>
-<div class="g2">
-<div class="panel" style="border-color:var(--wn)">
-  <div class="ph" style="color:var(--wn)" id="t_bt_scan_h" data-fr="⚠ MATÉRIEL REQUIS — BLUETOOTH HVAC" data-en="⚠ HARDWARE REQUIRED — BLUETOOTH HVAC">⚠ MATÉRIEL REQUIS — BLUETOOTH HVAC</div>
-  <div id="bt-hw-block" style="background:rgba(255,140,0,.07);border:1px solid rgba(255,140,0,.25);border-radius:var(--r);padding:10px 14px;margin-bottom:10px;font-size:11px;line-height:1.7;color:var(--ts)">
-    <div style="font-weight:700;color:var(--wn);margin-bottom:6px">📡 Bluetooth sensors required:</div>
-    <div>• <b>Testo 550s / 557s</b> — Manifold digital Bluetooth (Testo Smart App)</div>
-    <div>• <b>Fieldpiece JL3KH6</b> — Capteurs de pression/température BLE</div>
-    <div>• <b>Tout capteur BLE GATT</b> — Service UUID température ou pression standard</div>
-    <div style="margin-top:6px;padding:5px 8px;background:rgba(0,229,255,.06);border-radius:4px;color:var(--ac);font-size:10.5px">ℹ️ Nécessite un navigateur compatible Web Bluetooth (Chrome/Edge v56+). Non disponible sur Firefox et Safari.</div>
-  </div>
-  <div class="brow"><button class="btn bp" onclick="btScan()" id="t_bt_scan" data-fr="🔍 Scanner" data-en="🔍 Scan">🔍 Scanner</button><button class="btn bs" onclick="btDisconnect()" id="t_bt_disc" data-fr="Déconnecter" data-en="Disconnect">Déconnecter</button></div>
-  <div class="blog" id="btLog" style="margin-top:6px"><div class="ll"><span class="lt">--</span><span class="ls i" id="t_bt_wait" data-fr="En attente scan Bluetooth..." data-en="Waiting for Bluetooth scan...">En attente scan Bluetooth...</span></div></div>
-</div>
-<div class="panel"><div class="ph" id="t_bt_data" data-fr="DONNEES TEMPS REEL" data-en="REAL-TIME DATA">DONNEES TEMPS REEL</div>
-<div class="g2"><div class="sc"><div class="sc-l" id="t_bt_temp">TEMPERATURE</div><div class="sc-v" id="btTemp">--</div><div class="sc-s">deg C</div></div><div class="sc"><div class="sc-l" id="t_bt_press" data-fr="PRESSION" data-en="PRESSURE">PRESSION</div><div class="sc-v" id="btPress">--</div><div class="sc-s">bar</div></div></div>
-</div></div></div>
+<!-- BLUETOOTH : module retire (aucun materiel connecte) -->
 
 <!-- CONVERT -->
 <div class="page" id="pg-convert">
@@ -4693,34 +4657,7 @@ function addObdLog(msg, type) {
   log.appendChild(d); log.scrollTop=log.scrollHeight;
 }
 
-function obdConnect() {
-  addObdLog((lang==='fr'?'Connexion interface OBD-II...':'Connecting to OBD-II interface...'),'i');
-  setTimeout(function(){
-    addObdLog((lang==='fr'?'Interface ELM327 / HS-OBD — Connecter via Bluetooth ou WiFi depuis les paramètres du téléphone':'ELM327 / HS-OBD interface — Connect via Bluetooth or WiFi from your phone settings'),'w');
-    addObdLog((lang==='fr'?'Port série disponible: COM3 (Windows) / /dev/rfcomm0 (Linux)':'Available serial port: COM3 (Windows) / /dev/rfcomm0 (Linux)'),'i');
-  }, 600);
-}
-
-function obdScan(type) {
-  var labels = {HP:(lang==='fr'?'Haute Pression (HP)':'High Pressure (HP)'), BP:(lang==='fr'?'Basse Pression (BP)':'Low Pressure (BP)'), temp:(lang==='fr'?'Températures':'Temperatures')};
-  addObdLog('Scan '+(labels[type]||type)+'...','i');
-  setTimeout(function(){
-    if (type==='HP')   { addObdLog('HP = 28.5 bar (ref. R410A: 24-32 bar ✓)','s'); addObdLog((lang==='fr'?'Pressostat HP: seuil = 42 bar — OK':'HP pressure switch: threshold = 42 bar — OK'),'s'); }
-    else if (type==='BP') { addObdLog('BP = 8.2 bar (ref. R410A: 7-11 bar ✓)','s'); addObdLog((lang==='fr'?'Pressostat BP: seuil = 2.5 bar — OK':'BP pressure switch: threshold = 2.5 bar — OK'),'s'); }
-    else if (type==='temp'){ addObdLog((lang==='fr'?'T° aspiration: 8°C ✓':'Suction T°: 8°C ✓'),'s'); addObdLog((lang==='fr'?'T° condensation: 42°C ✓':'Condensing T°: 42°C ✓'),'s'); addObdLog((lang==='fr'?'T° ambiante: 32°C':'Ambient T°: 32°C'),'i'); }
-    addObdLog('Scan '+type+(lang==='fr'?' terminé':' complete'),'s');
-  }, 900);
-}
-
-function runDiag() {
-  addObdLog((lang==='fr'?'Diagnostic complet en cours...':'Full diagnostic in progress...'),'i');
-  ['HP','BP','temp'].forEach(function(t){ obdScan(t); });
-  setTimeout(function(){
-    addObdLog((lang==='fr'?'Aucun code défaut DTC détecté':'No DTC fault code detected'),'s');
-    addObdLog((lang==='fr'?'Système HVAC opérationnel ✓':'HVAC system operational ✓'),'s');
-  }, 2500);
-  logHist(lang==='fr'?'OBD: diagnostic complet':'OBD: full diagnostic');
-}
+// modules OBD : fonctions de demonstration retirees
 
 // ── BLUETOOTH ─────────────────────────────────────────────────
 function addBTLog(msg, type) {
@@ -4731,34 +4668,7 @@ function addBTLog(msg, type) {
   log.appendChild(d); log.scrollTop=log.scrollHeight;
 }
 
-async function btScan() {
-  if (!navigator.bluetooth) {
-    addBTLog((lang==='fr'?'ERREUR: Web Bluetooth non disponible — Utilisez Chrome/Edge sur HTTPS':'ERROR: Web Bluetooth unavailable — Use Chrome/Edge over HTTPS'),'e');
-    showToast((lang==='fr'?'Web Bluetooth non supporté sur ce navigateur':'Web Bluetooth not supported in this browser'),'e'); return;
-  }
-  addBTLog((lang==='fr'?'Démarrage scan BLE...':'Starting BLE scan...'),'i');
-  try {
-    var dev = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-      optionalServices:['0000ffe0-0000-1000-8000-00805f9b34fb','6e400001-b5a3-f393-e0a9-e50e24dcca9e','generic_access']
-    });
-    btDev = dev;
-    addBTLog((lang==='fr'?'Périphérique: ':'Device: ')+(dev.name||(lang==='fr'?'Inconnu':'Unknown')),'s');
-    dev.addEventListener('gattserverdisconnected', function(){ addBTLog((lang==='fr'?'Déconnecté':'Disconnected'),'w'); btDev=null; });
-    await dev.gatt.connect();
-    addBTLog((lang==='fr'?'GATT connecté ✓':'GATT connected ✓'),'s');
-    showToast((lang==='fr'?'BT connecté: ':'BT connected: ')+(dev.name||'BLE'),'s');
-    logHist((lang==='fr'?'BT connecté: ':'BT connected: ')+(dev.name||'BLE'));
-  } catch(err) {
-    if (err.name!=='NotFoundError') { addBTLog((lang==='fr'?'Erreur: ':'Error: ')+err.message,'e'); showToast('BT: '+err.message.substring(0,40),'e'); }
-    else addBTLog((lang==='fr'?'Scan annulé':'Scan cancelled'),'w');
-  }
-}
-
-function btDisconnect() {
-  if (btDev && btDev.gatt && btDev.gatt.connected) { btDev.gatt.disconnect(); addBTLog((lang==='fr'?'Déconnexion...':'Disconnecting...'),'w'); }
-  else addBTLog((lang==='fr'?'Aucun périphérique connecté':'No device connected'),'w');
-}
+// modules Bluetooth : fonctions de scan retirees
 
 // ── VOCAL ─────────────────────────────────────────────────────
 function voiceReport() {
