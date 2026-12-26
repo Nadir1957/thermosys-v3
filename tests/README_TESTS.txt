@@ -346,3 +346,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) codes_impression_regression.js : page CODES : le tableau des codes defaut s imprime en entier, sans texte coupe a droite (retour a la ligne, colonnes Cause/Action et Equipement visibles).
 
 (25/12) obd_bluetooth_retrait_regression.js : pages OBD et Bluetooth et fonctions OBD/BLE retires du fichier (boutons de menu masques conserves)
+
+(25/12) codes_aucun_resultat_regression.js : message aucun code trouve traduit en FR, EN et ES
