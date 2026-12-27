@@ -360,3 +360,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (27/12) mesh_epanet_regression.js : le solveur du reseau maille est compare a EPANET (20 reseaux boucles, debits EPANET figes) ; ecart sur les debits inferieur a 0,001 pour cent du debit maximum ; le test echoue si le calcul est modifie.
 
 (25/12) aide_textes_regression.js : l Aide dit que les erreurs volontaires montrent (et non prouvent) que les tests detectent les fautes ; accent de Verification corrige en FR.
+
+(27/12) holzkirchen_textes_regression.js : texte Holzkirchen sans chiffres non reproductibles, texte vocal horaire corrige, source des donnees citee (DOI, CC BY 4.0); accueil_comparaisons_regression.js mis a jour
