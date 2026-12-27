@@ -358,3 +358,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) textes_comparaisons_regression.js : les textes ASHRAE 140 et PSYCHRO disent ce qui a ete mesure (27 sur 28 dans la fourchette ; 0,7 pour cent au plus).
 
 (27/12) mesh_epanet_regression.js : le solveur du reseau maille est compare a EPANET (20 reseaux boucles, debits EPANET figes) ; ecart sur les debits inferieur a 0,001 pour cent du debit maximum ; le test echoue si le calcul est modifie.
+
+(25/12) aide_textes_regression.js : l Aide dit que les erreurs volontaires montrent (et non prouvent) que les tests detectent les fautes ; accent de Verification corrige en FR.
