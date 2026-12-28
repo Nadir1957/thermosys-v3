@@ -364,3 +364,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (27/12) holzkirchen_textes_regression.js : texte Holzkirchen sans chiffres non reproductibles, texte vocal horaire corrige, source des donnees citee (DOI, CC BY 4.0); accueil_comparaisons_regression.js mis a jour
 
 (28/12) air_loi_9groupes_regression.js : texte loi a capacite variable sans moyenne non tracable (9 groupes), FR EN ES; airtraitement_notes_regression.js mis a jour
+
+(28/12) airtreat_ecart_texte_regression.js : ecart psychrometrie 0,7 % (reel 0,617 %) dans le tableau des sources du module TRAITEMENT D AIR, FR EN ES
