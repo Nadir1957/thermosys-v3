@@ -362,3 +362,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (25/12) aide_textes_regression.js : l Aide dit que les erreurs volontaires montrent (et non prouvent) que les tests detectent les fautes ; accent de Verification corrige en FR.
 
 (27/12) holzkirchen_textes_regression.js : texte Holzkirchen sans chiffres non reproductibles, texte vocal horaire corrige, source des donnees citee (DOI, CC BY 4.0); accueil_comparaisons_regression.js mis a jour
+
+(28/12) air_loi_9groupes_regression.js : texte loi a capacite variable sans moyenne non tracable (9 groupes), FR EN ES; airtraitement_notes_regression.js mis a jour
