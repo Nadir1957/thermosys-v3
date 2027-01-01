@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 const MUTSRC = process.argv[2] === '--mut' ? fs.readFileSync(0, 'utf8') : null;
 const file = (!MUTSRC && process.argv[2]) || path.join('dist', 'index.html');
 const html0 = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-const TXT = {"FR1": "⚠ Silencieux : seule la perte de charge est prise en compte ; l’atténuation acoustique n’est pas calculée. Vérifiez le bruit avec les données du constructeur.", "EN1": "⚠ Silencer: only the pressure drop is taken into account; acoustic attenuation is not calculated. Check the noise with the manufacturer’s data.", "ES1": "⚠ Silenciador: solo se tiene en cuenta la pérdida de carga; la atenuación acústica no se calcula. Compruebe el ruido con los datos del fabricante.", "FR2": "Vérification de la loi à capacité variable : comparée à une seule unité à deux étages (Carrier 50VR-A36), l’écart est de −7 % à +1 %. Sous 25 % de charge, elle n’est pas vérifiée. L’énergie annuelle est une estimation de pré-dimensionnement : ne l’utilisez pas seule pour un calcul de rentabilité.", "EN2": "Check of the variable-capacity law: compared with a single two-stage unit (Carrier 50VR-A36), the deviation is −7 % to +1 %. Below 25 % load it is not verified. The annual energy is a preliminary-sizing estimate: do not use it alone for a profitability calculation.", "ES2": "Verificación de la ley de capacidad variable: comparada con una sola unidad de dos etapas (Carrier 50VR-A36), la desviación es de −7 % a +1 %. Por debajo del 25 % de carga no está verificada. La energía anual es una estimación de predimensionado: no la utilice sola para un cálculo de rentabilidad."};
+const TXT = {"FR1": "⚠ Silencieux : seule la perte de charge est prise en compte ; l’atténuation acoustique n’est pas calculée. Vérifiez le bruit avec les données du constructeur.", "EN1": "⚠ Silencer: only the pressure drop is taken into account; acoustic attenuation is not calculated. Check the noise with the manufacturer’s data.", "ES1": "⚠ Silenciador: solo se tiene en cuenta la pérdida de carga; la atenuación acústica no se calcula. Compruebe el ruido con los datos del fabricante.", "FR2": "Vérification de la loi à capacité variable : comparée à une seule unité à deux étages (Carrier 50VR-A36), l’écart est de −8 % à +2 % (étage bas, air extérieur de 29 à 46 °C, fiche produit publique). Sous 25 % de charge, elle n’est pas vérifiée. L’énergie annuelle est une estimation de pré-dimensionnement : ne l’utilisez pas seule pour un calcul de rentabilité.", "EN2": "Check of the variable-capacity law: compared with a single two-stage unit (Carrier 50VR-A36), the deviation is −8 % to +2 % (low stage, outdoor air 29 to 46 °C, public product data sheet). Below 25 % load it is not verified. The annual energy is a preliminary-sizing estimate: do not use it alone for a profitability calculation.", "ES2": "Verificación de la ley de capacidad variable: comparada con una sola unidad de dos etapas (Carrier 50VR-A36), la desviación es de −8 % a +2 % (etapa baja, aire exterior de 29 a 46 °C, ficha de producto pública). Por debajo del 25 % de carga no está verificada. La energía anual es una estimación de predimensionado: no la utilice sola para un cálculo de rentabilidad."};
 function suite(h) {
   const f = [], ok = (c, m) => { if (!c) f.push(m); };
   const a = h.indexOf('<script id="airtreat-module">'), b = h.indexOf('</script>', a), mod = a < 0 ? '' : h.slice(a, b);
@@ -20,11 +20,11 @@ function suite(h) {
   const iC = mod.indexOf("sel('copVar', COPV, 'no')"), iN2 = mod.indexOf('data-cfr="' + TXT.FR2);
   ok(iC > 0 && iC < iN2 && iN2 - iC < 2500, 'note de la loi placee sous le choix du COP du groupe froid');
   /* 3. chiffres */
-  ok(!/9 groupes/.test(TXT.FR2) && /seule unité/.test(TXT.FR2) && /−7 % à \+1 %/.test(TXT.FR2) && /25 % de charge/.test(TXT.FR2), 'chiffres FR (9 groupes, 6 %, -7 a +1 %, 25 %)');
-  ok(!/9 manufacturer/.test(TXT.EN2) && /single two-stage/.test(TXT.EN2) && /−7 % to \+1 %/.test(TXT.EN2) && /25 % load/.test(TXT.EN2), 'chiffres EN');
-  ok(!/9 enfriadoras/.test(TXT.ES2) && /sola unidad/.test(TXT.ES2) && /−7 % a \+1 %/.test(TXT.ES2) && /25 % de carga/.test(TXT.ES2), 'chiffres ES');
+  ok(!/9 groupes/.test(TXT.FR2) && /seule unité/.test(TXT.FR2) && /−8 % à \+2 %/.test(TXT.FR2) && /25 % de charge/.test(TXT.FR2), 'chiffres FR (9 groupes, 6 %, -7 a +1 %, 25 %)');
+  ok(!/9 manufacturer/.test(TXT.EN2) && /single two-stage/.test(TXT.EN2) && /−8 % to \+2 %/.test(TXT.EN2) && /25 % load/.test(TXT.EN2), 'chiffres EN');
+  ok(!/9 enfriadoras/.test(TXT.ES2) && /sola unidad/.test(TXT.ES2) && /−8 % a \+2 %/.test(TXT.ES2) && /25 % de carga/.test(TXT.ES2), 'chiffres ES');
   /* 4. coherence avec le texte de verification existant (limites du module) */
-  ok(h.indexOf('ESEER/COP relevé') < 0 && h.indexOf('un écart de −7 % à +1 %') >= 0 && h.indexOf('Sous 25 % de charge, la loi à capacité variable reste non vérifiée') >= 0, 'chiffres identiques a ceux des limites du module');
+  ok(h.indexOf('ESEER/COP relevé') < 0 && h.indexOf('un écart de −8 % à +2 %') >= 0 && h.indexOf('Sous 25 % de charge, la loi à capacité variable reste non vérifiée') >= 0, 'chiffres identiques a ceux des limites du module');
   /* 5. traductions espagnoles : cle = texte anglais exact */
   const dict = k => { const i = h.indexOf('"' + k + '": "'); if (i < 0) return null; const s = i + k.length + 5, e = h.indexOf('",', s); return h.slice(s, e); };
   ok(dict(TXT.EN1) === TXT.ES1, 'ES : note du silencieux'); ok(dict(TXT.EN2) === TXT.ES2, 'ES : note de la loi');
@@ -44,7 +44,7 @@ const MUT = [
   ['silencieux ES retire', '"⚠ Silenciador: solo se tiene en cuenta la pérdida de carga; la atenuación acústica no se calcula. Compruebe el ruido con los datos del fabricante."', '"Silenciador"'],
   ['loi FR : Carrier modifie', 'comparée à une seule unité à deux étages (Carrier 50VR-A36), l’écart', 'comparée à une seule unité à deux étages (Carrier 50VR-A40), l’écart'],
   ['loi FR : 25 % retire', 'Sous 25 % de charge, elle n’est pas vérifiée.', ''],
-  ['loi EN : ecart modifie', 'the deviation is −7 % to +1 %', 'the deviation is −7 % to +11 %'],
+  ['loi EN : ecart modifie', 'the deviation is −8 % to +2 %', 'the deviation is −8 % to +12 %'],
   ['loi ES : retiree', '"Verificación de la ley de capacidad variable', '"Ley'],
   ['rentabilite retiree (FR)', 'ne l’utilisez pas seule pour un calcul de rentabilité', 'utilisez-la'],
   ['note du silencieux deplacee', "inp('dpSil', 0, '5')) +\n      '<div style=\"font-size:10px;color:var(--wn)\"", "inp('dpSil', 0, '5')) +\n      row('Réseau reprise / extraction (Pa) :', 'Return / extract ductwork (Pa):', inp('dpExt', 300, '10')) +\n      '<div style=\"font-size:10px;color:var(--wn)\""],
