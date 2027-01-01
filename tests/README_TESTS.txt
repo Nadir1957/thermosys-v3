@@ -368,3 +368,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (28/12) airtreat_ecart_texte_regression.js : ecart psychrometrie 0,7 % (reel 0,617 %) dans le tableau des sources du module TRAITEMENT D AIR, FR EN ES
 
 (01/01) impression_pieds_regression.js : impression des notes : pied de page numerote et en-tete definis par l application (10 modules), sans bandeau du navigateur
+
+(01/01) airtreat_pages_regression.js : note imprimable traitement d air : saisons non coupees, reserve et signatures ensemble
