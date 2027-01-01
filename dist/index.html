@@ -12964,7 +12964,21 @@ var BID={"R449A":{"dh":[10.99,11.53,12.33,16.3,17.11,18.29,21.5,22.56,24.11,26.5
     var seq = [res.M].concat(res.tr.pts.slice(1)); var prev = res.M;
     res.tr.pts.forEach(function (p, k) { if (k === 0) { return; } s += line(prev, p, p.n === 'ADP' ? pal.ap : pal.pr, p.n === 'ADP' ? '3 3' : '', p.n === 'ADP' ? 1.1 : 1.8); if (p.n !== 'ADP') { prev = p; } });
     s += line(prev, res.S, pal.pr, '', 1.8);
-    named.forEach(function (n) { var p = n[1]; s += '<circle cx="' + x(p.T) + '" cy="' + y(p.W) + '" r="3.2" fill="' + pal.pt + '"/><text x="' + (x(p.T) + 5) + '" y="' + (y(p.W) - 4) + '" font-size="10" font-weight="700" fill="' + pal.pt + '">' + n[0] + '</text>'; });
+    var boxes = [], inBox = function (b) { return b.x0 >= ml && b.x1 <= W - mr && b.y0 >= mt && b.y1 <= H - mb; }, hitBox = function (a, b) { return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0; };
+    named.forEach(function (n) { boxes.push({ x0: x(n[1].T) - 4, x1: x(n[1].T) + 4, y0: y(n[1].W) - 4, y1: y(n[1].W) + 4 }); });
+    named.forEach(function (n) {
+      var p = n[1], px = x(p.T), py = y(p.W), lw = 7 * String(n[0]).length + 2, best = null, k, j, c, tx, ty, x0, bx, ok;
+      var cand = [[5, -4, 'start'], [5, 12, 'start'], [-5, -4, 'end'], [-5, 12, 'end'], [0, -9, 'middle'], [0, 17, 'middle'], [11, -13, 'start'], [11, 19, 'start'], [-11, -13, 'end'], [-11, 19, 'end']];
+      for (k = 0; k < cand.length && !best; k++) {
+        c = cand[k]; tx = px + c[0]; ty = py + c[1]; x0 = c[2] === 'start' ? tx : (c[2] === 'end' ? tx - lw : tx - lw / 2);
+        bx = { x0: x0, x1: x0 + lw, y0: ty - 9, y1: ty + 2 }; ok = inBox(bx);
+        for (j = 0; ok && j < boxes.length; j++) { if (hitBox(bx, boxes[j])) { ok = false; } }
+        if (ok) { best = { c: c, tx: tx, ty: ty, bx: bx }; }
+      }
+      if (!best) { best = { c: cand[0], tx: px + 5, ty: py - 4, bx: { x0: px + 5, x1: px + 5 + lw, y0: py - 13, y1: py - 2 } }; }
+      boxes.push(best.bx);
+      s += '<circle cx="' + px + '" cy="' + py + '" r="3.2" fill="' + pal.pt + '"/><text x="' + best.tx + '" y="' + best.ty + '" font-size="10" font-weight="700" fill="' + pal.pt + '" text-anchor="' + best.c[2] + '">' + n[0] + '</text>';
+    });
     return s + '</svg>';
   }
   var PAL = { ax: '#8aa0b8', gr: 'rgba(120,140,165,.30)', tx: '#4a6a8a', rh: 'rgba(110,145,190,.75)', sat: '#2a5d9a', rhT: '#6a8aaa', mx: '#c0762a', rm: '#2f8f5b', pr: '#1a3a5a', ap: '#7a5fb0', pt: '#c0392b' };
