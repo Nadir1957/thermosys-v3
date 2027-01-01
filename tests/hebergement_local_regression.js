@@ -15,7 +15,7 @@ function suite(h) {
   hosts.forEach(x => ok(allowed.indexOf(x) >= 0, 'adresse externe inattendue : ' + x));
   const i1 = h.indexOf('<script src="/vendor/jspdf.umd.min.js">'), i2 = h.indexOf('<script src="/vendor/html2canvas.min.js">'), i3 = h.indexOf('<script src="/vendor/supabase.js">'), i4 = h.indexOf('<script src="/vendor/qrcode.js">'), i5 = h.indexOf('<script id="qr-local">');
   ok(i1 > 0 && i2 > i1 && i3 > i2 && i4 > i3 && i5 > i4 && i5 < h.indexOf('<style id="authflash">'), 'cinq balises locales dans l\'ordre, avant authflash');
-  ok(h.split('"/vendor/jspdf.umd.min.js"').length - 1 === 6 && h.split('"/vendor/html2canvas.min.js"').length - 1 === 6, 'jsPDF et html2canvas : 6 emplacements chacun (en-tete + 5 fenetres PDF)');
+  ok(h.split('"/vendor/jspdf.umd.min.js"').length - 1 === 5 && h.split('"/vendor/html2canvas.min.js"').length - 1 === 5, 'jsPDF et html2canvas : 5 emplacements chacun (en-tete + 4 fenetres PDF)');
   ok(h.indexOf('_0x4a8987(0x92d)') < 0, 'bibliotheque externe de la fenetre du certificat retiree');
   ok(h.indexOf('_thermosysQrPng(decodeURIComponent(_0xe25b3f))') > 0, 'QR de la fenetre du certificat : genere localement');
   ok(h.indexOf('qrImg&&/^data:image/.test(qrImg.src)') > 0 && h.indexOf('var qrUrl=') < 0 && h.indexOf('fetch(qrUrl)') < 0, 'QR du PDF : lu dans l\'image locale, plus de requete');
