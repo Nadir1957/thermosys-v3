@@ -380,3 +380,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (01/01) notes_pages_regression.js : notes imprimables : reserve et signatures ensemble, sous-titres non isoles
 
 (01/01) airtreat_gkg_regression.js : etiquette g/kg du diagramme psychrometrique (traitement d air)
+
+(01/01) ashrae_textes_regression.js : textes ASHRAE 140 limites aux cas 600 et 900 reproductibles (27 sur 28 retire)
