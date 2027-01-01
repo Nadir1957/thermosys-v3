@@ -13,6 +13,22 @@ const ALLOWED_ORIGIN = /^https:\/\/(thermosys-v3(-[a-z0-9-]+)?\.vercel\.app|(www
 const RATE_MAX = 40;            // demandes max par utilisateur
 const RATE_WINDOW_MS = 600000;  // par fenetre de 10 minutes
 const MAX_IMAGE_CHARS = 8000000;
+// THERMOSYS_OCR_FORMAT_V1 : reconnaissance du type reel du fichier par sa signature (le type annonce par le navigateur n'est pas fiable)
+function detectOcrMime(b) {
+  if (!b || b.length < 12) return null;
+  const s = (i, n) => b.toString('latin1', i, i + n);
+  if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
+  if (b[0] === 0x89 && s(1, 3) === 'PNG' && b[4] === 0x0D && b[5] === 0x0A && b[6] === 0x1A && b[7] === 0x0A) return 'image/png';
+  if (s(0, 6) === 'GIF87a' || s(0, 6) === 'GIF89a') return 'image/gif';
+  if (s(0, 4) === 'RIFF' && s(8, 4) === 'WEBP') return 'image/webp';
+  if (s(0, 5) === '%PDF-') return 'application/pdf';
+  if (s(4, 4) === 'ftyp') {
+    const br = s(8, 4);
+    if (/^(heic|heix|hevc|hevx|heim|heis)$/.test(br)) return 'image/heic';
+    if (/^(mif1|msf1|heif)$/.test(br)) return 'image/heif';
+  }
+  return null;
+}
 const _rate = new Map();
 // THERMOSYS_OCR_QUOTA_V2 : quota journalier persistant par compte (table ocr_usage, fonction Supabase consommer_quota_ocr)
 const _dm = parseInt(process.env.OCR_DAILY_MAX, 10);
@@ -112,6 +128,12 @@ export default async function handler(req, res) {
     if (typeof rawImage !== 'string')
       return res.status(400).json({ error: 'Requête invalide / Invalid request / Solicitud no válida.' });
 
+    // THERMOSYS_OCR_FORMAT_V1 : le contenu doit etre un PDF ou une image reconnue (signature des premiers octets), avant le quota et avant tout traitement
+    const _b64 = rawImage.includes(',') ? rawImage.split(',')[1] : rawImage;
+    const _kind = detectOcrMime(Buffer.from(String(_b64 || '').slice(0, 64), 'base64'));
+    if (!_kind)
+      return res.status(400).json({ error: 'Format non pris en charge (PDF, PNG, JPG, WEBP) / Unsupported format (PDF, PNG, JPG, WEBP) / Formato no admitido (PDF, PNG, JPG, WEBP).', code: 'format_invalid' });
+
     // THERMOSYS_OCR_QUOTA_V2 : quota journalier par compte (les administrateurs en sont exemptes)
     if (row.is_admin !== true) {
       let q;
@@ -162,7 +184,7 @@ export default async function handler(req, res) {
       // Si Sharp échoue (format non supporté), on utilise l'image originale
       console.warn('[THERMOSYS] Sharp skipped:', sharpErr.message);
       processedBase64 = base64Input;
-      processedMime   = mimeType || 'image/jpeg';
+      processedMime   = _kind;
     }
 
     // ── Sélection du prompt selon le mode ─────────────────────────

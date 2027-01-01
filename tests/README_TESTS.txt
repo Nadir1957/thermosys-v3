@@ -388,3 +388,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (01/01) groupes_textes_regression.js : textes groupes froids sans la comparaison a 9 groupes non tracable
 
 (01/01) carrier_ecart_regression.js : ecart de la loi de COP a charge partielle face a la fiche du Carrier 50VR-A36 (-8 % a +2 %), recalcule par le test
+
+(01/01) ocr_format_regression.js : OCR : le contenu recu doit etre un PDF ou une image reconnue par sa signature (JPEG, PNG, GIF, WEBP, HEIC/HEIF, PDF), controle avant le quota, type annonce par le navigateur non utilise
