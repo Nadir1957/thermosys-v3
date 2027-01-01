@@ -376,3 +376,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (01/01) horaire_note_lignes_regression.js : note imprimable horaire : tableau plus serre, graphique en page 1
 
 (01/01) airtreat_etiquettes_regression.js : traitement d air : etiquettes du diagramme sans chevauchement
+
+(01/01) notes_pages_regression.js : notes imprimables : reserve et signatures ensemble, sous-titres non isoles
