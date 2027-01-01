@@ -380,5 +380,3 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (01/01) notes_pages_regression.js : notes imprimables : reserve et signatures ensemble, sous-titres non isoles
 
 (01/01) airtreat_gkg_regression.js : etiquette g/kg du diagramme psychrometrique (traitement d air)
-
-(01/01) devis_pages_regression.js : devis PDF sur plusieurs pages (vectoriel, numerote) et champs echappes. hebergement_local_regression.js : 5 emplacements (fenetre devis sans bibliotheques PDF)

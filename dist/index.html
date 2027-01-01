@@ -4327,7 +4327,7 @@ function exportDv() {
   }).join('');
   var win = window.open('','_blank','width=900,height=750');
   if (!win){showToast(L?'Popup bloqué':'Popup blocked','w');return;}
-  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+__sx(ref)+' — THERMOSYS</title>'
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+ref+' — THERMOSYS</title>'
     +'<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Times New Roman",serif;background:#e8ecf0;padding:24px 0;color:#1a3a5a;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
     +'@media print{@page{margin:0;size:A4}.no-print{display:none!important}body{background:#fff!important;padding:0!important}}'
     +'.page{width:210mm;margin:0 auto;background:#fff;padding:14mm 17mm;box-shadow:0 6px 30px rgba(0,0,0,.18);position:relative}'
@@ -4341,7 +4341,7 @@ function exportDv() {
     +'.info-val{font-size:9pt;color:#2a4a6a}'
     +'table{width:100%;border-collapse:collapse;margin-bottom:6mm}'
     +'th{background:#1a3a5a;color:#fff;padding:5px 8px;font-size:8pt;letter-spacing:1px;text-align:left}'
-    +'th:nth-child(3),th:nth-child(4),th:nth-child(5){text-align:right;white-space:nowrap}'+'@page{size:A4;margin:14mm 12mm 16mm 12mm;@top-left{content:""}@top-center{content:""}@top-right{content:""}@bottom-center{content:""}@bottom-left{content:"THERMOSYS - '+String(ref).replace(/[^\w .\/-]/g,'')+'";font:8pt Arial,Helvetica,sans-serif;color:#4a6a8a}@bottom-right{content:counter(page) " / " counter(pages);font:8pt Arial,Helvetica,sans-serif;color:#4a6a8a}}'+'@media print{.page{width:auto;margin:0;padding:0;box-shadow:none}.page::before{display:none}.hdr{border-bottom:1.5pt solid #1a3a5a;padding-bottom:4mm}thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid}tfoot tr{break-before:avoid}tfoot td{font-size:10pt;padding:3px 8px}}'
+    +'th:nth-child(3),th:nth-child(4),th:nth-child(5){text-align:right}'
     +'.tot-row td{background:#1a3a5a;color:#fff;padding:6px 8px;font-weight:700;font-size:10pt}'
     +'.footer{text-align:center;font-size:6pt;color:#999;border-top:.5pt solid #ccc;padding-top:3mm;margin-top:4mm;letter-spacing:.3px}'
     +'.pbtn{display:block;margin:12px auto;padding:11px 28px;background:#1a3a5a;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;width:210mm;font-family:sans-serif;letter-spacing:1px}'
@@ -4349,12 +4349,12 @@ function exportDv() {
     +'<button class="pbtn no-print" onclick="_dvpdfDownload()">'+(L?'⊕ IMPRIMER LE DEVIS':'⊕ PRINT QUOTE')+'</button>'
     +'<div class="page">'
     +'<div class="hdr"><div><div class="logo">THERMOSYS</div><div style="font-size:7pt;color:#4a6a8a;letter-spacing:3px;margin-top:2mm">HVAC WORKSTATION v3</div></div>'
-    +'<div><div class="doc-type">'+(L?'DEVIS':'QUOTE')+'</div><div style="font-size:8pt;color:#555;margin-top:2mm;text-align:right">'+__sx(ref)+'</div></div></div>'
+    +'<div><div class="doc-type">'+(L?'DEVIS':'QUOTE')+'</div><div style="font-size:8pt;color:#555;margin-top:2mm;text-align:right">'+ref+'</div></div></div>'
     +'<div class="info-grid">'
-    +'<div class="info-box"><div class="info-title">'+(L?'Client':'Client')+'</div><div class="info-val">'+__sx(client)+'</div></div>'
-    +'<div class="info-box"><div class="info-title">'+(L?'Projet':'Project')+'</div><div class="info-val">'+__sx(projet||'—')+'</div></div>'
-    +'<div class="info-box"><div class="info-title">'+(L?'Site':'Site')+'</div><div class="info-val">'+__sx(site||'—')+'</div></div>'
-    +'<div class="info-box"><div class="info-title">'+(L?'Date':'Date')+'</div><div class="info-val">'+__sx(dateVal)+'</div></div>'
+    +'<div class="info-box"><div class="info-title">'+(L?'Client':'Client')+'</div><div class="info-val">'+client+'</div></div>'
+    +'<div class="info-box"><div class="info-title">'+(L?'Projet':'Project')+'</div><div class="info-val">'+(projet||'—')+'</div></div>'
+    +'<div class="info-box"><div class="info-title">'+(L?'Site':'Site')+'</div><div class="info-val">'+(site||'—')+'</div></div>'
+    +'<div class="info-box"><div class="info-title">'+(L?'Date':'Date')+'</div><div class="info-val">'+dateVal+'</div></div>'
     +'</div>'
     +'<table><thead><tr><th>'+(L?'Référence':'Reference')+'</th><th>'+(L?'Désignation':'Description')+'</th><th>'+(L?'Qté':'Qty')+'</th><th>'+(L?'Prix U.':'Unit price')+'</th><th>Total</th></tr></thead>'
     +'<tbody>'+rows+'</tbody>'
@@ -4365,13 +4365,13 @@ function exportDv() {
     +'<tr class="tot-row"><td colspan="4" style="text-align:right;letter-spacing:1px">'+(L?'TOTAL TTC :':'TOTAL (incl. VAT) :')+'</td><td style="text-align:right">'+fmtMoney(totalTTC)+'</td></tr>'
     +'</tfoot>'
     +'</table>'
-    +'<div class="info-grid" style="margin-top:8mm;break-inside:avoid">'
+    +'<div class="info-grid" style="margin-top:8mm">'
     +'<div class="info-box"><div class="info-title">'+(L?'Signature client':'Client signature')+'</div><div style="height:18mm"></div></div>'
     +'<div class="info-box"><div class="info-title">'+(L?'Cachet société':'Company stamp')+'</div><div style="height:18mm"></div></div>'
     +'</div>'
-    +'<div class="footer">Thermosys HVAC Workstation v3 — '+__sx(ref)+' — '+(L?'Données indicatives, à vérifier avant signature.':'Indicative data, verify before signing.')+'</div>'
+    +'<div class="footer">Thermosys HVAC Workstation v3 — '+ref+' — '+(L?'Données indicatives, à vérifier avant signature.':'Indicative data, verify before signing.')+'</div>'
     +'</div>'
-    +'<script>function _dvpdfDownload(){window.print();}window.onload=function(){setTimeout(_dvpdfDownload,500);};<\/script>'
+    +'<script>function _dvpdfLoad(u){return new Promise(function(r,j){var s=document.createElement("script");s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s);});}function _dvpdfPrint(){setTimeout(function(){window.print();},300);}function _dvpdfDownload(){var el=document.querySelector(".page");if(!el||!window.html2canvas){_dvpdfPrint();return;}html2canvas(el,{scale:2,useCORS:true,backgroundColor:"#ffffff"}).then(function(canvas){var jsPDFlib=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;if(!jsPDFlib){_dvpdfPrint();return;}var doc=new jsPDFlib({orientation:"portrait",unit:"mm",format:"a4"});var img=canvas.toDataURL("image/jpeg",0.95);var _dvImgH=canvas.height*210/canvas.width;doc.addImage(img,"JPEG",0,0,210,_dvImgH);var _dvRef=(document.title||"Devis").split(" ")[0]||"Devis";doc.save(_dvRef+".pdf");}).catch(function(e){_dvpdfPrint();});}window.onload=function(){Promise.all([_dvpdfLoad("/vendor/html2canvas.min.js"),_dvpdfLoad("/vendor/jspdf.umd.min.js")]).then(function(){setTimeout(_dvpdfDownload,600);}).catch(function(e){_dvpdfPrint();});};<\/script>'
     +'</body></html>');
   win.document.close();
   showToast(L?'Devis PDF généré':'PDF quote generated','s');
