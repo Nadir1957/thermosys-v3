@@ -370,3 +370,5 @@ domaine_thermosys_app_regression.js : domaine thermosys.app (CORS de l'OCR, mot 
 (01/01) impression_pieds_regression.js : impression des notes : pied de page numerote et en-tete definis par l application (10 modules), sans bandeau du navigateur
 
 (01/01) airtreat_pages_regression.js : note imprimable traitement d air : saisons non coupees, reserve et signatures ensemble
+
+(01/01) horaire_note_pages_regression.js : note imprimable horaire : graphique mensuel avec etiquette kWh, note plus compacte
